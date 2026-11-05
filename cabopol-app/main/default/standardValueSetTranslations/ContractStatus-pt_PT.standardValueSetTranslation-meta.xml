@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSetTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <valueTranslation>
+        <masterLabel>In Approval Process</masterLabel>
+        <translation>Em Aprovação</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Activated</masterLabel>
+        <translation>Ativado</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Draft</masterLabel>
+        <translation>Rascunho</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Rejected</masterLabel>
+        <translation>Rejeitado</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Negotiating</masterLabel>
+        <translation>Em Negociação</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Awaiting Signature</masterLabel>
+        <translation>A Aguardar Assinatura</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Signature Declined</masterLabel>
+        <translation>Assinatura Recusada</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Signed</masterLabel>
+        <translation>Assinado</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Canceled</masterLabel>
+        <translation>Cancelado</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Contract Expired</masterLabel>
+        <translation>Expirado</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Contract Terminated</masterLabel>
+        <translation>Terminado</translation>
+    </valueTranslation>
+</StandardValueSetTranslation>

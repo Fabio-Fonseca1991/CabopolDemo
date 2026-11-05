@@ -1,0 +1,12 @@
+{
+  "packageDirectories": [
+    {
+      "path": "cabopol-app",
+      "default": true
+    }
+  ],
+  "name": "cabopolOrg",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "67.0"
+}

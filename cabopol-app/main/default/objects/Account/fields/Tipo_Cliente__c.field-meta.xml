@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_Cliente__c</fullName>
+    <description>Customer role in the polymer value chain; illustrative values to confirm with Cabopol.</description>
+    <inlineHelpText>Papel do cliente na cadeia de valor: fabricante de cabos, transformador, distribuidor, etc.</inlineHelpText>
+    <label>Tipo de Cliente</label>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fabricante de Cabos</fullName>
+                <default>false</default>
+                <label>Fabricante de Cabos</label>
+            </value>
+            <value>
+                <fullName>Transformador</fullName>
+                <default>false</default>
+                <label>Transformador</label>
+            </value>
+            <value>
+                <fullName>Fabricante de Calcado</fullName>
+                <default>false</default>
+                <label>Fabricante de Calçado</label>
+            </value>
+            <value>
+                <fullName>Distribuidor</fullName>
+                <default>false</default>
+                <label>Distribuidor</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <required>false</required>
+    <type>Picklist</type>
+</CustomField>

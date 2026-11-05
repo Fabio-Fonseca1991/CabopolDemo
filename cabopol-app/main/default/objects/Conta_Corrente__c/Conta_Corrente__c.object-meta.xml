@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The Conta Corrente object holds fictitious statement entries for the Cabopol demo, as a child of the customer. It captures document date, due date, debit or credit type, status and value. Commonly used for the customer finance view; no balance is calculated.</description>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Conta Corrente</label>
+    <nameField>
+        <label>Documento</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Contas Correntes</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

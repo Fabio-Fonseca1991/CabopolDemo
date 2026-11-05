@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSetTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <valueTranslation>
+        <masterLabel>Draft</masterLabel>
+        <translation>Rascunho</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Activated</masterLabel>
+        <translation>Ativada</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Shipped</masterLabel>
+        <translation>Expedida</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Delivered</masterLabel>
+        <translation>Entregue</translation>
+    </valueTranslation>
+</StandardValueSetTranslation>

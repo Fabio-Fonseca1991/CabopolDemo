@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Familias_Interesse__c</fullName>
+    <description>Cabopol product families the customer is interested in.</description>
+    <inlineHelpText>Famílias de compostos Cabopol de interesse para este cliente.</inlineHelpText>
+    <label>Famílias de Interesse</label>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Lacoflex</fullName>
+                <default>false</default>
+                <label>Lacoflex</label>
+            </value>
+            <value>
+                <fullName>Sofiplus</fullName>
+                <default>false</default>
+                <label>Sofiplus</label>
+            </value>
+            <value>
+                <fullName>Sofiprime</fullName>
+                <default>false</default>
+                <label>Sofiprime</label>
+            </value>
+            <value>
+                <fullName>Polyprime</fullName>
+                <default>false</default>
+                <label>Polyprime</label>
+            </value>
+            <value>
+                <fullName>Polyamis</fullName>
+                <default>false</default>
+                <label>Polyamis</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+</CustomField>

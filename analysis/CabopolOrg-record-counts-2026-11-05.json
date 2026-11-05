@@ -1,0 +1,3140 @@
+﻿{
+  "sObjects": [
+    {
+      "count": 1,
+      "name": "ExpressionSetDefinition"
+    },
+    {
+      "count": 1,
+      "name": "ExpressionSetDefinitionVersion"
+    },
+    {
+      "count": 12,
+      "name": "ExpressionSet"
+    },
+    {
+      "count": 12,
+      "name": "ExpressionSetVersion"
+    },
+    {
+      "count": 3,
+      "name": "DecisionMatrixDefinition"
+    },
+    {
+      "count": 3,
+      "name": "DecisionMatrixDefinitionVersion"
+    },
+    {
+      "count": 519,
+      "name": "ManagedContentVariant"
+    },
+    {
+      "count": 1,
+      "name": "JobExpenseType"
+    },
+    {
+      "count": 3,
+      "name": "ShippingConfigSetProduct"
+    },
+    {
+      "count": 10,
+      "name": "DocumentTemplateContentDoc"
+    },
+    {
+      "count": 1,
+      "name": "BillingTreatmentItem"
+    },
+    {
+      "count": 4,
+      "name": "Contract"
+    },
+    {
+      "count": 11,
+      "name": "Order"
+    },
+    {
+      "count": 1,
+      "name": "CostCenter"
+    },
+    {
+      "count": 25,
+      "name": "OrderItem"
+    },
+    {
+      "count": 2,
+      "name": "RuleLibrary"
+    },
+    {
+      "count": 2,
+      "name": "FulfillmentStepJeopardyRule"
+    },
+    {
+      "count": 1,
+      "name": "BillingPolicy"
+    },
+    {
+      "count": 3,
+      "name": "UnitOfMeasureClass"
+    },
+    {
+      "count": 2,
+      "name": "UsageResource"
+    },
+    {
+      "count": 10,
+      "name": "DocumentTemplate"
+    },
+    {
+      "count": 2,
+      "name": "BillingTreatment"
+    },
+    {
+      "count": 2,
+      "name": "ContractItemPrice"
+    },
+    {
+      "count": 2,
+      "name": "UsageGrantRolloverPolicy"
+    },
+    {
+      "count": 6,
+      "name": "ProductUsageGrant"
+    },
+    {
+      "count": 2,
+      "name": "UsageGrantRenewalPolicy"
+    },
+    {
+      "count": 2,
+      "name": "RateCard"
+    },
+    {
+      "count": 1,
+      "name": "ServiceContract"
+    },
+    {
+      "count": 12,
+      "name": "RateCardEntry"
+    },
+    {
+      "count": 4,
+      "name": "ContractLineItem"
+    },
+    {
+      "count": 3,
+      "name": "SupplementalCompensation"
+    },
+    {
+      "count": 6,
+      "name": "ManagedContentChannel"
+    },
+    {
+      "count": 15,
+      "name": "Promotion"
+    },
+    {
+      "count": 3,
+      "name": "WebStoreBuyerGroup"
+    },
+    {
+      "count": 1,
+      "name": "NetworkAuthApiSettings"
+    },
+    {
+      "count": 7,
+      "name": "CommerceEntitlementPolicy"
+    },
+    {
+      "count": 1,
+      "name": "PaymentGatewayProvider"
+    },
+    {
+      "count": 4,
+      "name": "BuyerAccount"
+    },
+    {
+      "count": 86,
+      "name": "Prompt"
+    },
+    {
+      "count": 153,
+      "name": "PromptVersion"
+    },
+    {
+      "count": 1,
+      "name": "PaymentTermItem"
+    },
+    {
+      "count": 2,
+      "name": "UsageCommitmentPolicy"
+    },
+    {
+      "count": 2,
+      "name": "RedirectWhitelistUrl"
+    },
+    {
+      "count": 33,
+      "name": "ProductRelatedComponent"
+    },
+    {
+      "count": 96,
+      "name": "ProductInvSearchableField"
+    },
+    {
+      "count": 14,
+      "name": "AccountPlanObjective"
+    },
+    {
+      "count": 5,
+      "name": "EngagementChannelType"
+    },
+    {
+      "count": 3,
+      "name": "GuestBuyerProfile"
+    },
+    {
+      "count": 782,
+      "name": "DynamicDataCapture"
+    },
+    {
+      "count": 46,
+      "name": "FlowOrchestration"
+    },
+    {
+      "count": 46,
+      "name": "FlowOrchestrationVersion"
+    },
+    {
+      "count": 3,
+      "name": "EnblProgramSection"
+    },
+    {
+      "count": 5,
+      "name": "ProductFulfillmentLocation"
+    },
+    {
+      "count": 1,
+      "name": "PriceBookRateCard"
+    },
+    {
+      "count": 3,
+      "name": "PriceAdjustmentSchedule"
+    },
+    {
+      "count": 2,
+      "name": "PriceAdjustmentTier"
+    },
+    {
+      "count": 2,
+      "name": "RatingFrequencyPolicy"
+    },
+    {
+      "count": 13,
+      "name": "AccountPlanObjectiveMeasure"
+    },
+    {
+      "count": 3,
+      "name": "IdentityVerificationProcDtl"
+    },
+    {
+      "count": 3,
+      "name": "LegalEntity"
+    },
+    {
+      "count": 1,
+      "name": "SessionPermSetActivation"
+    },
+    {
+      "count": 14,
+      "name": "UnitOfMeasure"
+    },
+    {
+      "count": 5,
+      "name": "WorkStep"
+    },
+    {
+      "count": 1,
+      "name": "LocationGroup"
+    },
+    {
+      "count": 2,
+      "name": "RecordsetFilterCriteriaRule"
+    },
+    {
+      "count": 5,
+      "name": "MLModel"
+    },
+    {
+      "count": 5,
+      "name": "MLModelMetric"
+    },
+    {
+      "count": 1,
+      "name": "WorkPlan"
+    },
+    {
+      "count": 6,
+      "name": "WorkPlanSelectionRule"
+    },
+    {
+      "count": 9,
+      "name": "CaseArticle"
+    },
+    {
+      "count": 6,
+      "name": "LocationGroupAssignment"
+    },
+    {
+      "count": 4,
+      "name": "SurveyVersionAddlInfo"
+    },
+    {
+      "count": 40,
+      "name": "ExpressionSetConstraintObj"
+    },
+    {
+      "count": 2,
+      "name": "UsageOveragePolicy"
+    },
+    {
+      "count": 9,
+      "name": "ShiftTemplate"
+    },
+    {
+      "count": 4,
+      "name": "ForecastingTypeSource"
+    },
+    {
+      "count": 27,
+      "name": "WorkPlanTemplateEntry"
+    },
+    {
+      "count": 4,
+      "name": "ProductServiceCampaign"
+    },
+    {
+      "count": 2,
+      "name": "RecordsetFilterCriteria"
+    },
+    {
+      "count": 5,
+      "name": "ElectronicMediaGroup"
+    },
+    {
+      "count": 21,
+      "name": "FulfillmentStepDependencyDef"
+    },
+    {
+      "count": 12,
+      "name": "CalculationProcedure"
+    },
+    {
+      "count": 7,
+      "name": "ProductionBatch"
+    },
+    {
+      "count": 5,
+      "name": "ProductSellingModel"
+    },
+    {
+      "count": 12,
+      "name": "CalculationProcedureVersion"
+    },
+    {
+      "count": 32,
+      "name": "ProductBatchItem"
+    },
+    {
+      "count": 1,
+      "name": "MerchantAccount"
+    },
+    {
+      "count": 1,
+      "name": "InventoryReplenishmentPolicy"
+    },
+    {
+      "count": 20,
+      "name": "ObjectStateTransition"
+    },
+    {
+      "count": 1,
+      "name": "ReturnOrder"
+    },
+    {
+      "count": 3,
+      "name": "ProcedureOutputResolution"
+    },
+    {
+      "count": 11,
+      "name": "ObjectStateValue"
+    },
+    {
+      "count": 8,
+      "name": "JobProfile"
+    },
+    {
+      "count": 554,
+      "name": "MlIntentUtterance"
+    },
+    {
+      "count": 19,
+      "name": "PromotionQualifier"
+    },
+    {
+      "count": 1,
+      "name": "MaintenanceAsset"
+    },
+    {
+      "count": 2,
+      "name": "Coupon"
+    },
+    {
+      "count": 598,
+      "name": "DatasetFieldSynonym"
+    },
+    {
+      "count": 16,
+      "name": "DecisionTable"
+    },
+    {
+      "count": 17,
+      "name": "JournalType"
+    },
+    {
+      "count": 46,
+      "name": "CalculationMatrix"
+    },
+    {
+      "count": 8,
+      "name": "CalculationMatrixColumn"
+    },
+    {
+      "count": 3,
+      "name": "PurchaseQuantityRule"
+    },
+    {
+      "count": 24,
+      "name": "EnblProgramTaskDefinition"
+    },
+    {
+      "count": 3,
+      "name": "ProductQuantityRule"
+    },
+    {
+      "count": 1,
+      "name": "InventoryCountPlan"
+    },
+    {
+      "count": 3,
+      "name": "CalculationMatrixVersion"
+    },
+    {
+      "count": 1,
+      "name": "MaintenancePlan"
+    },
+    {
+      "count": 129,
+      "name": "DecisionTableParameter"
+    },
+    {
+      "count": 1,
+      "name": "PromotionSegmentSalesStore"
+    },
+    {
+      "count": 8000,
+      "name": "DataAssetSemanticGraphEdge"
+    },
+    {
+      "count": 12,
+      "name": "JournalSubType"
+    },
+    {
+      "count": 4,
+      "name": "PromotionSegment"
+    },
+    {
+      "count": 16,
+      "name": "DecisionTableDatasetLink"
+    },
+    {
+      "count": 1,
+      "name": "MarketingAppExtension"
+    },
+    {
+      "count": 222,
+      "name": "ProductMedia"
+    },
+    {
+      "count": 8,
+      "name": "EnblMeasureObjectDefinition"
+    },
+    {
+      "count": 8,
+      "name": "EnablementMeasureDefinition"
+    },
+    {
+      "count": 54,
+      "name": "Knowledge__ka"
+    },
+    {
+      "count": 13,
+      "name": "BatchJob"
+    },
+    {
+      "count": 10,
+      "name": "BatchJobPart"
+    },
+    {
+      "count": 4,
+      "name": "BuyerGroupBuyerCriteria"
+    },
+    {
+      "count": 1,
+      "name": "Problem"
+    },
+    {
+      "count": 1,
+      "name": "ObjectStateDefinition"
+    },
+    {
+      "count": 1,
+      "name": "ProrationPolicy"
+    },
+    {
+      "count": 774,
+      "name": "ManagedContent"
+    },
+    {
+      "count": 1,
+      "name": "TaxEngine"
+    },
+    {
+      "count": 1,
+      "name": "ProblemIncident"
+    },
+    {
+      "count": 1,
+      "name": "ChangeRequestRelatedIssue"
+    },
+    {
+      "count": 2,
+      "name": "CaseRelatedIssue"
+    },
+    {
+      "count": 1,
+      "name": "ChangeRequest"
+    },
+    {
+      "count": 2,
+      "name": "Incident"
+    },
+    {
+      "count": 3,
+      "name": "SnippetAssignment"
+    },
+    {
+      "count": 260,
+      "name": "OpportunityRelatedDeleteLog"
+    },
+    {
+      "count": 5,
+      "name": "Snippet"
+    },
+    {
+      "count": 1,
+      "name": "xDO_Tool_ProcessAutomationSwitch__c"
+    },
+    {
+      "count": 1,
+      "name": "NXDO__Data_Tool_Status__c"
+    },
+    {
+      "count": 22,
+      "name": "FulfillmentStepDefinition"
+    },
+    {
+      "count": 0,
+      "name": "BenefitManagementRecertification__c"
+    },
+    {
+      "count": 0,
+      "name": "Mixpanel__c"
+    },
+    {
+      "count": 0,
+      "name": "Mixpanel_Key__c"
+    },
+    {
+      "count": 0,
+      "name": "Salesforce_Rewind_History_Record__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Tool_SalesforceRewind__c"
+    },
+    {
+      "count": 0,
+      "name": "PSBulkActionConfig__c"
+    },
+    {
+      "count": 0,
+      "name": "OpportunityHistory__c"
+    },
+    {
+      "count": 3,
+      "name": "AssetWarranty"
+    },
+    {
+      "count": 1,
+      "name": "pi__AsyncRequest_Settings__c"
+    },
+    {
+      "count": 82,
+      "name": "Account"
+    },
+    {
+      "count": 18,
+      "name": "Recommendation"
+    },
+    {
+      "count": 0,
+      "name": "pi__Category_Contact_Score__c"
+    },
+    {
+      "count": 150,
+      "name": "Contact"
+    },
+    {
+      "count": 1,
+      "name": "pi__AsyncRequest__c"
+    },
+    {
+      "count": 0,
+      "name": "pi__Category_Lead_Score__c"
+    },
+    {
+      "count": 91,
+      "name": "User"
+    },
+    {
+      "count": 578,
+      "name": "Opportunity"
+    },
+    {
+      "count": 0,
+      "name": "pi__EngageCampaignRecipient__c"
+    },
+    {
+      "count": 0,
+      "name": "pi__Demo_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "pi__LDFilter__c"
+    },
+    {
+      "count": 2056,
+      "name": "OpportunityHistory"
+    },
+    {
+      "count": 0,
+      "name": "pi__PardotTask__c"
+    },
+    {
+      "count": 78,
+      "name": "pi__ObjectChangeLog__c"
+    },
+    {
+      "count": 0,
+      "name": "pi__Pardot_Scoring_Category__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Campaign_Member_Configuration__c"
+    },
+    {
+      "count": 0,
+      "name": "pi__Partner_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Business_Unit__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__ET4AEConfig__c"
+    },
+    {
+      "count": 3121,
+      "name": "ListView"
+    },
+    {
+      "count": 1,
+      "name": "pi__Trigger_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Configuration__c"
+    },
+    {
+      "count": 3800,
+      "name": "DeleteEvent"
+    },
+    {
+      "count": 7,
+      "name": "engage_reports__Engage_Email_Template__c"
+    },
+    {
+      "count": 1,
+      "name": "Organization"
+    },
+    {
+      "count": 0,
+      "name": "engage_reports__Engage_Contact_Stat__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__ET4AE_Config__c"
+    },
+    {
+      "count": 76,
+      "name": "UserRole"
+    },
+    {
+      "count": 28,
+      "name": "engage_reports__Engage_Send__c"
+    },
+    {
+      "count": 143,
+      "name": "engage_reports__Engage_Lead_Stat__c"
+    },
+    {
+      "count": 317,
+      "name": "Group"
+    },
+    {
+      "count": 1,
+      "name": "Einstein_User__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Email_Linkage__c"
+    },
+    {
+      "count": 1,
+      "name": "SDO_Service_openCTIconfig__c"
+    },
+    {
+      "count": 43,
+      "name": "SDO_Service_Bot_Message__c"
+    },
+    {
+      "count": 0,
+      "name": "Forecasting_Historical_Data__c"
+    },
+    {
+      "count": 32,
+      "name": "OpportunityContactRole"
+    },
+    {
+      "count": 3,
+      "name": "AccountPlan"
+    },
+    {
+      "count": 928,
+      "name": "Report"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__IndividualEmailResult__c"
+    },
+    {
+      "count": 79,
+      "name": "GroupMember"
+    },
+    {
+      "count": 374,
+      "name": "Lead"
+    },
+    {
+      "count": 73,
+      "name": "RecordType"
+    },
+    {
+      "count": 90,
+      "name": "SDO_Service_Queue_Stat__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__MC_CDC_Journey__c"
+    },
+    {
+      "count": 5,
+      "name": "AccountPlanObjMeasCalcDef"
+    },
+    {
+      "count": 8,
+      "name": "SDO_Sales_Invoice_Example__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__IndividualLink__c"
+    },
+    {
+      "count": 176,
+      "name": "Task"
+    },
+    {
+      "count": 21,
+      "name": "Document"
+    },
+    {
+      "count": 69,
+      "name": "ProductFeaturedProduct"
+    },
+    {
+      "count": 0,
+      "name": "CGC_Milestone_Progress_V2__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__SMSJunction__c"
+    },
+    {
+      "count": 6,
+      "name": "AccountPlanObjMeasCalcCond"
+    },
+    {
+      "count": 359,
+      "name": "Event"
+    },
+    {
+      "count": 0,
+      "name": "CGC_Exercise__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__SMSDefinition__c"
+    },
+    {
+      "count": 2,
+      "name": "BrandTemplate"
+    },
+    {
+      "count": 0,
+      "name": "CGC_Milestone__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__SendJunction__c"
+    },
+    {
+      "count": 0,
+      "name": "CGC_Milestone_Progress__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__SendDefinition__c"
+    },
+    {
+      "count": 2,
+      "name": "CGC_Program__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Triggered_Send_Execution__c"
+    },
+    {
+      "count": 120,
+      "name": "EmailTemplate"
+    },
+    {
+      "count": 6,
+      "name": "BusinessProcess"
+    },
+    {
+      "count": 14,
+      "name": "CGC_Milestone_and_Exercise__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__SupportRequest__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_C360_Address__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__abTest__c"
+    },
+    {
+      "count": 4,
+      "name": "CGC_Section__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__UEBU__c"
+    },
+    {
+      "count": 0,
+      "name": "einsteinplay__Einstein_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteContinuousTravel__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Customer360_Custom_Activity__c"
+    },
+    {
+      "count": 0,
+      "name": "aqi_ltng_mng__Article_Quality__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteDefaultValue__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveAsyncError__c"
+    },
+    {
+      "count": 0,
+      "name": "aqi_ltng_mng__ArticleQuality_index__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteDataSet__c"
+    },
+    {
+      "count": 8,
+      "name": "ProductRelatedMaterial"
+    },
+    {
+      "count": 12,
+      "name": "Reply_Rec_Demo_Helper_QuickText__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteOffDays__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__LiveDailySummaryConfig__c"
+    },
+    {
+      "count": 0,
+      "name": "Session_Time__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteDefaultValuesGrouping__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveDailyDriveTrip__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Service_Appointment__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRoutePriority__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveDriver__c"
+    },
+    {
+      "count": 74,
+      "name": "WebLink"
+    },
+    {
+      "count": 3,
+      "name": "Reply_Rec_Demo_Helper__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteOutputType__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveDriverAssignment__c"
+    },
+    {
+      "count": 71,
+      "name": "SDO_Service_Case_Pipeline_Snapshot__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteQueryFilterGrouping__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveEvent__c"
+    },
+    {
+      "count": 5,
+      "name": "SDO_Service_CaseArticle__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRoutePromotionalPeriodConfiguration__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveEventAssociation__c"
+    },
+    {
+      "count": 76,
+      "name": "Profile"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Service_Custom_Debit_Card__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteRoutableObject__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveHolidayTime__c"
+    },
+    {
+      "count": 4,
+      "name": "SDO_Service_Conversation_Helper__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteQueryFilter__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveHolidayRelationship__c"
+    },
+    {
+      "count": 2,
+      "name": "scrubDemo_Interaction_Analysis__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteTemplateUser__c"
+    },
+    {
+      "count": 15,
+      "name": "SDO_Service_Einstein_Agent_Helper__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteSettings__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveIoTDevice__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__Automated_Send__c"
+    },
+    {
+      "count": 0,
+      "name": "et4ae5__AggregateLink__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteTemplate__c"
+    },
+    {
+      "count": 314,
+      "name": "OpportunityLineItem"
+    },
+    {
+      "count": 1,
+      "name": "CurrencyType"
+    },
+    {
+      "count": 170,
+      "name": "Folder"
+    },
+    {
+      "count": 2,
+      "name": "Scontrol"
+    },
+    {
+      "count": 156400,
+      "name": "PermissionSetTabSetting"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteVisitWindows__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveSummaryStopRelationshipConfig__c"
+    },
+    {
+      "count": 21,
+      "name": "FiscalYearSettings"
+    },
+    {
+      "count": 3,
+      "name": "ProdtAttrScope"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveSummaryStateMileage__c"
+    },
+    {
+      "count": 759,
+      "name": "OpportunityTeamMember"
+    },
+    {
+      "count": 106,
+      "name": "Calendar"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRoute__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__Location__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRouteWaypoint__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveWorkingHours__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__ArcGISBatchPushLog__c"
+    },
+    {
+      "count": 37,
+      "name": "maps__MapsSetting__c"
+    },
+    {
+      "count": 357,
+      "name": "Period"
+    },
+    {
+      "count": 18,
+      "name": "maps__Analytic__c"
+    },
+    {
+      "count": 885,
+      "name": "CampaignMember"
+    },
+    {
+      "count": 0,
+      "name": "maps__ArcGISBatchPushTest__c"
+    },
+    {
+      "count": 5,
+      "name": "maps__MarkerLayerRelatedList__c"
+    },
+    {
+      "count": 10,
+      "name": "TimelineObjectDefinition"
+    },
+    {
+      "count": 0,
+      "name": "maps__ArcGISBatchPushSetting__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__MarkerLayerComponent__c"
+    },
+    {
+      "count": 2,
+      "name": "maps__AssignmentPlan__c"
+    },
+    {
+      "count": 6,
+      "name": "maps__MiniMapSetting__c"
+    },
+    {
+      "count": 50,
+      "name": "CampaignMemberStatus"
+    },
+    {
+      "count": 0,
+      "name": "maps__AssignmentPlanRun__c"
+    },
+    {
+      "count": 47,
+      "name": "maps__MarkerLayer__c"
+    },
+    {
+      "count": 77,
+      "name": "Dashboard"
+    },
+    {
+      "count": 8,
+      "name": "maps__BaseObject__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__Route__c"
+    },
+    {
+      "count": 7,
+      "name": "maps__AssignmentRule__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__CalEventBaseObj__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__SettingsGroupAssignment__c"
+    },
+    {
+      "count": 2,
+      "name": "IncidentRelatedItem"
+    },
+    {
+      "count": 1,
+      "name": "maps__ButtonSet__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__ScheduledJob__c"
+    },
+    {
+      "count": 2,
+      "name": "ProblemRelatedItem"
+    },
+    {
+      "count": 0,
+      "name": "maps__CalendarResourceShift__c"
+    },
+    {
+      "count": 7,
+      "name": "maps__ShapeLayerGeometry__c"
+    },
+    {
+      "count": 6,
+      "name": "maps__CalEventLookup__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__SettingsGroup__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__FSL_Operation__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__CustomAction__c"
+    },
+    {
+      "count": 2,
+      "name": "maps__TPAlignment__c"
+    },
+    {
+      "count": 741,
+      "name": "DashboardComponent"
+    },
+    {
+      "count": 3,
+      "name": "maps__Click2Create__c"
+    },
+    {
+      "count": 7,
+      "name": "maps__ShapeLayer__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__DebugLog__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPComment__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Gantt_Filter__c"
+    },
+    {
+      "count": 950,
+      "name": "CaseHistory2"
+    },
+    {
+      "count": 1,
+      "name": "maps__DataLayerSetting__c"
+    },
+    {
+      "count": 8,
+      "name": "maps__TPArea__c"
+    },
+    {
+      "count": 1,
+      "name": "FSL__GanttPalette__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__FolderPermission__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPHistory__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__DriveProfile__c"
+    },
+    {
+      "count": 1,
+      "name": "maps__TPDataSet__c"
+    },
+    {
+      "count": 4,
+      "name": "maps__Layer__c"
+    },
+    {
+      "count": 3624,
+      "name": "maps__TPUnitAssignment__c"
+    },
+    {
+      "count": 8,
+      "name": "maps__Folder__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPRole__c"
+    },
+    {
+      "count": 36,
+      "name": "Translation"
+    },
+    {
+      "count": 8,
+      "name": "InsightsApplication"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveAssetDailySummary__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TerritoryAggregationSetting__c"
+    },
+    {
+      "count": 1,
+      "name": "TranslationUser"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveAssetDailySummaryEvent__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPUserPreference__c"
+    },
+    {
+      "count": 355300,
+      "name": "LocalizedValue"
+    },
+    {
+      "count": 37,
+      "name": "Dataflow"
+    },
+    {
+      "count": 711500,
+      "name": "FieldPermissions"
+    },
+    {
+      "count": 41,
+      "name": "DataflowVersion"
+    },
+    {
+      "count": 0,
+      "name": "maps__LiveAsset__c"
+    },
+    {
+      "count": 115,
+      "name": "DatasetAccess"
+    },
+    {
+      "count": 6,
+      "name": "BusinessHours"
+    },
+    {
+      "count": 1,
+      "name": "TaxPolicy"
+    },
+    {
+      "count": 6,
+      "name": "ProductUsageResource"
+    },
+    {
+      "count": 2900,
+      "name": "ApexClass"
+    },
+    {
+      "count": 0,
+      "name": "maps__TerritoryNode__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Optimization_Data__c"
+    },
+    {
+      "count": 212,
+      "name": "ApexTrigger"
+    },
+    {
+      "count": 0,
+      "name": "maps__TerritoryAggregation__c"
+    },
+    {
+      "count": 6,
+      "name": "ExplainabilityActionDef"
+    },
+    {
+      "count": 15,
+      "name": "Pricebook2"
+    },
+    {
+      "count": 0,
+      "name": "maps__Timesheet_Period__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Optimization_Request__c"
+    },
+    {
+      "count": 6,
+      "name": "ApplicationSubtypeDefinition"
+    },
+    {
+      "count": 168,
+      "name": "Product2"
+    },
+    {
+      "count": 0,
+      "name": "maps__Timesheet_Activity__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Optimization_Request_Queue__c"
+    },
+    {
+      "count": 7,
+      "name": "BusinessProcessTypeDef"
+    },
+    {
+      "count": 746,
+      "name": "PricebookEntry"
+    },
+    {
+      "count": 0,
+      "name": "maps__Timesheet_Travel__c"
+    },
+    {
+      "count": 28,
+      "name": "FSL__Polygon__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__Timesheet_Rule__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__Waypoint__c"
+    },
+    {
+      "count": 6,
+      "name": "ExplainabilityActionVersion"
+    },
+    {
+      "count": 0,
+      "name": "maps__Timesheet__c"
+    },
+    {
+      "count": 12,
+      "name": "FSL__SLR_Cache__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_OMS_Link_Order_Summary__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Scheduling_Policy_Goal__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_OMS_Export_FOI__c"
+    },
+    {
+      "count": 4,
+      "name": "FSL__SchedulingRecipe__c"
+    },
+    {
+      "count": 6,
+      "name": "FSL__Scheduling_Policy__c"
+    },
+    {
+      "count": 63,
+      "name": "FSL__Scheduling_Policy_Work_Rule__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Service_Goal__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__AttainmentPlan__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__ListView__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__ListViewColumn__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Crew_Management_User_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Time_Dependency__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesAssignmentObject__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Crew_Management_User_Settings_Territory__c"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Territory_Optimization_Request__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesActivity__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesBoundary__c"
+    },
+    {
+      "count": 4,
+      "name": "FSL__Criteria__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesAsyncJob__c"
+    },
+    {
+      "count": 3,
+      "name": "FSL__User_Setting_Territory__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesDataSource__c"
+    },
+    {
+      "count": 55,
+      "name": "FSL__UserSetting__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesDataSourceCRMFieldMapping__c"
+    },
+    {
+      "count": 14,
+      "name": "AttributeDefinition"
+    },
+    {
+      "count": 2,
+      "name": "BroadcastTopic"
+    },
+    {
+      "count": 0,
+      "name": "FSL__Work_Rule_Entry__c"
+    },
+    {
+      "count": 132,
+      "name": "Asset"
+    },
+    {
+      "count": 0,
+      "name": "FSL__User_Territory__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesGoal__c"
+    },
+    {
+      "count": 21,
+      "name": "FSL__Work_Rule__c"
+    },
+    {
+      "count": 5,
+      "name": "EnblProgramTaskMeasure"
+    },
+    {
+      "count": 29,
+      "name": "CategoryNode"
+    },
+    {
+      "count": 4,
+      "name": "AttributeCategory"
+    },
+    {
+      "count": 23,
+      "name": "SetupAssistantStep"
+    },
+    {
+      "count": 2558,
+      "name": "CategoryData"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SFS_Field_Capacity_Transfer__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesMilestone__c"
+    },
+    {
+      "count": 3,
+      "name": "AttributePicklist"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesMetric__c"
+    },
+    {
+      "count": 10,
+      "name": "AttributePicklistValue"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SFS_Work_Order_Volume__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeBoundary__c"
+    },
+    {
+      "count": 86,
+      "name": "ContentAsset"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SFS_Field_Capacity__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeAssignment__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SFS_Vehicle_Inspection__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeMetric__c"
+    },
+    {
+      "count": 1,
+      "name": "EmailRoutingAddress"
+    },
+    {
+      "count": 0,
+      "name": "FSSK__FSK_FSL_Starter_Kit__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeExternalAsset__c"
+    },
+    {
+      "count": 5,
+      "name": "CampaignInfluenceModel"
+    },
+    {
+      "count": 0,
+      "name": "DBM_Report_Grouping_Entry__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeRule__c"
+    },
+    {
+      "count": 694,
+      "name": "OpportunitySplit"
+    },
+    {
+      "count": 0,
+      "name": "DBM_Data_Entry__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeRuleItem__c"
+    },
+    {
+      "count": 28,
+      "name": "LoginIpRange"
+    },
+    {
+      "count": 0,
+      "name": "DBM_Report__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNode__c"
+    },
+    {
+      "count": 0,
+      "name": "DBM_Report_Grouping__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesNodeUser__c"
+    },
+    {
+      "count": 0,
+      "name": "B2B_Cart_Upload_Settings__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesPlan__c"
+    },
+    {
+      "count": 0,
+      "name": "XDO_Tool_Tracking_Event__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesPlanUser__c"
+    },
+    {
+      "count": 0,
+      "name": "Product_Inventory__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesUserAccess__c"
+    },
+    {
+      "count": 0,
+      "name": "Cross_Sell_Recommendations__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesProduct__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_B2BCommerce_Tier_Voucher_Rule__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_B2BCommerce_CustomContent__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__SalesUserPreference__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_Auction__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Sales_ChannelPlan_Objective__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_Auction_Bid__c"
+    },
+    {
+      "count": 2,
+      "name": "SDO_ChannelPartner_Certification__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_OOA_Approved_Domain__c"
+    },
+    {
+      "count": 0,
+      "name": "SFDC_Channel_Account_Plan__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_Customer_Review__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Sales_ChannelTeam__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_OOA_Commerce_User_Requests__c"
+    },
+    {
+      "count": 5,
+      "name": "SDO_Community_Course_Enrollment__c"
+    },
+    {
+      "count": 1,
+      "name": "LoginGeo"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_OOA_Commerce_Approval_Requests__c"
+    },
+    {
+      "count": 0,
+      "name": "Bundle_Item__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__AttainmentPlanConfigurationRowDetail__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Community_Idea_Team__c"
+    },
+    {
+      "count": 22,
+      "name": "QueueSobject"
+    },
+    {
+      "count": 0,
+      "name": "SDO_SCOM_Replacement_Parts__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Community_Idea_Issues__c"
+    },
+    {
+      "count": 16,
+      "name": "WorkOrderLineItem"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__AttainmentPlanRowDetail__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Community_Related_Idea__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__AttainmentPlanConfiguration__c"
+    },
+    {
+      "count": 0,
+      "name": "SDO_Community_Ideas_Projects__c"
+    },
+    {
+      "count": 0,
+      "name": "sfsp__AttainmentPlanRow__c"
+    },
+    {
+      "count": 2,
+      "name": "IdentityVerificationProcDef"
+    },
+    {
+      "count": 40,
+      "name": "PackageLicense"
+    },
+    {
+      "count": 43,
+      "name": "LearningItem"
+    },
+    {
+      "count": 0,
+      "name": "maps__AdvRoutingProfile__c"
+    },
+    {
+      "count": 4,
+      "name": "AssignedResource"
+    },
+    {
+      "count": 5,
+      "name": "SDO_Community_Training_Course__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPBoundarySet__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPAreaType__c"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPUnitAdditionalAssignment__c"
+    },
+    {
+      "count": 1,
+      "name": "UserPreference"
+    },
+    {
+      "count": 0,
+      "name": "maps__TPCustomAction__c"
+    },
+    {
+      "count": 8,
+      "name": "ContentWorkspace"
+    },
+    {
+      "count": 0,
+      "name": "FlowTableViewDefinition__c"
+    },
+    {
+      "count": 0,
+      "name": "FlowPersonalConfiguration__c"
+    },
+    {
+      "count": 314,
+      "name": "ServiceSetupProvisioning"
+    },
+    {
+      "count": 14,
+      "name": "Slack_Demo_Bundle_Record__c"
+    },
+    {
+      "count": 0,
+      "name": "ers_datatableConfig__c"
+    },
+    {
+      "count": 40,
+      "name": "AI_Agent_Conversation_Entry__c"
+    },
+    {
+      "count": 5,
+      "name": "Slack_Demo_Bundle__c"
+    },
+    {
+      "count": 3,
+      "name": "AI_Agent__c"
+    },
+    {
+      "count": 20,
+      "name": "AI_Agent_Conversation__c"
+    },
+    {
+      "count": 5,
+      "name": "ContentWorkspaceMember"
+    },
+    {
+      "count": 30,
+      "name": "ProdtInvBtchSearchableFld"
+    },
+    {
+      "count": 2,
+      "name": "ProcessDefinition"
+    },
+    {
+      "count": 16,
+      "name": "ProcessNode"
+    },
+    {
+      "count": 54,
+      "name": "ProcessInstance"
+    },
+    {
+      "count": 1911,
+      "name": "ProcessInstanceWorkitem"
+    },
+    {
+      "count": 594,
+      "name": "ContentVersionRenditionContent"
+    },
+    {
+      "count": 3,
+      "name": "ContentWorkspacePermission"
+    },
+    {
+      "count": 2,
+      "name": "ActionableListDefinition"
+    },
+    {
+      "count": 600,
+      "name": "ContentBody"
+    },
+    {
+      "count": 338,
+      "name": "ApexPage"
+    },
+    {
+      "count": 2,
+      "name": "ForecastingColumnDefinition"
+    },
+    {
+      "count": 1,
+      "name": "CallCenter"
+    },
+    {
+      "count": 114,
+      "name": "ContentVersion"
+    },
+    {
+      "count": 114,
+      "name": "ContentDocument"
+    },
+    {
+      "count": 215,
+      "name": "ContentDocumentLink"
+    },
+    {
+      "count": 19400,
+      "name": "TenantSecurityFieldClsfn"
+    },
+    {
+      "count": 1,
+      "name": "PaymentSchedulePolicy"
+    },
+    {
+      "count": 1,
+      "name": "PaymentScheduleTreatment"
+    },
+    {
+      "count": 207,
+      "name": "CustomReportType"
+    },
+    {
+      "count": 62,
+      "name": "PersonalizationTargetInfo"
+    },
+    {
+      "count": 12,
+      "name": "Audience"
+    },
+    {
+      "count": 1,
+      "name": "PaymentScheduleTreatmentDtl"
+    },
+    {
+      "count": 1,
+      "name": "PymtSchdDistributionMethod"
+    },
+    {
+      "count": 6,
+      "name": "CorsWhitelistEntry"
+    },
+    {
+      "count": 22,
+      "name": "ProductComponentGroup"
+    },
+    {
+      "count": 3,
+      "name": "ExpressionSetObjectAlias"
+    },
+    {
+      "count": 6,
+      "name": "DataPrepRecipe"
+    },
+    {
+      "count": 2,
+      "name": "InsightsExternalDataPart"
+    },
+    {
+      "count": 7,
+      "name": "GrantedByLicense"
+    },
+    {
+      "count": 0,
+      "name": "RecordsetFltrCritMonitor"
+    },
+    {
+      "count": 26,
+      "name": "ContentFolder"
+    },
+    {
+      "count": 6,
+      "name": "ContentFolderMember"
+    },
+    {
+      "count": 562,
+      "name": "StaticResource"
+    },
+    {
+      "count": 29,
+      "name": "CustomBrand"
+    },
+    {
+      "count": 53,
+      "name": "CustomBrandAsset"
+    },
+    {
+      "count": 1,
+      "name": "MaintenanceWorkRule"
+    },
+    {
+      "count": 6,
+      "name": "PromotionTier"
+    },
+    {
+      "count": 97,
+      "name": "AccountContactRelation"
+    },
+    {
+      "count": 4,
+      "name": "ProductRelationshipType"
+    },
+    {
+      "count": 8,
+      "name": "BackgroundOperation"
+    },
+    {
+      "count": 2,
+      "name": "EmailServicesFunction"
+    },
+    {
+      "count": 3,
+      "name": "ContentFolderLink"
+    },
+    {
+      "count": 81,
+      "name": "ApexComponent"
+    },
+    {
+      "count": 3,
+      "name": "ActionPlanTmplPkgConfig"
+    },
+    {
+      "count": 9,
+      "name": "CronJobDetail"
+    },
+    {
+      "count": 9,
+      "name": "CronTrigger"
+    },
+    {
+      "count": 166,
+      "name": "ServiceAppointment"
+    },
+    {
+      "count": 38,
+      "name": "WorkType"
+    },
+    {
+      "count": 28,
+      "name": "CspTrustedSite"
+    },
+    {
+      "count": 1,
+      "name": "Community"
+    },
+    {
+      "count": 53,
+      "name": "UiFormulaRule"
+    },
+    {
+      "count": 6,
+      "name": "ShippingCarrierMethod"
+    },
+    {
+      "count": 7,
+      "name": "StandardShippingRate"
+    },
+    {
+      "count": 3,
+      "name": "TenantSecurityConfigAgent"
+    },
+    {
+      "count": 2,
+      "name": "ShippingRateGroup"
+    },
+    {
+      "count": 7,
+      "name": "ProductFulfillmentScenario"
+    },
+    {
+      "count": 4,
+      "name": "BuyerCriteria"
+    },
+    {
+      "count": 2,
+      "name": "UsageResourceBillingPolicy"
+    },
+    {
+      "count": 2,
+      "name": "OrderDeliveryGroup"
+    },
+    {
+      "count": 71,
+      "name": "CalculationMatrixActionLog"
+    },
+    {
+      "count": 13,
+      "name": "OrderDeliveryMethod"
+    },
+    {
+      "count": 3,
+      "name": "ServiceCrew"
+    },
+    {
+      "count": 2300,
+      "name": "Opportunity__hd"
+    },
+    {
+      "count": 1902,
+      "name": "ForecastingItem__hd"
+    },
+    {
+      "count": 326,
+      "name": "AuraDefinitionBundle"
+    },
+    {
+      "count": 1206,
+      "name": "AuraDefinition"
+    },
+    {
+      "count": 198,
+      "name": "GoalAssignmentRecommendation"
+    },
+    {
+      "count": 26,
+      "name": "Campaign"
+    },
+    {
+      "count": 2,
+      "name": "AuthSession"
+    },
+    {
+      "count": 10,
+      "name": "Holiday"
+    },
+    {
+      "count": 1,
+      "name": "UniversalAnomalyEventStore"
+    },
+    {
+      "count": 16,
+      "name": "AsyncApexJob"
+    },
+    {
+      "count": 15,
+      "name": "Skill"
+    },
+    {
+      "count": 1,
+      "name": "LiveChatUserConfig"
+    },
+    {
+      "count": 2,
+      "name": "SkillProfile"
+    },
+    {
+      "count": 1,
+      "name": "LiveChatUserConfigProfile"
+    },
+    {
+      "count": 29,
+      "name": "WorkStepTemplate"
+    },
+    {
+      "count": 4,
+      "name": "DuplicateRule"
+    },
+    {
+      "count": 80,
+      "name": "CustomPermission"
+    },
+    {
+      "count": 903,
+      "name": "FeedItem"
+    },
+    {
+      "count": 1805,
+      "name": "FeedTrackedChange"
+    },
+    {
+      "count": 3,
+      "name": "Network"
+    },
+    {
+      "count": 6,
+      "name": "StoreIntegratedService"
+    },
+    {
+      "count": 1,
+      "name": "ApptBundlePolicy"
+    },
+    {
+      "count": 5,
+      "name": "NetworkMemberGroup"
+    },
+    {
+      "count": 6,
+      "name": "Site"
+    },
+    {
+      "count": 33,
+      "name": "NetworkMember"
+    },
+    {
+      "count": 96,
+      "name": "ProductItem"
+    },
+    {
+      "count": 186,
+      "name": "AppMenuItem"
+    },
+    {
+      "count": 1,
+      "name": "PartnerMarketingBudget"
+    },
+    {
+      "count": 2,
+      "name": "GoalDefinition"
+    },
+    {
+      "count": 33,
+      "name": "ForecastingType"
+    },
+    {
+      "count": 6,
+      "name": "TravelMode"
+    },
+    {
+      "count": 1,
+      "name": "NetworkSelfRegistration"
+    },
+    {
+      "count": 15,
+      "name": "NetworkPageOverride"
+    },
+    {
+      "count": 2,
+      "name": "ForecastingSourceDefinition"
+    },
+    {
+      "count": 1,
+      "name": "UserAppInfo"
+    },
+    {
+      "count": 1,
+      "name": "CollaborationGroup"
+    },
+    {
+      "count": 31,
+      "name": "AnalyticsLicensedAsset"
+    },
+    {
+      "count": 1,
+      "name": "CollaborationGroupMember"
+    },
+    {
+      "count": 1,
+      "name": "EmailContent"
+    },
+    {
+      "count": 68,
+      "name": "Case"
+    },
+    {
+      "count": 84,
+      "name": "Lens"
+    },
+    {
+      "count": 1,
+      "name": "PipelineInspectionSumField"
+    },
+    {
+      "count": 1627,
+      "name": "ForecastingItem"
+    },
+    {
+      "count": 2,
+      "name": "AIApplicationConfig"
+    },
+    {
+      "count": 1,
+      "name": "PlatformCachePartition"
+    },
+    {
+      "count": 1773,
+      "name": "ForecastingFact"
+    },
+    {
+      "count": 2,
+      "name": "PlatformCachePartitionType"
+    },
+    {
+      "count": 51,
+      "name": "EdgeMart"
+    },
+    {
+      "count": 100,
+      "name": "EdgeMartData"
+    },
+    {
+      "count": 3700,
+      "name": "EdgeMartDataFile"
+    },
+    {
+      "count": 89,
+      "name": "LensEdgeMart"
+    },
+    {
+      "count": 5,
+      "name": "LiveChatSensitiveDataRule"
+    },
+    {
+      "count": 36,
+      "name": "ConnectedApplication"
+    },
+    {
+      "count": 164,
+      "name": "PermissionSetLicenseAssign"
+    },
+    {
+      "count": 172,
+      "name": "TimeSlot"
+    },
+    {
+      "count": 2,
+      "name": "IframeWhiteListUrl"
+    },
+    {
+      "count": 19,
+      "name": "ProductRequired"
+    },
+    {
+      "count": 77,
+      "name": "UiFormulaCriterion"
+    },
+    {
+      "count": 2,
+      "name": "Domain"
+    },
+    {
+      "count": 11,
+      "name": "ServiceTerritory"
+    },
+    {
+      "count": 10,
+      "name": "ServiceResource"
+    },
+    {
+      "count": 2,
+      "name": "Wishlist"
+    },
+    {
+      "count": 157500,
+      "name": "SetupEntityAccess"
+    },
+    {
+      "count": 4,
+      "name": "WishlistItem"
+    },
+    {
+      "count": 6,
+      "name": "SPSamlAttributes"
+    },
+    {
+      "count": 8,
+      "name": "ServiceTerritoryMember"
+    },
+    {
+      "count": 28,
+      "name": "ServiceResourceSkill"
+    },
+    {
+      "count": 2,
+      "name": "MobileApplicationDetail"
+    },
+    {
+      "count": 98,
+      "name": "ResourceAbsence"
+    },
+    {
+      "count": 59,
+      "name": "SkillRequirement"
+    },
+    {
+      "count": 19,
+      "name": "ServiceResourceCapacity"
+    },
+    {
+      "count": 5,
+      "name": "MatchingRule"
+    },
+    {
+      "count": 2,
+      "name": "PendingServiceRouting"
+    },
+    {
+      "count": 1,
+      "name": "WaveDataConnector"
+    },
+    {
+      "count": 27,
+      "name": "WaveBaseDataset"
+    },
+    {
+      "count": 326,
+      "name": "WaveBaseField"
+    },
+    {
+      "count": 10,
+      "name": "QueueRoutingConfig"
+    },
+    {
+      "count": 5,
+      "name": "Macro"
+    },
+    {
+      "count": 14,
+      "name": "ForecastingCategoryMapping"
+    },
+    {
+      "count": 6,
+      "name": "DomainSite"
+    },
+    {
+      "count": 264,
+      "name": "ForecastingTypeToCategory"
+    },
+    {
+      "count": 40,
+      "name": "MacroInstruction"
+    },
+    {
+      "count": 180,
+      "name": "CampaignInfluence"
+    },
+    {
+      "count": 9,
+      "name": "Entitlement"
+    },
+    {
+      "count": 6,
+      "name": "EntitlementTemplate"
+    },
+    {
+      "count": 4,
+      "name": "SlaProcess"
+    },
+    {
+      "count": 3,
+      "name": "PresenceConfigDeclineReason"
+    },
+    {
+      "count": 3,
+      "name": "PresenceDeclineReason"
+    },
+    {
+      "count": 10,
+      "name": "MilestoneType"
+    },
+    {
+      "count": 390,
+      "name": "EdgeMartMetadata"
+    },
+    {
+      "count": 1462,
+      "name": "Measure"
+    },
+    {
+      "count": 1,
+      "name": "PaymentTerm"
+    },
+    {
+      "count": 587,
+      "name": "Knowledge__kav"
+    },
+    {
+      "count": 8900,
+      "name": "Dimension"
+    },
+    {
+      "count": 37,
+      "name": "RecordDisplayLookup"
+    },
+    {
+      "count": 93,
+      "name": "DimensionMember"
+    },
+    {
+      "count": 7,
+      "name": "FulfillmentWorkspaceItem"
+    },
+    {
+      "count": 50,
+      "name": "SurveyQuestionChoice"
+    },
+    {
+      "count": 7,
+      "name": "Survey"
+    },
+    {
+      "count": 11,
+      "name": "SurveyPage"
+    },
+    {
+      "count": 10,
+      "name": "WaveFeaturedAsset"
+    },
+    {
+      "count": 7,
+      "name": "SurveyVersion"
+    },
+    {
+      "count": 4,
+      "name": "Territory2Type"
+    },
+    {
+      "count": 5,
+      "name": "AssociatedLocation"
+    },
+    {
+      "count": 23,
+      "name": "SurveyQuestion"
+    },
+    {
+      "count": 2,
+      "name": "Territory2Model"
+    },
+    {
+      "count": 494,
+      "name": "DateMetadata"
+    },
+    {
+      "count": 59,
+      "name": "Territory2"
+    },
+    {
+      "count": 6,
+      "name": "CustomNotificationType"
+    },
+    {
+      "count": 1,
+      "name": "LiveChatDeployment"
+    },
+    {
+      "count": 2,
+      "name": "WarrantyTerm"
+    },
+    {
+      "count": 11,
+      "name": "NavigationLinkSet"
+    },
+    {
+      "count": 3,
+      "name": "LiveChatButton"
+    },
+    {
+      "count": 20,
+      "name": "QuickText"
+    },
+    {
+      "count": 25,
+      "name": "WaveTemplateDetails"
+    },
+    {
+      "count": 21,
+      "name": "PromotionTarget"
+    },
+    {
+      "count": 12,
+      "name": "ServicePresenceStatus"
+    },
+    {
+      "count": 7,
+      "name": "ServiceChannel"
+    },
+    {
+      "count": 55,
+      "name": "DashboardComponentReference"
+    },
+    {
+      "count": 13,
+      "name": "ServiceChannelStatus"
+    },
+    {
+      "count": 1,
+      "name": "FieldServiceMobileSettings"
+    },
+    {
+      "count": 1,
+      "name": "TransactionSecurityPolicy"
+    },
+    {
+      "count": 144,
+      "name": "NavigationMenuItem"
+    },
+    {
+      "count": 57,
+      "name": "UserLicense"
+    },
+    {
+      "count": 15100,
+      "name": "ExternalString"
+    },
+    {
+      "count": 12,
+      "name": "ReputationLevel"
+    },
+    {
+      "count": 32,
+      "name": "ReputationPointsRule"
+    },
+    {
+      "count": 2,
+      "name": "PresenceUserConfig"
+    },
+    {
+      "count": 2,
+      "name": "PresenceUserConfigProfile"
+    },
+    {
+      "count": 23,
+      "name": "OperatingHours"
+    },
+    {
+      "count": 2,
+      "name": "WaveTemplate"
+    },
+    {
+      "count": 2,
+      "name": "WaveTemplateExternalData"
+    },
+    {
+      "count": 4,
+      "name": "WaveTemplateValues"
+    },
+    {
+      "count": 89000,
+      "name": "ObjectPermissions"
+    },
+    {
+      "count": 20,
+      "name": "UserAppMenuCustomization"
+    },
+    {
+      "count": 17,
+      "name": "WaveCompatibilityCheckItem"
+    },
+    {
+      "count": 3,
+      "name": "ProductClassification"
+    },
+    {
+      "count": 5,
+      "name": "ProductClassificationAttr"
+    },
+    {
+      "count": 4,
+      "name": "AttributeCategoryAttribute"
+    },
+    {
+      "count": 115,
+      "name": "PermissionSetGroup"
+    },
+    {
+      "count": 26,
+      "name": "ActionPlanTemplateItem"
+    },
+    {
+      "count": 12,
+      "name": "Individual"
+    },
+    {
+      "count": 719,
+      "name": "PermissionSetLicense"
+    },
+    {
+      "count": 189,
+      "name": "PermissionSetGroupComponent"
+    },
+    {
+      "count": 3500,
+      "name": "FlowRecordElement"
+    },
+    {
+      "count": 59,
+      "name": "ActionPlanTemplateItemValue"
+    },
+    {
+      "count": 5,
+      "name": "Quote"
+    },
+    {
+      "count": 4,
+      "name": "FlowRecordVersionOccurrence"
+    },
+    {
+      "count": 3,
+      "name": "ActionPlanTemplate"
+    },
+    {
+      "count": 3,
+      "name": "ActionPlanTemplateVersion"
+    },
+    {
+      "count": 1,
+      "name": "ProductConfigurationFlow"
+    },
+    {
+      "count": 877,
+      "name": "FlowRecordVersion"
+    },
+    {
+      "count": 321,
+      "name": "PermissionSetAssignment"
+    },
+    {
+      "count": 2,
+      "name": "BuyerGroupRelatedObject"
+    },
+    {
+      "count": 2,
+      "name": "PricingRecipe"
+    },
+    {
+      "count": 21,
+      "name": "PricingRecipeTableMapping"
+    },
+    {
+      "count": 2,
+      "name": "QuoteLineItem"
+    },
+    {
+      "count": 15,
+      "name": "Address"
+    },
+    {
+      "count": 723,
+      "name": "StandardInvocableActionType"
+    },
+    {
+      "count": 23,
+      "name": "Location"
+    },
+    {
+      "count": 5,
+      "name": "AIApplication"
+    },
+    {
+      "count": 12,
+      "name": "QuoteTemplateRichTextData"
+    },
+    {
+      "count": 1,
+      "name": "AdAvailabilityViewConfig"
+    },
+    {
+      "count": 2,
+      "name": "PartnerFundAllocation"
+    },
+    {
+      "count": 1,
+      "name": "PartnerFundClaim"
+    },
+    {
+      "count": 72,
+      "name": "TimeSheetEntry"
+    },
+    {
+      "count": 830,
+      "name": "EventRelation"
+    },
+    {
+      "count": 2,
+      "name": "ShippingRateArea"
+    },
+    {
+      "count": 3,
+      "name": "PartnerFundRequest"
+    },
+    {
+      "count": 4,
+      "name": "EnablementProgram"
+    },
+    {
+      "count": 6,
+      "name": "TimeSheet"
+    },
+    {
+      "count": 1,
+      "name": "TaxTreatment"
+    },
+    {
+      "count": 230,
+      "name": "TaskRelation"
+    },
+    {
+      "count": 3,
+      "name": "ProductFulfillmentDecompRule"
+    },
+    {
+      "count": 2,
+      "name": "OpportunitySplitType"
+    },
+    {
+      "count": 5,
+      "name": "ServiceReportLayout"
+    },
+    {
+      "count": 5,
+      "name": "ShiftPattern"
+    },
+    {
+      "count": 83,
+      "name": "WaveAssetVersion"
+    },
+    {
+      "count": 122,
+      "name": "ShiftPatternEntry"
+    },
+    {
+      "count": 8,
+      "name": "FulfillmentStepDefinitionGroup"
+    },
+    {
+      "count": 5,
+      "name": "CalculatedInsightRangeBound"
+    },
+    {
+      "count": 2,
+      "name": "MessagingTemplate"
+    },
+    {
+      "count": 12,
+      "name": "FlowRecordElementOccurrence"
+    },
+    {
+      "count": 1,
+      "name": "ReturnOrderLineItem"
+    },
+    {
+      "count": 51,
+      "name": "Topic"
+    },
+    {
+      "count": 129,
+      "name": "ProductItemTransaction"
+    },
+    {
+      "count": 2,
+      "name": "ProductRequest"
+    },
+    {
+      "count": 1,
+      "name": "BundleBasedAdjustment"
+    },
+    {
+      "count": 1,
+      "name": "TenantSecurityTenantInfo"
+    },
+    {
+      "count": 1,
+      "name": "ContentTaxonomyTermRelationshipType"
+    },
+    {
+      "count": 1,
+      "name": "OnboardingMetrics"
+    },
+    {
+      "count": 1,
+      "name": "FieldServiceOrgSettings"
+    },
+    {
+      "count": 92,
+      "name": "TenantUsageEntitlement"
+    },
+    {
+      "count": 4,
+      "name": "ProductRequestLineItem"
+    },
+    {
+      "count": 4,
+      "name": "WaveAutoInstallRequest"
+    },
+    {
+      "count": 2,
+      "name": "FulfillmentWorkspace"
+    },
+    {
+      "count": 6500,
+      "name": "TenantSecurityLicense"
+    },
+    {
+      "count": 1,
+      "name": "MarketingAppExtAction"
+    },
+    {
+      "count": 12,
+      "name": "WorkBadgeDefinition"
+    },
+    {
+      "count": 6,
+      "name": "WorkTypeGroup"
+    },
+    {
+      "count": 12,
+      "name": "WorkAccess"
+    },
+    {
+      "count": 12,
+      "name": "DecisionTableSourceCriteria"
+    },
+    {
+      "count": 13,
+      "name": "IdentityVerificationProcFld"
+    },
+    {
+      "count": 155,
+      "name": "WorkOrder"
+    },
+    {
+      "count": 1,
+      "name": "AppointmentSchedulingPolicy"
+    },
+    {
+      "count": 8,
+      "name": "NamedCredential"
+    },
+    {
+      "count": 1,
+      "name": "ExternalDataSource"
+    },
+    {
+      "count": 1,
+      "name": "TenantSecurityMonitorMetric"
+    },
+    {
+      "count": 6,
+      "name": "CommerceEntitlementBuyerGroup"
+    },
+    {
+      "count": 279,
+      "name": "CommerceEntitlementProduct"
+    },
+    {
+      "count": 2,
+      "name": "DataWeaveResource"
+    },
+    {
+      "count": 7,
+      "name": "BrowserPolicyViolation"
+    },
+    {
+      "count": 22,
+      "name": "PromotionMarketSegment"
+    },
+    {
+      "count": 1,
+      "name": "LoginHistory"
+    },
+    {
+      "count": 1,
+      "name": "WebStore"
+    },
+    {
+      "count": 1,
+      "name": "WebStoreNetwork"
+    },
+    {
+      "count": 43,
+      "name": "ProductCategory"
+    },
+    {
+      "count": 1,
+      "name": "WebStorePricebook"
+    },
+    {
+      "count": 6,
+      "name": "BuyerGroup"
+    },
+    {
+      "count": 9,
+      "name": "BuyerGroupMember"
+    },
+    {
+      "count": 2,
+      "name": "PipelineInspectionListView"
+    },
+    {
+      "count": 8900,
+      "name": "SetupAuditTrail"
+    },
+    {
+      "count": 231,
+      "name": "ProductCategoryProduct"
+    },
+    {
+      "count": 4,
+      "name": "ProductCatalog"
+    },
+    {
+      "count": 5600,
+      "name": "IdpEventLog"
+    },
+    {
+      "count": 136,
+      "name": "UserLogin"
+    },
+    {
+      "count": 4,
+      "name": "SessionHijackingEventStore"
+    },
+    {
+      "count": 7,
+      "name": "BuyerGroupPricebook"
+    },
+    {
+      "count": 40,
+      "name": "ConditionalFormattingPropertyPredicate"
+    },
+    {
+      "count": 130,
+      "name": "ConditionalFormattingPropertyBin"
+    },
+    {
+      "count": 108,
+      "name": "ConditionalFormattingProperty"
+    },
+    {
+      "count": 1,
+      "name": "WebStoreCatalog"
+    },
+    {
+      "count": 13,
+      "name": "ManagedContentSpace"
+    },
+    {
+      "count": 144,
+      "name": "MLPredictionDefinition"
+    },
+    {
+      "count": 844,
+      "name": "FlowRecord"
+    },
+    {
+      "count": 7,
+      "name": "WorkPlanTemplate"
+    },
+    {
+      "count": 2,
+      "name": "ShippingConfigurationSet"
+    },
+    {
+      "count": 2,
+      "name": "RuleLibraryVersion"
+    }
+  ]
+}

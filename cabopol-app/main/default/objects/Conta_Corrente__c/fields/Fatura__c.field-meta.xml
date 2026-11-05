@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fatura__c</fullName>
+    <description>Optional invoice related to this entry.</description>
+    <inlineHelpText>Fatura relacionada com este movimento, se aplicável.</inlineHelpText>
+    <label>Fatura</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Fatura__c</referenceTo>
+    <relationshipLabel>Movimentos</relationshipLabel>
+    <relationshipName>Movimentos</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,41 @@
+# Cabopol Salesforce demo
+
+Salesforce DX project that adapts an SDO org into a sales demo for Cabopol, a B2B maker of polymer compounds. All clients, orders, invoices and prices in the demo are fictitious. Prices are illustrative, because Cabopol does not publish any.
+
+## What is here
+
+| Folder | Contents |
+| --- | --- |
+| `cabopol-app/` | The metadata to deploy: app, pages, layouts, objects, fields, LWC, reports, email prompt template, permission set and pt_PT translations |
+| `scripts/cabopol/` | Metadata generator, demo data load and removal, and verification scripts |
+| `data/cabopol-demo/` | Demo quote file and the list of loaded demo records, used by the removal script |
+| `analysis/` | Read-only inventory of the org, dependencies, record counts and screenshots |
+
+`force-app/` is deliberately not in this repository. It is a 123 MB reference copy of the whole SDO org, is not part of `packageDirectories`, and must never be deployed. To recreate it, retrieve the metadata from the org.
+
+## Deploy
+
+Requires the Salesforce CLI and a login to the org.
+
+```
+sf org login web --alias <alias>
+sf project deploy start --source-dir cabopol-app --target-org <alias> --dry-run
+sf project deploy start --source-dir cabopol-app --target-org <alias>
+```
+
+Deploying a changed prompt template does not change its published version, even when the deploy reports success. Remove both version ids from the source, deploy, read the new id back, then set it as the active version.
+
+## Demo data
+
+Run these from the project root:
+
+```
+python scripts/cabopol/load_demo_data.py <alias>
+python scripts/cabopol/cleanup_demo_data.py <alias>
+```
+
+Do not set a demo order to Activated. That fires the active `RC_` flows, which create assets and billing records.
+
+## Rules for this repository
+
+Keep secrets, tokens, login URLs and real personal or business data out of it. Pass real addresses to scripts as arguments rather than writing them in the files.

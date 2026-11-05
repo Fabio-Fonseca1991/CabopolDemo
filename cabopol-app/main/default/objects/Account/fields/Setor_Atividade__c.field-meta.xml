@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Setor_Atividade__c</fullName>
+    <description>Top-level sectors published on the Cabopol website.</description>
+    <inlineHelpText>Setor principal em que o cliente utiliza compostos poliméricos.</inlineHelpText>
+    <label>Setor de Atividade</label>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cabos e Fios</fullName>
+                <default>false</default>
+                <label>Cabos e Fios</label>
+            </value>
+            <value>
+                <fullName>Injecao e Extrusao</fullName>
+                <default>false</default>
+                <label>Injeção e Extrusão</label>
+            </value>
+            <value>
+                <fullName>Calcado</fullName>
+                <default>false</default>
+                <label>Calçado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <required>false</required>
+    <type>Picklist</type>
+</CustomField>

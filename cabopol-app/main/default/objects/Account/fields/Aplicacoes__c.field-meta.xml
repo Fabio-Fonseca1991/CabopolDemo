@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aplicacoes__c</fullName>
+    <description>Application areas taken from the Cabopol website application filter.</description>
+    <inlineHelpText>Selecione todas as aplicações relevantes para este cliente.</inlineHelpText>
+    <label>Aplicações</label>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Automovel</fullName>
+                <default>false</default>
+                <label>Automóvel</label>
+            </value>
+            <value>
+                <fullName>Bens de Consumo e Cuidados Pessoais</fullName>
+                <default>false</default>
+                <label>Bens de Consumo &amp; Cuidados Pessoais</label>
+            </value>
+            <value>
+                <fullName>Brinquedos Desporto e Ferramentas</fullName>
+                <default>false</default>
+                <label>Brinquedos, Desporto &amp; Ferramentas</label>
+            </value>
+            <value>
+                <fullName>Cabo Automovel</fullName>
+                <default>false</default>
+                <label>Cabo Automóvel</label>
+            </value>
+            <value>
+                <fullName>Construcao</fullName>
+                <default>false</default>
+                <label>Construção</label>
+            </value>
+            <value>
+                <fullName>Cuidados Pessoais e Medico</fullName>
+                <default>false</default>
+                <label>Cuidados Pessoais &amp; Médico</label>
+            </value>
+            <value>
+                <fullName>Eletrico e Eletronica</fullName>
+                <default>false</default>
+                <label>Elétrico &amp; Eletrónica</label>
+            </value>
+            <value>
+                <fullName>Eletrodomesticos e Utensilios de Cozinha</fullName>
+                <default>false</default>
+                <label>Eletrodomésticos &amp; Utensílios de Cozinha</label>
+            </value>
+            <value>
+                <fullName>Energia</fullName>
+                <default>false</default>
+                <label>Energia</label>
+            </value>
+            <value>
+                <fullName>Exterior</fullName>
+                <default>false</default>
+                <label>Exterior</label>
+            </value>
+            <value>
+                <fullName>Industria</fullName>
+                <default>false</default>
+                <label>Indústria</label>
+            </value>
+            <value>
+                <fullName>Interior</fullName>
+                <default>false</default>
+                <label>Interior</label>
+            </value>
+            <value>
+                <fullName>Sob o Capo</fullName>
+                <default>false</default>
+                <label>Sob o Capô</label>
+            </value>
+            <value>
+                <fullName>Telecom</fullName>
+                <default>false</default>
+                <label>Telecom</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+</CustomField>
