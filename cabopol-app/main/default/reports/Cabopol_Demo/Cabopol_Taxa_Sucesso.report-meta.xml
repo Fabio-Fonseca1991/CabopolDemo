@@ -30,7 +30,7 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Taxa de sucesso: últimos 3 anos</title>
+        <title>Taxa de sucesso: 2025 e 2026</title>
         <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
@@ -75,6 +75,6 @@
         <dateColumn>CLOSE_DATE</dateColumn>
         <endDate>2026-12-31</endDate>
         <interval>INTERVAL_CUSTOM</interval>
-        <startDate>2024-01-01</startDate>
+        <startDate>2025-01-01</startDate>
     </timeFrameFilter>
 </Report>

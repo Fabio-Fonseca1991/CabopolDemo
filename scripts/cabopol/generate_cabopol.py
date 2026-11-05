@@ -362,8 +362,8 @@ write("reports/Cabopol_Demo.reportFolder-meta.xml",
       f"{HEAD}<ReportFolder {NS}>\n    <folderShares>\n        <accessLevel>View</accessLevel>\n        <sharedTo>AllInternalUsers</sharedTo>\n        <sharedToType>Group</sharedToType>\n    </folderShares>\n    <name>Cabopol Demo</name>\n</ReportFolder>\n")
 report("Cabopol_Taxa_Sucesso", "Cabopol - Taxa de Sucesso", "Won deals as a share of closed deals per year, current and 2 previous years. Shown on the Account page filtered by the open client.", "Opportunity",
        [("OPPORTUNITY_NAME", False), ("ACCOUNT_NAME", False), ("STAGE_NAME", False), ("AMOUNT.CONVERT", True), ("WON", False), ("CLOSED", False)],
-       group_by("CLOSE_DATE", "Year"), report_chart_xml("HorizontalBar", "CLOSE_DATE", "FORMULA1", None, "Taxa de sucesso: últimos 3 anos"),
-       time_filter("CLOSE_DATE", "2024-01-01", "2026-12-31"),
+       group_by("CLOSE_DATE", "Year"), report_chart_xml("HorizontalBar", "CLOSE_DATE", "FORMULA1", None, "Taxa de sucesso: 2025 e 2026"),
+       time_filter("CLOSE_DATE", "2025-01-01", "2026-12-31"),
        aggregates_xml="    <aggregates>\n        <calculatedFormula>WON:SUM / CLOSED:SUM</calculatedFormula>\n        <datatype>percent</datatype>\n        <developerName>FORMULA1</developerName>\n        <isActive>true</isActive>\n"
                       "        <isCrossBlock>false</isCrossBlock>\n        <masterLabel>Taxa de Sucesso</masterLabel>\n        <scale>0</scale>\n    </aggregates>\n", params_xml=opp_params("closed"))
 report("Cabopol_Faturacao_Ano", "Cabopol - Faturação por Ano", "Fictitious invoices per year, excluding cancelled ones, converted to EUR at the demo rates. Shown on the Account page filtered by the open client.", "CustomEntity$Fatura__c@Fatura__c.Cliente__c",

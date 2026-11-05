@@ -84,7 +84,7 @@ for label, q in [
     ("Assets on demo accounts", f"SELECT COUNT() FROM Asset WHERE AccountId IN ('{ids}')"),
     ("Orders Activated", f"SELECT COUNT() FROM Order WHERE AccountId IN ('{ids}') AND Status = 'Activated'"),
     ("Billing schedules on demo orders", f"SELECT COUNT() FROM BillingSchedule WHERE BillingAccountId IN ('{ids}')"),
-    ("Contracts beyond the 4 loaded", f"SELECT COUNT() FROM Contract WHERE AccountId IN ('{ids}') AND External_ID__c = null"),
+    ("Contracts the loader did not create", f"SELECT COUNT() FROM Contract WHERE AccountId IN ('{ids}') AND External_ID__c = null"),
     ("Entitlements on demo accounts", f"SELECT COUNT() FROM Entitlement WHERE AccountId IN ('{ids}')"),
     ("Pending routing items", "SELECT COUNT() FROM PendingServiceRouting WHERE WorkItem.Type = 'Case' AND CreatedDate = TODAY"),
 ]:
