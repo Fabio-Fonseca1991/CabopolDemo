@@ -4,6 +4,10 @@
     <description>Application areas taken from the Cabopol website application filter.</description>
     <inlineHelpText>Selecione todas as aplicações relevantes para este cliente.</inlineHelpText>
     <label>Aplicações</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -81,6 +85,4 @@
         </valueSetDefinition>
     </valueSet>
     <visibleLines>6</visibleLines>
-    <required>false</required>
-    <type>MultiselectPicklist</type>
 </CustomField>

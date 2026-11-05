@@ -4,6 +4,10 @@
     <description>Visit report: whether the decision maker attended.</description>
     <inlineHelpText>Indique se o decisor esteve presente na visita.</inlineHelpText>
     <label>Decisor Presente?</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -20,6 +24,4 @@
             </value>
         </valueSetDefinition>
     </valueSet>
-    <required>false</required>
-    <type>Picklist</type>
 </CustomField>

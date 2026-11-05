@@ -4,6 +4,10 @@
     <description>Cabopol product families the customer is interested in.</description>
     <inlineHelpText>Famílias de compostos Cabopol de interesse para este cliente.</inlineHelpText>
     <label>Famílias de Interesse</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -36,6 +40,4 @@
         </valueSetDefinition>
     </valueSet>
     <visibleLines>5</visibleLines>
-    <required>false</required>
-    <type>MultiselectPicklist</type>
 </CustomField>

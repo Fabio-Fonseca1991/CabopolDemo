@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Avaliação do potencial de venda após a visita. --></help>
+    <label><!-- Potencial de Venda --></label>
+    <name>Potencial_Venda__c</name>
+    <picklistValues>
+        <masterLabel>Alto</masterLabel>
+        <translation><!-- Alto --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Baixo</masterLabel>
+        <translation><!-- Baixo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Encomenda Confirmada</masterLabel>
+        <translation><!-- Encomenda Confirmada --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Médio</masterLabel>
+        <translation><!-- Médio --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -4,6 +4,10 @@
     <description>Top-level sectors published on the Cabopol website.</description>
     <inlineHelpText>Setor principal em que o cliente utiliza compostos poliméricos.</inlineHelpText>
     <label>Setor de Atividade</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -25,6 +29,4 @@
             </value>
         </valueSetDefinition>
     </valueSet>
-    <required>false</required>
-    <type>Picklist</type>
 </CustomField>

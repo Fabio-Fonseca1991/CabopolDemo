@@ -49,6 +49,7 @@
             <operator>notEqual</operator>
             <value>Anulada</value>
         </criteriaItems>
+        <language>en_US</language>
     </filter>
     <format>Summary</format>
     <groupingsDown>
@@ -57,6 +58,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Cabopol - Faturação por Ano</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>CustomEntity$Fatura__c@Fatura__c.Cliente__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

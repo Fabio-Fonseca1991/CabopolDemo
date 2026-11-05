@@ -9,11 +9,11 @@
         <translation>Alta</translation>
     </valueTranslation>
     <valueTranslation>
-        <masterLabel>Medium</masterLabel>
-        <translation>Média</translation>
-    </valueTranslation>
-    <valueTranslation>
         <masterLabel>Low</masterLabel>
         <translation>Baixa</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Medium</masterLabel>
+        <translation>Média</translation>
     </valueTranslation>
 </StandardValueSetTranslation>

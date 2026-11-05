@@ -7,6 +7,40 @@
     <description>Commercial deal in the Cabopol demo, using the existing sales stages.</description>
     <label>Negócio Cabopol</label>
     <picklistValues>
+        <picklist>Decisor_Presente__c</picklist>
+        <values>
+            <fullName>Nao</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Familias_Discutidas__c</picklist>
+        <values>
+            <fullName>Lacoflex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Polyamis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Polyprime</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sofiplus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sofiprime</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
@@ -73,89 +107,40 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Products__c</picklist>
+        <picklist>Potencial_Venda__c</picklist>
         <values>
-            <fullName>GC1000 series</fullName>
+            <fullName>Alto</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>GC10001</fullName>
+            <fullName>Baixo</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>GC20002</fullName>
+            <fullName>Encomenda Confirmada</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>GC5000 series</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>GC50000</fullName>
+            <fullName>Medio</fullName>
             <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>SDO_Sales_Competitor__c</picklist>
+        <picklist>Seguimento_Recomendado__c</picklist>
         <values>
-            <fullName>Competitor A</fullName>
+            <fullName>Agendar Nova Visita</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Competitor B</fullName>
+            <fullName>Enviar Ficha Tecnica</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Competitor C</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>SDO_Sales_Contract_Terms__c</picklist>
-        <values>
-            <fullName>Non-Standard</fullName>
+            <fullName>Enviar Proposta</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Standard</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>SDO_Sales_Reason_Lost__c</picklist>
-        <values>
-            <fullName>No Decision</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Other</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Price</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Product Issues</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Relationship</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>SDO_Sales_Winning_Competitor__c</picklist>
-        <values>
-            <fullName>Competitor A</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Competitor B</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Competitor C</fullName>
+            <fullName>Sem Seguimento</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -171,78 +156,6 @@
         </values>
         <values>
             <fullName>Services</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Decisor_Presente__c</picklist>
-        <values>
-            <fullName>Sim</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Nao</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Potencial_Venda__c</picklist>
-        <values>
-            <fullName>Baixo</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Medio</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Alto</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Encomenda Confirmada</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Familias_Discutidas__c</picklist>
-        <values>
-            <fullName>Lacoflex</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sofiplus</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sofiprime</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Polyprime</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Polyamis</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Seguimento_Recomendado__c</picklist>
-        <values>
-            <fullName>Agendar Nova Visita</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Enviar Proposta</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Enviar Ficha Tecnica</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sem Seguimento</fullName>
             <default>false</default>
         </values>
     </picklistValues>

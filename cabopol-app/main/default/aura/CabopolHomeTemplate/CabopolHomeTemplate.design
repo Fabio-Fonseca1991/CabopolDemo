@@ -1,0 +1,3 @@
+<design:component label="Cabopol — Página completa">
+    <flexipage:template><flexipage:region name="main" defaultWidth="LARGE" /></flexipage:template>
+</design:component>

@@ -4,6 +4,10 @@
     <description>Agreed payment terms, shown in the Financeiro area of the demo.</description>
     <inlineHelpText>Condições de pagamento acordadas com o cliente.</inlineHelpText>
     <label>Condições de Pagamento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -30,6 +34,4 @@
             </value>
         </valueSetDefinition>
     </valueSet>
-    <required>false</required>
-    <type>Picklist</type>
 </CustomField>

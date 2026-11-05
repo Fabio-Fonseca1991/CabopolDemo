@@ -9,4 +9,40 @@
         <value>Clientes</value>
     </caseValues>
     <gender>Masculine</gender>
+    <layouts>
+        <layout>Cliente Cabopol</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Declaração para Recolha de Dados Pessoais --></label>
+            <section>Declaração para Recolha de Dados Pessoais</section>
+        </sections>
+        <sections>
+            <label><!-- Informações da Conta --></label>
+            <section>Informações da Conta</section>
+        </sections>
+        <sections>
+            <label><!-- Morada --></label>
+            <section>Morada</section>
+        </sections>
+        <sections>
+            <label><!-- Pagamento --></label>
+            <section>Pagamento</section>
+        </sections>
+        <sections>
+            <label><!-- Perfil Industrial --></label>
+            <section>Perfil Industrial</section>
+        </sections>
+        <sections>
+            <label><!-- Referência ERP --></label>
+            <section>Referência ERP</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Industrial B2B customer in the Cabopol demo. --></description>
+        <label><!-- Cliente Cabopol --></label>
+        <name>Cliente_Cabopol</name>
+    </recordTypes>
 </CustomObjectTranslation>

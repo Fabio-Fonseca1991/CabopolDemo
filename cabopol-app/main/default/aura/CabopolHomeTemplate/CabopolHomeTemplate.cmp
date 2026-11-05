@@ -1,0 +1,4 @@
+<aura:component implements="lightning:homeTemplate" access="global">
+    <aura:attribute name="main" type="Aura.Component[]" />
+    <div class="slds-p-around_small">{!v.main}</div>
+</aura:component>

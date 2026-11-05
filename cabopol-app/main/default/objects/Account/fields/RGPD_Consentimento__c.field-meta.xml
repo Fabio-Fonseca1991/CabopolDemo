@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>RGPD_Consentimento__c</fullName>
+    <defaultValue>false</defaultValue>
     <description>Records that the personal data collection declaration was obtained.</description>
     <inlineHelpText>Marque quando a declaração de recolha de dados pessoais tiver sido obtida.</inlineHelpText>
     <label>RGPD</label>
-    <defaultValue>false</defaultValue>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Checkbox</type>
 </CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Setor principal em que o cliente utiliza compostos poliméricos. --></help>
+    <label><!-- Setor de Atividade --></label>
+    <name>Setor_Atividade__c</name>
+    <picklistValues>
+        <masterLabel>Cabos e Fios</masterLabel>
+        <translation><!-- Cabos e Fios --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Calçado</masterLabel>
+        <translation><!-- Calçado --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Injeção e Extrusão</masterLabel>
+        <translation><!-- Injeção e Extrusão --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

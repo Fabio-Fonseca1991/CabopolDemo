@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Referência ilustrativa do cliente no ERP. Não existe integração com o PHC nesta demonstração. --></help>
+    <label><!-- N.º Cliente PHC --></label>
+    <name>Numero_Cliente_PHC__c</name>
+</CustomFieldTranslation>

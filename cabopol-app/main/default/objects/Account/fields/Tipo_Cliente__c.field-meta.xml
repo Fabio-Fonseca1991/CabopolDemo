@@ -4,6 +4,10 @@
     <description>Customer role in the polymer value chain; illustrative values to confirm with Cabopol.</description>
     <inlineHelpText>Papel do cliente na cadeia de valor: fabricante de cabos, transformador, distribuidor, etc.</inlineHelpText>
     <label>Tipo de Cliente</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -35,6 +39,4 @@
             </value>
         </valueSetDefinition>
     </valueSet>
-    <required>false</required>
-    <type>Picklist</type>
 </CustomField>

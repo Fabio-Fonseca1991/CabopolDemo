@@ -4,6 +4,10 @@
     <description>Visit report: Cabopol product families discussed.</description>
     <inlineHelpText>Famílias de compostos abordadas com o cliente.</inlineHelpText>
     <label>Famílias Discutidas</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -36,6 +40,4 @@
         </valueSetDefinition>
     </valueSet>
     <visibleLines>5</visibleLines>
-    <required>false</required>
-    <type>MultiselectPicklist</type>
 </CustomField>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Famílias de compostos Cabopol de interesse para este cliente. --></help>
+    <label><!-- Famílias de Interesse --></label>
+    <name>Familias_Interesse__c</name>
+    <picklistValues>
+        <masterLabel>Lacoflex</masterLabel>
+        <translation><!-- Lacoflex --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Polyamis</masterLabel>
+        <translation><!-- Polyamis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Polyprime</masterLabel>
+        <translation><!-- Polyprime --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sofiplus</masterLabel>
+        <translation><!-- Sofiplus --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sofiprime</masterLabel>
+        <translation><!-- Sofiprime --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

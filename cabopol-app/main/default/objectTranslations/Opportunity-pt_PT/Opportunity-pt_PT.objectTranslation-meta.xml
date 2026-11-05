@@ -9,4 +9,20 @@
         <value>Negócios</value>
     </caseValues>
     <gender>Masculine</gender>
+    <layouts>
+        <layout>Negocio Cabopol</layout>
+        <sections>
+            <label><!-- Informações do Negócio --></label>
+            <section>Informações do Negócio</section>
+        </sections>
+        <sections>
+            <label><!-- Relatório de Visita --></label>
+            <section>Relatório de Visita</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Commercial deal in the Cabopol demo, using the existing sales stages. --></description>
+        <label><!-- Negócio Cabopol --></label>
+        <name>Negocio_Cabopol</name>
+    </recordTypes>
 </CustomObjectTranslation>

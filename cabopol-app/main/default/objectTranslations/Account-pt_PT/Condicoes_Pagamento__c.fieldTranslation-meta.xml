@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Condições de pagamento acordadas com o cliente. --></help>
+    <label><!-- Condições de Pagamento --></label>
+    <name>Condicoes_Pagamento__c</name>
+    <picklistValues>
+        <masterLabel>30 Dias</masterLabel>
+        <translation><!-- 30 Dias --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>60 Dias</masterLabel>
+        <translation><!-- 60 Dias --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>90 Dias</masterLabel>
+        <translation><!-- 90 Dias --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pronto Pagamento</masterLabel>
+        <translation><!-- Pronto Pagamento --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

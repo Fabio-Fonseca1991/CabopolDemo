@@ -4,6 +4,10 @@
     <description>Visit report: sales potential assessed by the commercial team.</description>
     <inlineHelpText>Avaliação do potencial de venda após a visita.</inlineHelpText>
     <label>Potencial de Venda</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -30,6 +34,4 @@
             </value>
         </valueSetDefinition>
     </valueSet>
-    <required>false</required>
-    <type>Picklist</type>
 </CustomField>

@@ -4,6 +4,10 @@
     <description>Sustainable compound lines published by Cabopol that interest the customer.</description>
     <inlineHelpText>Indique se o cliente procura compostos reciclados ou biobased.</inlineHelpText>
     <label>Soluções Eco</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
@@ -21,6 +25,4 @@
         </valueSetDefinition>
     </valueSet>
     <visibleLines>3</visibleLines>
-    <required>false</required>
-    <type>MultiselectPicklist</type>
 </CustomField>

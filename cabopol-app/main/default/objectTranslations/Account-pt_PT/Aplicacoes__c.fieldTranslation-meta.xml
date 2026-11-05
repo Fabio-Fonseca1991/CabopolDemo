@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Selecione todas as aplicações relevantes para este cliente. --></help>
+    <label><!-- Aplicações --></label>
+    <name>Aplicacoes__c</name>
+    <picklistValues>
+        <masterLabel>Automóvel</masterLabel>
+        <translation><!-- Automóvel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bens de Consumo &amp; Cuidados Pessoais</masterLabel>
+        <translation><!-- Bens de Consumo &amp; Cuidados Pessoais --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brinquedos, Desporto &amp; Ferramentas</masterLabel>
+        <translation><!-- Brinquedos, Desporto &amp; Ferramentas --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cabo Automóvel</masterLabel>
+        <translation><!-- Cabo Automóvel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Construção</masterLabel>
+        <translation><!-- Construção --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cuidados Pessoais &amp; Médico</masterLabel>
+        <translation><!-- Cuidados Pessoais &amp; Médico --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Eletrodomésticos &amp; Utensílios de Cozinha</masterLabel>
+        <translation><!-- Eletrodomésticos &amp; Utensílios de Cozinha --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Elétrico &amp; Eletrónica</masterLabel>
+        <translation><!-- Elétrico &amp; Eletrónica --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Energia</masterLabel>
+        <translation><!-- Energia --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Exterior</masterLabel>
+        <translation><!-- Exterior --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Indústria</masterLabel>
+        <translation><!-- Indústria --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Interior</masterLabel>
+        <translation><!-- Interior --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sob o Capô</masterLabel>
+        <translation><!-- Sob o Capô --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Telecom</masterLabel>
+        <translation><!-- Telecom --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

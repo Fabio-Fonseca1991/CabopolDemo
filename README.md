@@ -6,10 +6,12 @@ Salesforce DX project that adapts an SDO org into a sales demo for Cabopol, a B2
 
 | Folder | Contents |
 | --- | --- |
-| `cabopol-app/` | The metadata to deploy: app, pages, layouts, objects, fields, LWC, reports, email prompt template, permission set and pt_PT translations |
+| `cabopol-app/` | The metadata to deploy: app, pages, home page, layouts, objects, fields, LWC, Apex, reports, report types, email prompt template, permission set and pt_PT translations. Synced from the org on 2026-11-05 |
 | `scripts/cabopol/` | Metadata generator, demo data load and removal, and verification scripts |
 | `data/cabopol-demo/` | Demo quote file and the list of loaded demo records, used by the removal script |
 | `analysis/` | Read-only inventory of the org, dependencies, record counts and screenshots |
+
+`scripts/cabopol/generate_cabopol.py` does not know about the home page or about changes made directly in the org, such as the layout and client page edits. Running it overwrites those files, so review `git diff` afterwards and keep what the org already has.
 
 `force-app/` is deliberately not in this repository. It is a 123 MB reference copy of the whole SDO org, is not part of `packageDirectories`, and must never be deployed. To recreate it, retrieve the metadata from the org.
 

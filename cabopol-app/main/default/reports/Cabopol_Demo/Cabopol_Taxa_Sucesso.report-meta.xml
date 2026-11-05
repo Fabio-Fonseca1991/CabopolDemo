@@ -63,8 +63,20 @@
     </groupingsDown>
     <name>Cabopol - Taxa de Sucesso</name>
     <params>
+        <name>terr</name>
+        <value>all</value>
+    </params>
+    <params>
         <name>open</name>
         <value>closed</value>
+    </params>
+    <params>
+        <name>probability</name>
+        <value>&gt;0</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
     </params>
     <reportType>Opportunity</reportType>
     <scope>organization</scope>
