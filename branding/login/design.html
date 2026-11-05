@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Source for cabopol-login-right.jpg. Screenshot the #art element at 1800x1600 (device scale 1) and save as JPEG. The left edge must stay #273c59 to match the login panel. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#273c59}
+  #art{position:relative;width:1800px;height:1600px;overflow:hidden;background:#273c59}
+  svg{position:absolute;inset:0}
+  .copy{position:absolute;left:72px;top:0;width:560px;color:#fff;font-family:"Inter",sans-serif}
+  .logo{position:absolute;left:72px;top:86px;width:236px}
+  h1{position:absolute;left:72px;top:196px;margin:0;font-family:"Inter Display";font-weight:900;font-style:italic;
+     font-size:62px;line-height:.98;letter-spacing:-.5px;color:#fff;text-transform:uppercase;white-space:nowrap}
+  .bar{position:absolute;left:74px;top:410px;width:64px;height:4px;background:#E2233A;border-radius:2px}
+  p{position:absolute;left:72px;top:436px;margin:0;width:440px;font-family:"Inter";font-size:17px;line-height:1.55;color:#C7D2E3}
+</style></head>
+<body>
+<div id="art">
+  <svg id="s" width="1800" height="1600" viewBox="0 0 1800 1600"></svg>
+  <img class="logo" src="logo_white.png">
+  <h1>Reengineering<br>the future of<br>polymers</h1>
+  <div class="bar"></div>
+  <p>Como líder em compostos termoplásticos e reticulados, a Cabopol está a inovar com materiais concebidos para desempenho superior e sustentabilidade.</p>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg", s=document.getElementById('s');
+const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+const defs=el('defs',{});
+defs.innerHTML=`
+ <radialGradient id="glow" cx="700" cy="760" r="900" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#3f5f8f" stop-opacity=".55"/><stop offset=".55" stop-color="#2c4468" stop-opacity=".25"/><stop offset="1" stop-color="#273c59" stop-opacity="0"/></radialGradient>
+ <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2a42" stop-opacity="0"/><stop offset="1" stop-color="#16243a" stop-opacity=".75"/></linearGradient>
+ <linearGradient id="leftfade" x1="0" x2="1"><stop offset="0" stop-color="#273c59" stop-opacity="1"/><stop offset=".12" stop-color="#273c59" stop-opacity="1"/><stop offset=".55" stop-color="#273c59" stop-opacity=".6"/><stop offset="1" stop-color="#273c59" stop-opacity="0"/></linearGradient>
+ <linearGradient id="strand" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="strandRed" x1="0" x2="1"><stop offset="0" stop-color="#E2233A" stop-opacity="0"/><stop offset=".3" stop-color="#ff3b52"/><stop offset="1" stop-color="#E2233A" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="strandCu" x1="0" x2="1"><stop offset="0" stop-color="#e0a070" stop-opacity="0"/><stop offset=".3" stop-color="#f0b37f"/><stop offset="1" stop-color="#c98a5a" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="strandUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="strandUpRed" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3b52" stop-opacity="0"/><stop offset=".3" stop-color="#ff3b52"/><stop offset="1" stop-color="#E2233A" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="strandUpCu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f0b37f" stop-opacity="0"/><stop offset=".3" stop-color="#f0b37f"/><stop offset="1" stop-color="#c98a5a" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="strandIn" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+ <linearGradient id="strandInRed" x1="0" x2="1"><stop offset="0" stop-color="#ff3b52" stop-opacity="0"/><stop offset="1" stop-color="#ff3b52" stop-opacity=".9"/></linearGradient>
+ <radialGradient id="sheath" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#2a3d5c"/><stop offset="1" stop-color="#121d30"/></radialGradient>
+ <radialGradient id="ins" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e6ebf2"/><stop offset="1" stop-color="#8e9cb2"/></radialGradient>
+ <radialGradient id="cu" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f6c08f"/><stop offset=".55" stop-color="#c47c48"/><stop offset="1" stop-color="#6e3d20"/></radialGradient>
+ <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#081120" flood-opacity=".6"/></filter>
+ <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse">
+   <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97" fill="none" stroke="#9fb4d6" stroke-width="1"/></pattern>
+ <radialGradient id="hexmask" cx="1350" cy="260" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <mask id="hm"><rect width="1800" height="1600" fill="url(#hexmask)"/></mask>
+`;
+
+// atmosphere
+el('rect',{width:1800,height:1600,fill:'url(#glow)'});
+el('rect',{width:1800,height:1600,fill:'url(#deep)'});
+// molecular lattice, top right
+el('rect',{width:1800,height:1600,fill:'url(#hex)',opacity:.13,mask:'url(#hm)'});
+// lattice nodes
+for(let i=0;i<46;i++){const x=900+rnd()*900,y=rnd()*620;const d=Math.hypot(x-1350,y-260);if(d>560)continue;
+  el('circle',{cx:x,cy:y,r:1.5+rnd()*2.5,fill:'#cfe0ff',opacity:(.5-d/1400).toFixed(2)})}
+
+// cable centre
+const CX=700, CY=830;
+// big faint echo rings
+for(let k=0;k<6;k++) el('circle',{cx:CX,cy:CY,r:250+k*95,fill:'none',stroke:'#a9bfe3','stroke-width':1,opacity:(.12-k*.017).toFixed(3)});
+
+// fibre strands: rise from the cable through the top of the frame
+const g=el('g',{});
+const glowG=el('g',{filter:'url(#blur6)',opacity:.6});
+function path(x0,y0,x1,y1,x2,y2,x3,y3,kind,grad){
+  const d=`M${x0},${y0} C${x1},${y1} ${x2},${y2} ${x3},${y3}`;
+  const w=kind==='white'?(0.6+rnd()*1.5):(1.8+rnd()*1.4);
+  const op=kind==='white'?(.16+rnd()*.4):.95;
+  el('path',{d,fill:'none',stroke:grad,'stroke-width':w,opacity:op.toFixed(2),'stroke-linecap':'round'},g);
+  if(kind!=='white') el('path',{d,fill:'none',stroke:grad,'stroke-width':w*5,opacity:.8},glowG);
+}
+const G={white:'url(#strandUp)',red:'url(#strandUpRed)',cu:'url(#strandUpCu)'};
+function up(i,n,kind){
+  const t=i/(n-1);
+  const a0=-2.0+t*2.2, r0=30+rnd()*70;
+  const x0=CX+Math.cos(a0)*r0, y0=CY+Math.sin(a0)*r0;
+  const x3=CX-40+t*1200+(rnd()-.5)*60, y3=-40;            // exits through the top
+  const x1=CX+20+t*160+(rnd()-.5)*40, y1=CY-300-rnd()*60;
+  const x2=CX-20+t*700+(rnd()-.5)*80, y2=260+rnd()*120-t*120;
+  path(x0,y0,x1,y1,x2,y2,x3,y3,kind,G[kind]);
+}
+const N=64;
+for(let i=0;i<N;i++) up(i,N,'white');
+[6,19,34,52].forEach(i=>up(i,N,'red'));
+[12,27,44].forEach(i=>up(i,N,'cu'));
+// a quieter bundle drifting in from the lower left, so tall screens stay full
+for(let i=0;i<26;i++){
+  const t=i/25, y0=690+t*700;
+  const a=Math.PI*(0.65+t*0.35), r0=40+rnd()*60;
+  path(-20,y0, 260,y0+20-rnd()*40, CX-300,CY+40+t*160, CX+Math.cos(a)*r0, CY+Math.sin(a)*r0,
+       i%9===4?'red':'white', i%9===4?'url(#strandInRed)':'url(#strandIn)');
+}
+// soft glow behind cable
+el('circle',{cx:CX,cy:CY,r:230,fill:'#E2233A',opacity:.14,filter:'url(#blur18)'});
+el('circle',{cx:CX,cy:CY,r:300,fill:'#6f9be0',opacity:.10,filter:'url(#blur18)'});
+
+// cable cross-section
+const cab=el('g',{filter:'url(#shadow)'});
+el('circle',{cx:CX,cy:CY,r:200,fill:'url(#sheath)'},cab);
+el('circle',{cx:CX,cy:CY,r:200,fill:'none',stroke:'#5b7aa8','stroke-width':1.5,opacity:.6},cab);
+el('circle',{cx:CX,cy:CY,r:178,fill:'#E2233A'},cab);
+el('circle',{cx:CX,cy:CY,r:168,fill:'#1a2840'},cab);
+// three insulated cores
+const cores=[[-90],[30],[150]];
+cores.forEach(([deg],j)=>{
+  const a=deg*Math.PI/180, cx=CX+Math.cos(a)*80, cy=CY+Math.sin(a)*80;
+  el('circle',{cx,cy,r:72,fill:'url(#ins)'},cab);
+  el('circle',{cx,cy,r:72,fill:'none',stroke:j===0?'#E2233A':'#ffffff','stroke-width':j===0?6:0,opacity:.9},cab);
+  el('circle',{cx,cy,r:72,fill:'none',stroke:'#0d1626','stroke-width':2,opacity:.5},cab);
+  el('circle',{cx,cy,r:50,fill:'#4a2f1d'},cab);
+  // stranded copper conductor (hex packed)
+  const rr=7;
+  for(let q=-4;q<=4;q++)for(let r=-4;r<=4;r++){
+    const px=cx+rr*2*(q+r/2), py=cy+rr*Math.sqrt(3)*r;
+    if(Math.hypot(px-cx,py-cy)<=50-rr+0.5) el('circle',{cx:px,cy:py,r:rr-0.6,fill:'url(#cu)'},cab);
+  }
+});
+// filler highlight
+el('circle',{cx:CX,cy:CY,r:16,fill:'#0f1828'},cab);
+// specular arc
+el('path',{d:`M${CX-178},${CY-52} A188,188 0 0 1 ${CX+30},${CY-186}`,fill:'none',stroke:'#fff','stroke-width':3,opacity:.22,'stroke-linecap':'round'},cab);
+
+// polymer pellets / particles
+for(let i=0;i<120;i++){
+  const x=500+rnd()*1300,y=rnd()*1600;const near=Math.hypot(x-CX,y-CY);
+  if(near<230) continue;
+  const r=rnd()<.85?1+rnd()*2:3+rnd()*3;
+  el('circle',{cx:x,cy:y,r,fill:rnd()<.12?'#ff4d63':'#dbe7ff',opacity:(.15+rnd()*.45).toFixed(2)});
+}
+
+// keep left edge identical to the login panel colour
+el('rect',{x:0,y:0,width:260,height:1600,fill:'url(#leftfade)'});
+// soft shade behind text for legibility
+el('rect',{x:0,y:0,width:720,height:600,fill:'url(#leftfade)',opacity:.55});
+</script>
+</body></html>
