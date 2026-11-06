@@ -22,8 +22,8 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Principais clientes por valor · MAD</title>
-        <titleColor>#252B42</titleColor>
+        <title>Top customers by value · MAD</title>
+        <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
     <columns>
@@ -67,7 +67,7 @@
         <field>Account$Name</field>
         <sortOrder>Desc</sortOrder>
     </groupingsDown>
-    <name>MAD Ano — Clientes por valor</name>
+    <name>MAD Year — Customers by value</name>
     <params>
         <name>co</name>
         <value>1</value>

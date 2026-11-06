@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>67.0</apiVersion>
     <isExposed>true</isExposed>
-    <masterLabel>Cabopol - Indicadores do Cliente</masterLabel>
+    <masterLabel>Cabopol - Customer Indicators</masterLabel>
     <description>Shows won opportunities and sales by product for the open Account, filtered automatically by record.</description>
     <targets>
         <target>lightning__RecordPage</target>

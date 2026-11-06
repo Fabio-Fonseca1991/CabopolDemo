@@ -21,8 +21,8 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Oportunidades ganhas · MAD</title>
-        <titleColor>#252B42</titleColor>
+        <title>Won opportunities · MAD</title>
+        <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
     <columns>
@@ -65,7 +65,7 @@
         <field>OPPORTUNITY.CURRENCY_ISO_CODE</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>MAD Ano — Oportunidades ganhas</name>
+    <name>MAD Year — Won opportunities</name>
     <params>
         <name>terr</name>
         <value>all</value>

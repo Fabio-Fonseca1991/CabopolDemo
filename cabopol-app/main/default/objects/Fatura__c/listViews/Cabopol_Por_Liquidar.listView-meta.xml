@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cabopol_Por_Liquidar</fullName>
+    <columns>NAME</columns>
+    <columns>Cliente__c</columns>
+    <columns>Estado__c</columns>
+    <columns>Data_Emissao__c</columns>
+    <columns>Data_Vencimento__c</columns>
+    <columns>Valor__c</columns>
+    <columns>CURRENCY_ISO_CODE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Estado__c</field>
+        <operation>equals</operation>
+        <value>Emitida,Parcialmente Paga,Vencida</value>
+    </filters>
+    <label>Outstanding</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

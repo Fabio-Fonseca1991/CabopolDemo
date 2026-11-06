@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Familias_Interesse__c</fullName>
     <description>Cabopol product families the customer is interested in.</description>
-    <inlineHelpText>Famílias de compostos Cabopol de interesse para este cliente.</inlineHelpText>
-    <label>Famílias de Interesse</label>
+    <inlineHelpText>Cabopol compound families this customer is interested in.</inlineHelpText>
+    <label>Families of Interest</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

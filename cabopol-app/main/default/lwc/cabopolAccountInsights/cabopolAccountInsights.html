@@ -1,5 +1,5 @@
 <template>
-    <lightning-card title="Indicadores do Cliente" icon-name="standard:metrics">
+    <lightning-card title="Customer Indicators" icon-name="standard:metrics">
         <div class="slds-var-p-horizontal_medium">
             <template lwc:if={isLoading}>
                 <div class="loading" role="status">
@@ -12,8 +12,8 @@
             </template>
 
             <template lwc:if={won}>
-                <section aria-label="Oportunidades ganhas">
-                    <h3 class="section-title">Oportunidades ganhas</h3>
+                <section aria-label="Won opportunities">
+                    <h3 class="section-title">Won opportunities</h3>
                     <div class="kpi-grid">
                         <div class="kpi kpi_current">
                             <p class="kpi-label">{currentYearLabel}</p>
@@ -24,11 +24,11 @@
                                 </template>
                             </template>
                             <template lwc:else>
-                                <p class="kpi-empty">Sem valor registado</p>
+                                <p class="kpi-empty">No recorded value</p>
                             </template>
                         </div>
                         <div class="kpi kpi_history">
-                            <p class="kpi-label">Histórico (todos os anos)</p>
+                            <p class="kpi-label">All time (all years)</p>
                             <p class="kpi-count">{won.history.count}</p>
                             <template lwc:if={hasWonHistory}>
                                 <template for:each={won.history.lines} for:item="line">
@@ -36,18 +36,18 @@
                                 </template>
                             </template>
                             <template lwc:else>
-                                <p class="kpi-empty">Sem valor registado</p>
+                                <p class="kpi-empty">No recorded value</p>
                             </template>
                         </div>
                     </div>
                 </section>
 
-                <section aria-label="Vendas por produto">
-                    <h3 class="section-title">Vendas por produto</h3>
+                <section aria-label="Sales by product">
+                    <h3 class="section-title">Sales by product</h3>
                     <template lwc:if={hasSales}>
                         <div class="chart-grid">
                             <div>
-                                <h4 class="chart-title">Quantidade</h4>
+                                <h4 class="chart-title">Quantity</h4>
                                 <ul class="bars">
                                     <template for:each={quantityBars} for:item="bar">
                                         <li class="bar-row" key={bar.key}>
@@ -60,11 +60,11 @@
                                     </template>
                                 </ul>
                                 <template lwc:if={showHiddenQuantity}>
-                                    <p class="more">+{hiddenQuantityCount} produtos não apresentados</p>
+                                    <p class="more">+{hiddenQuantityCount} products not shown</p>
                                 </template>
                             </div>
                             <div>
-                                <h4 class="chart-title">Valor</h4>
+                                <h4 class="chart-title">Value</h4>
                                 <template lwc:if={hasValues}>
                                     <ul class="bars">
                                         <template for:each={valueBars} for:item="bar">
@@ -78,24 +78,24 @@
                                         </template>
                                     </ul>
                                     <template lwc:if={showHiddenValue}>
-                                        <p class="more">+{hiddenValueCount} linhas não apresentadas</p>
+                                        <p class="more">+{hiddenValueCount} rows not shown</p>
                                     </template>
                                 </template>
                                 <template lwc:else>
-                                    <p class="state-message">Sem valores registados.</p>
+                                    <p class="state-message">No recorded values.</p>
                                 </template>
                             </div>
                         </div>
                     </template>
                     <template lwc:else>
-                        <p class="state-message">Este cliente ainda não tem produtos encomendados.</p>
+                        <p class="state-message">This customer has no ordered products yet.</p>
                     </template>
                 </section>
 
                 <template lwc:if={isPartial}>
                     <p class="note note_warning">Apresentados apenas os primeiros 2000 registos.</p>
                 </template>
-                <p class="note">Baseado em encomendas fora de rascunho. Valores apresentados por moeda, sem conversão.</p>
+                
             </template>
         </div>
     </lightning-card>

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Próxima ação recomendada após a visita. --></help>
-    <label><!-- Seguimento Recomendado --></label>
+    <help><!-- Recommended next action after the visit. --></help>
+    <label><!-- Recommended Follow-up --></label>
     <name>Seguimento_Recomendado__c</name>
     <picklistValues>
-        <masterLabel>Agendar Nova Visita</masterLabel>
-        <translation><!-- Agendar Nova Visita --></translation>
+        <masterLabel>No Follow-up</masterLabel>
+        <translation><!-- No Follow-up --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Enviar Ficha Técnica</masterLabel>
-        <translation><!-- Enviar Ficha Técnica --></translation>
+        <masterLabel>Schedule New Visit</masterLabel>
+        <translation><!-- Schedule New Visit --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Enviar Proposta</masterLabel>
-        <translation><!-- Enviar Proposta --></translation>
+        <masterLabel>Send Data Sheet</masterLabel>
+        <translation><!-- Send Data Sheet --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Sem Seguimento</masterLabel>
-        <translation><!-- Sem Seguimento --></translation>
+        <masterLabel>Send Proposal</masterLabel>
+        <translation><!-- Send Proposal --></translation>
     </picklistValues>
 </CustomFieldTranslation>

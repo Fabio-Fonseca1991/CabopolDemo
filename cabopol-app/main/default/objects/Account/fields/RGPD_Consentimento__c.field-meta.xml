@@ -3,8 +3,8 @@
     <fullName>RGPD_Consentimento__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Records that the personal data collection declaration was obtained.</description>
-    <inlineHelpText>Marque quando a declaração de recolha de dados pessoais tiver sido obtida.</inlineHelpText>
-    <label>RGPD</label>
+    <inlineHelpText>Tick when the personal data collection statement has been obtained.</inlineHelpText>
+    <label>GDPR</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <type>Checkbox</type>

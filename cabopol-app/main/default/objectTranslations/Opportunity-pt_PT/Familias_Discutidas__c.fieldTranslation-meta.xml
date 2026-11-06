@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Famílias de compostos abordadas com o cliente. --></help>
-    <label><!-- Famílias Discutidas --></label>
+    <help><!-- Compound families discussed with the customer. --></help>
+    <label><!-- Families Discussed --></label>
     <name>Familias_Discutidas__c</name>
     <picklistValues>
         <masterLabel>Lacoflex</masterLabel>

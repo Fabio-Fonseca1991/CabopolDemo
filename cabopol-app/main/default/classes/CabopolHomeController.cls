@@ -3,14 +3,14 @@ public with sharing class CabopolHomeController {
     @AuraEnabled(cacheable=true)
     public static Map<String, Object> getOverview(String currencyCode, String period) {
         if (period != 'YEAR' && period != 'ALL') {
-            throw new AuraHandledException('Selecione Ano atual ou Histórico.');
+            throw new AuraHandledException('Select Current year or All time.');
         }
         List<String> currencies = new List<String>();
         for (CurrencyType currencyRecord : [SELECT IsoCode FROM CurrencyType WHERE IsActive = true ORDER BY IsoCode]) {
             currencies.add(currencyRecord.IsoCode);
         }
         if (!currencies.contains(currencyCode)) {
-            throw new AuraHandledException('Selecione uma moeda ativa.');
+            throw new AuraHandledException('Select an active currency.');
         }
         Date startDate = Date.newInstance(Date.today().year(), 1, 1);
         Date endDate = startDate.addYears(1);
@@ -23,7 +23,7 @@ public with sharing class CabopolHomeController {
             + Database.countQueryWithBinds('SELECT COUNT() FROM Order WHERE ' + orderFilter, binds, AccessLevel.USER_MODE)
             + Database.countQueryWithBinds('SELECT COUNT() FROM OrderItem WHERE ' + lineFilter, binds, AccessLevel.USER_MODE);
         if (rows > MAX_ROWS) {
-            throw new AuraHandledException('O período excede 45 000 registos. Selecione Ano atual; não foram apresentados totais parciais.');
+            throw new AuraHandledException('The period exceeds 45,000 records. Select Current year; partial totals were not shown.');
         }
         Integer wonCount = 0;
         Decimal wonValue = 0, pipeline = 0, orderValue = 0;

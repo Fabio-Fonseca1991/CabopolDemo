@@ -1,10 +1,10 @@
 <template>
     <section class="overview">
         <header class="hero">
-            <div><p class="eyebrow">CABOPOL</p><h1>Visão Geral</h1><p>Indicadores comerciais dos clientes Cabopol</p></div>
+            <div><p class="eyebrow">CABOPOL</p><h1>Overview</h1><p>Sales indicators for Cabopol customers</p></div>
             <div class="filters">
-                <lightning-combobox label="Moeda" value={currencyCode} options={currencyOptions} onchange={handleCurrency}></lightning-combobox>
-                <lightning-combobox label="Período" value={period} options={periodOptions} onchange={handlePeriod}></lightning-combobox>
+                <lightning-combobox label="Currency" value={currencyCode} options={currencyOptions} onchange={handleCurrency}></lightning-combobox>
+                <lightning-combobox label="Period" value={period} options={periodOptions} onchange={handlePeriod}></lightning-combobox>
                 <lightning-button-icon icon-name="utility:refresh" alternative-text="Atualizar indicadores" title="Atualizar indicadores" onclick={handleRefresh} disabled={isLoading}></lightning-button-icon>
             </div>
         </header>
@@ -13,20 +13,20 @@
         <template lwc:if={summary}>
             <div class="kpis"><template for:each={summary} for:item="kpi"><article class="kpi" key={kpi.label}><p>{kpi.label}</p><strong>{kpi.value}</strong></article></template></div>
             <div class="charts">
-                <article class="panel"><h2>Oportunidades ganhas por mês</h2><p class="subtitle">Valor por data de fecho</p>
-                    <template lwc:if={hasMonthly}><ul class="bars"><template for:each={monthly} for:item="bar"><li key={bar.key}><div class="bar-label"><span>{bar.name}</span><strong>{bar.display}</strong></div><div class="track"><div class="fill" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">Sem oportunidades ganhas neste período e moeda.</p></template>
+                <article class="panel"><h2>Won opportunities by month</h2><p class="subtitle">Value by close date</p>
+                    <template lwc:if={hasMonthly}><ul class="bars"><template for:each={monthly} for:item="bar"><li key={bar.key}><div class="bar-label"><span>{bar.name}</span><strong>{bar.display}</strong></div><div class="track"><div class="fill" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">No won opportunities in this period and currency.</p></template>
                 </article>
                 <article class="panel"><h2>Principais clientes</h2><p class="subtitle">Top 8 por valor de encomendas</p>
-                    <template lwc:if={hasCustomers}><ul class="bars"><template for:each={customers} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">Sem encomendas de clientes Cabopol neste período e moeda.</p></template>
+                    <template lwc:if={hasCustomers}><ul class="bars"><template for:each={customers} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">No orders from Cabopol customers in this period and currency.</p></template>
                 </article>
                 <article class="panel"><h2>Produtos por quantidade</h2><p class="subtitle">Top 8 · linhas de encomendas fora de rascunho</p>
-                    <template lwc:if={hasProducts}><ul class="bars"><template for:each={productQuantities} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill fill_alt" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">Sem produtos encomendados neste período e moeda.</p></template>
+                    <template lwc:if={hasProducts}><ul class="bars"><template for:each={productQuantities} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill fill_alt" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">No ordered products in this period and currency.</p></template>
                 </article>
                 <article class="panel"><h2>Produtos por valor</h2><p class="subtitle">Top 8 · linhas de encomendas fora de rascunho</p>
-                    <template lwc:if={hasProducts}><ul class="bars"><template for:each={productValues} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill fill_alt" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">Sem produtos encomendados neste período e moeda.</p></template>
+                    <template lwc:if={hasProducts}><ul class="bars"><template for:each={productValues} for:item="bar"><li key={bar.key}><div class="bar-label"><a href={bar.href}>{bar.name}</a><strong>{bar.display}</strong></div><div class="track"><div class="fill fill_alt" style={bar.style}></div></div></li></template></ul></template><template lwc:else><p class="empty">No ordered products in this period and currency.</p></template>
                 </article>
             </div>
-            <footer>Apenas clientes com o tipo de registo Cliente Cabopol. Valores na moeda original selecionada, sem conversão. Oportunidades por data de fecho; encomendas por data de início. Histórico inclui o ano atual. Atualizado: {updatedAt}.</footer>
+            <footer>Only customers with the Cabopol Customer record type. Values in the selected original currency, not converted. Opportunities by close date; orders by start date. All time includes the current year. Updated: {updatedAt}.</footer>
         </template>
     </section>
 </template>

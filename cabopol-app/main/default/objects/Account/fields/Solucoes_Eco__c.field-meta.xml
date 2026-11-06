@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Solucoes_Eco__c</fullName>
     <description>Sustainable compound lines published by Cabopol that interest the customer.</description>
-    <inlineHelpText>Indique se o cliente procura compostos reciclados ou biobased.</inlineHelpText>
-    <label>Soluções Eco</label>
+    <inlineHelpText>Say whether the customer is looking for recycled or biobased compounds.</inlineHelpText>
+    <label>Eco Solutions</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
@@ -15,7 +15,7 @@
             <value>
                 <fullName>Reciclado</fullName>
                 <default>false</default>
-                <label>Reciclado</label>
+                <label>Recycled</label>
             </value>
             <value>
                 <fullName>Biobased</fullName>

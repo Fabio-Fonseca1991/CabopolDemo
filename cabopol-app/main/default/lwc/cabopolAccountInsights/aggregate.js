@@ -55,7 +55,7 @@ export function summarizeProducts(edges) {
     const values = new Map();
 
     edges.forEach(({ node }) => {
-        const name = node.Product2?.Name?.value || 'Sem produto';
+        const name = node.Product2?.Name?.value || 'No product';
         const quantity = node.Quantity?.value || 0;
         const amount = node.TotalPrice?.value;
         const currency = node.CurrencyIsoCode?.value || '';

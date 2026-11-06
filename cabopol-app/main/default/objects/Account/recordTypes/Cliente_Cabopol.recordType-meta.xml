@@ -3,7 +3,7 @@
     <fullName>Cliente_Cabopol</fullName>
     <active>true</active>
     <description>Industrial B2B customer in the Cabopol demo.</description>
-    <label>Cliente Cabopol</label>
+    <label>Cabopol Customer</label>
     <picklistValues>
         <picklist>AccountSource</picklist>
         <values>

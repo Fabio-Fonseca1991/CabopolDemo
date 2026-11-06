@@ -264,7 +264,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p&gt;&lt;b&gt;Dados fictícios de demonstração.&lt;/b&gt; Sem integração com o PHC e sem valor contabilístico.&lt;/p&gt;</value>
+                    <value>&lt;p&gt;&lt;b&gt;Fictitious demo data.&lt;/b&gt; Not connected to PHC, with no accounting value.&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText_6</identifier>
@@ -282,7 +282,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Informações da Fatura</value>
+                    <value>Invoice Information</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection_20</identifier>
@@ -300,7 +300,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Informação do Sistema</value>
+                    <value>System Information</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection_28</identifier>
@@ -397,7 +397,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>relatedListLabel</name>
-                    <value>Movimentos</value>
+                    <value>Entries</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showActionBar</name>
@@ -444,7 +444,7 @@
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>Cabopol - Fatura</masterLabel>
+    <masterLabel>Cabopol - Invoice</masterLabel>
     <sobjectType>Fatura__c</sobjectType>
     <template>
         <name>flexipage:recordHomeTemplateDesktop</name>

@@ -143,7 +143,7 @@
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>The Conta Corrente object holds fictitious statement entries for the Cabopol demo, as a child of the customer. It captures document date, due date, debit or credit type, status and value. Commonly used for the customer finance view; no balance is calculated.</description>
+    <description>The Account Statement object holds fictitious statement entries for the Cabopol demo, as a child of the customer. It captures document date, due date, debit or credit type, status and amount. Commonly used for the customer finance view; no balance is calculated.</description>
     <enableActivities>true</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>
@@ -154,13 +154,13 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <label>Conta Corrente</label>
+    <label>Account Statement</label>
     <nameField>
-        <label>Documento</label>
+        <label>Document</label>
         <trackHistory>false</trackHistory>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Contas Correntes</pluralLabel>
+    <pluralLabel>Account Statements</pluralLabel>
     <searchLayouts></searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

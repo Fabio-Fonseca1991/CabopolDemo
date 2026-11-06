@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Decisor_Presente__c</fullName>
     <description>Visit report: whether the decision maker attended.</description>
-    <inlineHelpText>Indique se o decisor esteve presente na visita.</inlineHelpText>
-    <label>Decisor Presente?</label>
+    <inlineHelpText>Say whether the decision maker attended the visit.</inlineHelpText>
+    <label>Decision Maker Present?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
@@ -15,12 +15,12 @@
             <value>
                 <fullName>Sim</fullName>
                 <default>false</default>
-                <label>Sim</label>
+                <label>Yes</label>
             </value>
             <value>
                 <fullName>Nao</fullName>
                 <default>false</default>
-                <label>Não</label>
+                <label>No</label>
             </value>
         </valueSetDefinition>
     </valueSet>

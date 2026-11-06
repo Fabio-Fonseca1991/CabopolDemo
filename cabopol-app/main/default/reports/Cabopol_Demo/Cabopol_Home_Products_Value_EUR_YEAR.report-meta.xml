@@ -22,8 +22,8 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Produtos por valor · EUR</title>
-        <titleColor>#252B42</titleColor>
+        <title>Products by value · EUR</title>
+        <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
     <columns>
@@ -70,7 +70,7 @@
         <field>Account.Orders.OrderItems$Product2</field>
         <sortOrder>Desc</sortOrder>
     </groupingsDown>
-    <name>EUR Ano — Produtos por valor</name>
+    <name>EUR Year — Products by value</name>
     <params>
         <name>co</name>
         <value>1</value>

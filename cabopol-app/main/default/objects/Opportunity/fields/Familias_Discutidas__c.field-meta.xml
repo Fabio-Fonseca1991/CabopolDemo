@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Familias_Discutidas__c</fullName>
     <description>Visit report: Cabopol product families discussed.</description>
-    <inlineHelpText>Famílias de compostos abordadas com o cliente.</inlineHelpText>
-    <label>Famílias Discutidas</label>
+    <inlineHelpText>Compound families discussed with the customer.</inlineHelpText>
+    <label>Families Discussed</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

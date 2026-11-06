@@ -12,17 +12,17 @@
     <layouts>
         <layout>Negocio Cabopol</layout>
         <sections>
-            <label><!-- Informações do Negócio --></label>
-            <section>Informações do Negócio</section>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
         </sections>
         <sections>
-            <label><!-- Relatório de Visita --></label>
-            <section>Relatório de Visita</section>
+            <label><!-- Visit Report --></label>
+            <section>Visit Report</section>
         </sections>
     </layouts>
     <recordTypes>
         <description><!-- Commercial deal in the Cabopol demo, using the existing sales stages. --></description>
-        <label><!-- Negócio Cabopol --></label>
+        <label><!-- Cabopol Deal --></label>
         <name>Negocio_Cabopol</name>
     </recordTypes>
 </CustomObjectTranslation>

@@ -3,10 +3,10 @@
     <fullName>Fatura__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>Optional invoice related to this entry.</description>
-    <inlineHelpText>Fatura relacionada com este movimento, se aplicável.</inlineHelpText>
-    <label>Fatura</label>
+    <inlineHelpText>Invoice related to this entry, if any.</inlineHelpText>
+    <label>Invoice</label>
     <referenceTo>Fatura__c</referenceTo>
-    <relationshipLabel>Movimentos</relationshipLabel>
+    <relationshipLabel>Entries</relationshipLabel>
     <relationshipName>Movimentos</relationshipName>
     <required>false</required>
     <trackHistory>false</trackHistory>

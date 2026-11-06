@@ -3,10 +3,10 @@
     <fullName>Encomenda__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>Optional source order for this fictitious invoice.</description>
-    <inlineHelpText>Encomenda que originou esta fatura, se aplicável.</inlineHelpText>
-    <label>Encomenda</label>
+    <inlineHelpText>Order that originated this invoice, if any.</inlineHelpText>
+    <label>Order</label>
     <referenceTo>Order</referenceTo>
-    <relationshipLabel>Faturas</relationshipLabel>
+    <relationshipLabel>Invoices</relationshipLabel>
     <relationshipName>Faturas</relationshipName>
     <required>false</required>
     <trackHistory>false</trackHistory>

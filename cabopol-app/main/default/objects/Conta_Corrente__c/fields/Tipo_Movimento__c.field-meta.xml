@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Tipo_Movimento__c</fullName>
     <description>Whether the entry is a debit or a credit.</description>
-    <inlineHelpText>Indique se o movimento é um débito ou um crédito.</inlineHelpText>
-    <label>Tipo de Movimento</label>
+    <inlineHelpText>Say whether the entry is a debit or a credit.</inlineHelpText>
+    <label>Entry Type</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
@@ -15,12 +15,12 @@
             <value>
                 <fullName>Debito</fullName>
                 <default>false</default>
-                <label>Débito</label>
+                <label>Debit</label>
             </value>
             <value>
                 <fullName>Credito</fullName>
                 <default>false</default>
-                <label>Crédito</label>
+                <label>Credit</label>
             </value>
         </valueSetDefinition>
     </valueSet>

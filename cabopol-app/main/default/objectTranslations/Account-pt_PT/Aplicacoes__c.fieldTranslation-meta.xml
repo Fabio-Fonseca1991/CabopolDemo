@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Selecione todas as aplicações relevantes para este cliente. --></help>
-    <label><!-- Aplicações --></label>
+    <help><!-- Select all applications relevant to this customer. --></help>
+    <label><!-- Applications --></label>
     <name>Aplicacoes__c</name>
     <picklistValues>
-        <masterLabel>Automóvel</masterLabel>
-        <translation><!-- Automóvel --></translation>
+        <masterLabel>Automotive</masterLabel>
+        <translation><!-- Automotive --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Bens de Consumo &amp; Cuidados Pessoais</masterLabel>
-        <translation><!-- Bens de Consumo &amp; Cuidados Pessoais --></translation>
+        <masterLabel>Automotive Cable</masterLabel>
+        <translation><!-- Automotive Cable --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Brinquedos, Desporto &amp; Ferramentas</masterLabel>
-        <translation><!-- Brinquedos, Desporto &amp; Ferramentas --></translation>
+        <masterLabel>Construction</masterLabel>
+        <translation><!-- Construction --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Cabo Automóvel</masterLabel>
-        <translation><!-- Cabo Automóvel --></translation>
+        <masterLabel>Consumer Goods &amp; Personal Care</masterLabel>
+        <translation><!-- Consumer Goods &amp; Personal Care --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Construção</masterLabel>
-        <translation><!-- Construção --></translation>
+        <masterLabel>Electrical &amp; Electronics</masterLabel>
+        <translation><!-- Electrical &amp; Electronics --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Cuidados Pessoais &amp; Médico</masterLabel>
-        <translation><!-- Cuidados Pessoais &amp; Médico --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>Eletrodomésticos &amp; Utensílios de Cozinha</masterLabel>
-        <translation><!-- Eletrodomésticos &amp; Utensílios de Cozinha --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>Elétrico &amp; Eletrónica</masterLabel>
-        <translation><!-- Elétrico &amp; Eletrónica --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>Energia</masterLabel>
-        <translation><!-- Energia --></translation>
+        <masterLabel>Energy</masterLabel>
+        <translation><!-- Energy --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Exterior</masterLabel>
         <translation><!-- Exterior --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Indústria</masterLabel>
-        <translation><!-- Indústria --></translation>
+        <masterLabel>Home Appliances &amp; Kitchenware</masterLabel>
+        <translation><!-- Home Appliances &amp; Kitchenware --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Industry</masterLabel>
+        <translation><!-- Industry --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Interior</masterLabel>
         <translation><!-- Interior --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Sob o Capô</masterLabel>
-        <translation><!-- Sob o Capô --></translation>
+        <masterLabel>Personal Care &amp; Medical</masterLabel>
+        <translation><!-- Personal Care &amp; Medical --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Telecom</masterLabel>
         <translation><!-- Telecom --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Toys, Sports &amp; Tools</masterLabel>
+        <translation><!-- Toys, Sports &amp; Tools --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Under the Hood</masterLabel>
+        <translation><!-- Under the Hood --></translation>
     </picklistValues>
 </CustomFieldTranslation>

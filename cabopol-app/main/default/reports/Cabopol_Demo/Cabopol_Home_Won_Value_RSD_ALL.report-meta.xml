@@ -22,8 +22,8 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Valor ganho · RSD</title>
-        <titleColor>#252B42</titleColor>
+        <title>Won value · RSD</title>
+        <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
     <columns>
@@ -70,7 +70,7 @@
         <field>OPPORTUNITY.CURRENCY_ISO_CODE</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>RSD Hist — Valor ganho</name>
+    <name>RSD All Time — Won value</name>
     <params>
         <name>terr</name>
         <value>all</value>

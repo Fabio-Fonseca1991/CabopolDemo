@@ -143,7 +143,7 @@
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>The Fatura object holds fictitious invoices for the Cabopol demo, as a child of the customer and optionally of an order. It captures issue date, due date, status and value in the record currency. Commonly used for the customer finance view; it does not reflect real billing.</description>
+    <description>The Invoice object holds fictitious invoices for the Cabopol demo, as a child of the customer and optionally of an order. It captures issue date, due date, status and amount in the record currency. Commonly used for the customer finance view; it does not reflect real billing.</description>
     <enableActivities>true</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>
@@ -154,13 +154,13 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <label>Fatura</label>
+    <label>Invoice</label>
     <nameField>
-        <label>Número da Fatura</label>
+        <label>Invoice Number</label>
         <trackHistory>false</trackHistory>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Faturas</pluralLabel>
+    <pluralLabel>Invoices</pluralLabel>
     <searchLayouts></searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

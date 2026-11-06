@@ -101,28 +101,28 @@ def days_after(iso, days):
 
 # Name, family, material and application follow cabopol.com. Price is illustrative EUR per kg.
 PRODUCTS = {
-    "POWER": ("Polyprime POWER", "Polyprime", "PVC. Energia: baixa tensão.", 1.85),
-    "T2T3": ("Polyprime T2/T3", "Polyprime", "PVC. Cabo automóvel: T2, T3, JASO, CIVUS, dados, coaxial.", 2.30),
-    "PDATA": ("Polyprime DATA", "Polyprime", "PVC. Telecom: dados, LAN.", 2.10),
-    "FLEX": ("Polyprime FLEX", "Polyprime", "PVC. Calçado e bens de consumo: solas, injeção de sapatos e botas.", 2.05),
-    "RIGID": ("Polyprime FLEX/RIGID", "Polyprime", "PVC. Indústria e construção: perfis de vedação, calhas para cabos.", 1.95),
-    "RPVC": ("R-Polyprime", "Polyprime", "PVC reciclado. Construção e calçado.", 1.65),
-    "HZ": ("Sofiplus HZ", "Sofiplus", "LSZH. Baixa tensão, CPR.", 3.20),
-    "ONELS": ("Sofiplus ONE (LSZH)", "Sofiplus", "LSZH. Telecom: dados, fibra ótica, LAN.", 3.40),
-    "ONESOL": ("Sofiplus ONE (HF/XLPO)", "Sofiplus", "HF, XLPO. Energia: solar, fotovoltaico.", 3.90),
-    "SDATA": ("Sofiplus DATA", "Sofiplus", "PE, PP, XLPE. Cabo automóvel: coaxial, Ethernet, dados.", 3.10),
-    "AT": ("Sofiplus AT", "Sofiplus", "PP, XLPO. Cabo automóvel: T3, T4, carregamento EV.", 4.10),
-    "TEC": ("Lacoflex TEC", "Lacoflex", "TPE-S, TPU. Energia e cabo automóvel: robótica, resistente a óleo, carregamento EV.", 4.20),
-    "SBS": ("Lacoflex SBS", "Lacoflex", "TPE-S. Calçado: injeção de sola.", 2.30),
-    "SEBS": ("Lacoflex SEBS", "Lacoflex", "TPE-S. Automóvel, indústria, bens de consumo e calçado.", 3.10),
-    "RTPE": ("R-Lacoflex", "Lacoflex", "TPE-S e TPE-O reciclados. Automóvel, bens de consumo, calçado.", 2.40),
-    "BIO": ("BIO-Lacoflex", "Lacoflex", "TPE-S biobased. Bens de consumo e cuidados pessoais.", 4.60),
-    "PPTEC": ("Sofiprime TEC", "Sofiprime", "PP. Automóvel (interior, exterior, sob o capô), indústria, bens de consumo.", 1.95),
-    "RPP": ("R-Sofiprime", "Sofiprime", "PP reciclado. Automóvel, indústria, bens de consumo, eletrodomésticos.", 1.60),
-    "PA": ("Polyamis", "Polyamis", "PA6, PA6.6. Automóvel, indústria, bens de consumo.", 3.70),
-    "RPA": ("R-Polyamis", "Polyamis", "PA6, PA6.6 reciclados. Automóvel, construção, bens de consumo.", 3.10),
+    "POWER": ("Polyprime POWER", "Polyprime", "PVC. Energy: low voltage.", 1.85),
+    "T2T3": ("Polyprime T2/T3", "Polyprime", "PVC. Automotive cable: T2, T3, JASO, CIVUS, data, coaxial.", 2.30),
+    "PDATA": ("Polyprime DATA", "Polyprime", "PVC. Telecom: data, LAN.", 2.10),
+    "FLEX": ("Polyprime FLEX", "Polyprime", "PVC. Footwear and consumer goods: soles, shoe and boot injection.", 2.05),
+    "RIGID": ("Polyprime FLEX/RIGID", "Polyprime", "PVC. Industry and construction: sealing profiles, cable trunking.", 1.95),
+    "RPVC": ("R-Polyprime", "Polyprime", "Recycled PVC. Construction and footwear.", 1.65),
+    "HZ": ("Sofiplus HZ", "Sofiplus", "LSZH. Low voltage, CPR.", 3.20),
+    "ONELS": ("Sofiplus ONE (LSZH)", "Sofiplus", "LSZH. Telecom: data, optical fibre, LAN.", 3.40),
+    "ONESOL": ("Sofiplus ONE (HF/XLPO)", "Sofiplus", "HF, XLPO. Energy: solar, photovoltaic.", 3.90),
+    "SDATA": ("Sofiplus DATA", "Sofiplus", "PE, PP, XLPE. Automotive cable: coaxial, Ethernet, data.", 3.10),
+    "AT": ("Sofiplus AT", "Sofiplus", "PP, XLPO. Automotive cable: T3, T4, EV charging.", 4.10),
+    "TEC": ("Lacoflex TEC", "Lacoflex", "TPE-S, TPU. Energy and automotive cable: robotics, oil resistant, EV charging.", 4.20),
+    "SBS": ("Lacoflex SBS", "Lacoflex", "TPE-S. Footwear: sole injection.", 2.30),
+    "SEBS": ("Lacoflex SEBS", "Lacoflex", "TPE-S. Automotive, industry, consumer goods and footwear.", 3.10),
+    "RTPE": ("R-Lacoflex", "Lacoflex", "Recycled TPE-S and TPE-O. Automotive, consumer goods, footwear.", 2.40),
+    "BIO": ("BIO-Lacoflex", "Lacoflex", "Biobased TPE-S. Consumer goods and personal care.", 4.60),
+    "PPTEC": ("Sofiprime TEC", "Sofiprime", "PP. Automotive (interior, exterior, under the hood), industry, consumer goods.", 1.95),
+    "RPP": ("R-Sofiprime", "Sofiprime", "Recycled PP. Automotive, industry, consumer goods, home appliances.", 1.60),
+    "PA": ("Polyamis", "Polyamis", "PA6, PA6.6. Automotive, industry, consumer goods.", 3.70),
+    "RPA": ("R-Polyamis", "Polyamis", "Recycled PA6, PA6.6. Automotive, construction, consumer goods.", 3.10),
 }
-DEMO_NOTE = " Nome do catálogo público Cabopol; código e preço de demonstração, não oficiais."
+DEMO_NOTE = " Name from the public Cabopol catalogue; demo code and price, not official."
 
 CABLES = ["POWER", "PDATA", "HZ", "T2T3", "ONELS"]
 AUTO = ["PPTEC", "RPP", "PA", "RPA", "SEBS"]
@@ -144,37 +144,37 @@ def client(name, currency, street, city, postal, country, dial, nif, profile, pr
 
 CLIENTS = {
     "C1": client("Cabos Atlântico Demo, Lda.", "EUR", "Rua da Demonstração, 1", "Aveiro", "3800-000", "Portugal", "+351", "PT", CABLE_FIELDS, CABLES, "Energia;Telecom;Cabo Automovel", "Reciclado", "60 Dias", 1.3,
-                 [("Marta", "Diretora de Compras", "Compras"), ("Rui", "Engenheiro de Processo", "Engenharia")]),
-    "C2": client("AutoDelovi Demo d.o.o.", "RSD", "Ulica Demo 1", "Kragujevac", "34000", "Sérvia", "+381", "RS", AUTO_FIELDS, AUTO, "Automovel;Sob o Capo;Interior", "Reciclado", "60 Dias", 1.2,
-                 [("Jelena", "Responsável de Compras", "Compras"), ("Nikola", "Engenheiro de Qualidade", "Qualidade")]),
-    "C3": client("Atlas Calçado Demo SARL", "MAD", "Rue de la Démonstration 1", "Tânger", "90000", "Marrocos", "+212", "MA", SHOE_FIELDS, SHOES, "Bens de Consumo e Cuidados Pessoais", "Reciclado;Biobased", "30 Dias", 1.1,
-                 [("Salma", "Diretora de Produção", "Produção"), ("Youssef", "Responsável de Compras", "Compras")]),
+                 [("Marta", "Purchasing Director", "Purchasing"), ("Rui", "Process Engineer", "Engineering")]),
+    "C2": client("AutoDelovi Demo d.o.o.", "RSD", "Ulica Demo 1", "Kragujevac", "34000", "Serbia", "+381", "RS", AUTO_FIELDS, AUTO, "Automovel;Sob o Capo;Interior", "Reciclado", "60 Dias", 1.2,
+                 [("Jelena", "Purchasing Manager", "Purchasing"), ("Nikola", "Quality Engineer", "Quality")]),
+    "C3": client("Atlas Calçado Demo SARL", "MAD", "Rue de la Démonstration 1", "Tangier", "90000", "Morocco", "+212", "MA", SHOE_FIELDS, SHOES, "Bens de Consumo e Cuidados Pessoais", "Reciclado;Biobased", "30 Dias", 1.1,
+                 [("Salma", "Production Director", "Production"), ("Youssef", "Purchasing Manager", "Purchasing")]),
     "C4": client("Fios do Vouga Demo, S.A.", "EUR", "Avenida da Demonstração, 2", "Águeda", "3750-000", "Portugal", "+351", "PT", CABLE_FIELDS, CABLES, "Energia;Telecom", "Reciclado", "60 Dias", 0.9,
-                 [("Inês", "Diretora de Compras", "Compras"), ("Tiago", "Engenheiro de Produto", "Engenharia")]),
+                 [("Inês", "Purchasing Director", "Purchasing"), ("Tiago", "Product Engineer", "Engineering")]),
     "C5": client("Injeção Lis Demo, Lda.", "EUR", "Rua Demo, 3", "Leiria", "2400-000", "Portugal", "+351", "PT", AUTO_FIELDS, CONVERTER, "Construcao;Industria", "Reciclado", "30 Dias", 0.7,
-                 [("Sofia", "Responsável de Compras", "Compras"), ("Miguel", "Diretor de Produção", "Produção")]),
+                 [("Sofia", "Purchasing Manager", "Purchasing"), ("Miguel", "Production Director", "Production")]),
     "C6": client("Solas do Ave Demo, Lda.", "EUR", "Travessa Demo, 4", "Felgueiras", "4610-000", "Portugal", "+351", "PT", SHOE_FIELDS, SHOES, "Bens de Consumo e Cuidados Pessoais", "Biobased", "60 Dias", 0.8,
-                 [("Carla", "Diretora de Compras", "Compras"), ("Bruno", "Técnico de Qualidade", "Qualidade")]),
-    "C7": client("Componentes Rías Demo, S.L.", "EUR", "Calle Demostración 5", "Vigo", "36200", "Espanha", "+34", "ES", AUTO_FIELDS, AUTO, "Automovel;Exterior;Interior", "Reciclado", "90 Dias", 1.5,
-                 [("Lucía", "Responsável de Compras", "Compras"), ("Javier", "Engenheiro de Processo", "Engenharia")]),
-    "C8": client("Kablovi Morava Demo d.o.o.", "RSD", "Ulica Demo 2", "Niš", "18000", "Sérvia", "+381", "RS", CABLE_FIELDS, CABLES, "Energia;Cabo Automovel", "Reciclado", "60 Dias", 1.0,
-                 [("Milica", "Responsável de Compras", "Compras"), ("Stefan", "Engenheiro de Produto", "Engenharia")]),
-    "C9": client("Plastika Sava Demo d.o.o.", "RSD", "Ulica Demo 3", "Novi Sad", "21000", "Sérvia", "+381", "RS", AUTO_FIELDS, CONVERTER, "Construcao;Industria", "Reciclado", "30 Dias", 0.6,
-                 [("Dragana", "Diretora de Compras", "Compras"), ("Marko", "Diretor de Produção", "Produção")]),
-    "C10": client("Obuća Zlatibor Demo d.o.o.", "RSD", "Ulica Demo 4", "Čačak", "32000", "Sérvia", "+381", "RS", SHOE_FIELDS, SHOES, "Bens de Consumo e Cuidados Pessoais", "Reciclado", "60 Dias", 0.7,
-                  [("Ivana", "Responsável de Compras", "Compras"), ("Luka", "Técnico de Qualidade", "Qualidade")]),
-    "C11": client("Elektro Dunav Demo d.o.o.", "RSD", "Ulica Demo 5", "Belgrado", "11000", "Sérvia", "+381", "RS", ENERGY_FIELDS, ENERGY, "Energia;Eletrico e Eletronica", "Reciclado", "90 Dias", 0.9,
-                  [("Tamara", "Diretora Comercial", "Comercial"), ("Filip", "Responsável de Compras", "Compras")]),
-    "C12": client("Câbles Maghreb Demo SARL", "MAD", "Rue de la Démonstration 2", "Casablanca", "20000", "Marrocos", "+212", "MA", CABLE_FIELDS, CABLES, "Energia;Telecom", "Reciclado", "60 Dias", 1.4,
-                  [("Fatima", "Diretora de Compras", "Compras"), ("Karim", "Engenheiro de Processo", "Engenharia")]),
-    "C13": client("Composants Rif Demo SARL", "MAD", "Rue de la Démonstration 3", "Kénitra", "14000", "Marrocos", "+212", "MA", AUTO_FIELDS, AUTO, "Automovel;Interior;Sob o Capo", "Reciclado", "60 Dias", 1.0,
-                  [("Nadia", "Responsável de Compras", "Compras"), ("Omar", "Engenheiro de Qualidade", "Qualidade")]),
-    "C14": client("Plastiques Souss Demo SARL", "MAD", "Rue de la Démonstration 4", "Agadir", "80000", "Marrocos", "+212", "MA", AUTO_FIELDS, CONVERTER, "Construcao;Eletrodomesticos e Utensilios de Cozinha", "Reciclado", "30 Dias", 0.6,
-                  [("Leila", "Diretora de Produção", "Produção"), ("Hassan", "Responsável de Compras", "Compras")]),
-    "C15": client("Énergie Tensift Demo SARL", "MAD", "Rue de la Démonstration 5", "Marraquexe", "40000", "Marrocos", "+212", "MA", ENERGY_FIELDS, ENERGY, "Energia;Eletrico e Eletronica", "Reciclado", "90 Dias", 0.8,
-                  [("Amina", "Diretora Comercial", "Comercial"), ("Rachid", "Responsável de Compras", "Compras")]),
+                 [("Carla", "Purchasing Director", "Purchasing"), ("Bruno", "Quality Technician", "Quality")]),
+    "C7": client("Componentes Rías Demo, S.L.", "EUR", "Calle Demostración 5", "Vigo", "36200", "Spain", "+34", "ES", AUTO_FIELDS, AUTO, "Automovel;Exterior;Interior", "Reciclado", "90 Dias", 1.5,
+                 [("Lucía", "Purchasing Manager", "Purchasing"), ("Javier", "Process Engineer", "Engineering")]),
+    "C8": client("Kablovi Morava Demo d.o.o.", "RSD", "Ulica Demo 2", "Niš", "18000", "Serbia", "+381", "RS", CABLE_FIELDS, CABLES, "Energia;Cabo Automovel", "Reciclado", "60 Dias", 1.0,
+                 [("Milica", "Purchasing Manager", "Purchasing"), ("Stefan", "Product Engineer", "Engineering")]),
+    "C9": client("Plastika Sava Demo d.o.o.", "RSD", "Ulica Demo 3", "Novi Sad", "21000", "Serbia", "+381", "RS", AUTO_FIELDS, CONVERTER, "Construcao;Industria", "Reciclado", "30 Dias", 0.6,
+                 [("Dragana", "Purchasing Director", "Purchasing"), ("Marko", "Production Director", "Production")]),
+    "C10": client("Obuća Zlatibor Demo d.o.o.", "RSD", "Ulica Demo 4", "Čačak", "32000", "Serbia", "+381", "RS", SHOE_FIELDS, SHOES, "Bens de Consumo e Cuidados Pessoais", "Reciclado", "60 Dias", 0.7,
+                  [("Ivana", "Purchasing Manager", "Purchasing"), ("Luka", "Quality Technician", "Quality")]),
+    "C11": client("Elektro Dunav Demo d.o.o.", "RSD", "Ulica Demo 5", "Belgrade", "11000", "Serbia", "+381", "RS", ENERGY_FIELDS, ENERGY, "Energia;Eletrico e Eletronica", "Reciclado", "90 Dias", 0.9,
+                  [("Tamara", "Sales Director", "Sales"), ("Filip", "Purchasing Manager", "Purchasing")]),
+    "C12": client("Câbles Maghreb Demo SARL", "MAD", "Rue de la Démonstration 2", "Casablanca", "20000", "Morocco", "+212", "MA", CABLE_FIELDS, CABLES, "Energia;Telecom", "Reciclado", "60 Dias", 1.4,
+                  [("Fatima", "Purchasing Director", "Purchasing"), ("Karim", "Process Engineer", "Engineering")]),
+    "C13": client("Composants Rif Demo SARL", "MAD", "Rue de la Démonstration 3", "Kénitra", "14000", "Morocco", "+212", "MA", AUTO_FIELDS, AUTO, "Automovel;Interior;Sob o Capo", "Reciclado", "60 Dias", 1.0,
+                  [("Nadia", "Purchasing Manager", "Purchasing"), ("Omar", "Quality Engineer", "Quality")]),
+    "C14": client("Plastiques Souss Demo SARL", "MAD", "Rue de la Démonstration 4", "Agadir", "80000", "Morocco", "+212", "MA", AUTO_FIELDS, CONVERTER, "Construcao;Eletrodomesticos e Utensilios de Cozinha", "Reciclado", "30 Dias", 0.6,
+                  [("Leila", "Production Director", "Production"), ("Hassan", "Purchasing Manager", "Purchasing")]),
+    "C15": client("Énergie Tensift Demo SARL", "MAD", "Rue de la Démonstration 5", "Marrakesh", "40000", "Morocco", "+212", "MA", ENERGY_FIELDS, ENERGY, "Energia;Eletrico e Eletronica", "Reciclado", "90 Dias", 0.8,
+                  [("Amina", "Sales Director", "Sales"), ("Rachid", "Purchasing Manager", "Purchasing")]),
 }
-MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def won_months(year, number):
@@ -196,7 +196,7 @@ def families(lines):
 
 
 def deal_label(lines):
-    return " e ".join(PRODUCTS[p][0] for p, _ in lines)
+    return " and ".join(PRODUCTS[p][0] for p, _ in lines)
 
 
 def pick_lines(info, volume=1.0):
@@ -221,10 +221,10 @@ for number, (key, info) in enumerate(CLIENTS.items(), 1):
             if key == "C1" and year == 2026 and n == 3:
                 # One client with a second currency, to show amounts in two currencies are never summed.
                 CONTRACTS["KU"] = (key, "USD")
-                deal_currency, contract, lines, label = "USD", "KU", [("ONESOL", 12000)], "Sofiplus ONE - Exportação Solar"
+                deal_currency, contract, lines, label = "USD", "KU", [("ONESOL", 12000)], "Sofiplus ONE - Solar Export"
             closed = f"{year}-{month:02d}-{rng.randint(3, 10):02d}"
             dkey = f"W{number}-{year}-{n}"
-            DEALS[dkey] = (key, deal_currency, label or f"{deal_label(lines)} - Fornecimento {MONTH_NAMES[month - 1]}/{year}", "Closed Won", closed, lines, ("Sim", "Encomenda Confirmada", families(lines), "Agendar Nova Visita"))
+            DEALS[dkey] = (key, deal_currency, label or f"{deal_label(lines)} - Supply {MONTH_NAMES[month - 1]}/{year}", "Closed Won", closed, lines, ("Sim", "Encomenda Confirmada", families(lines), "Agendar Nova Visita"))
             okey = f"O{number}-{year}-{n}"
             ORDERS[okey] = (key, contract, dkey, days_after(closed, 6), "Shipped" if year == 2026 and n == 4 else "Delivered")
             issued = days_after(closed, 16)
@@ -241,20 +241,20 @@ for number, (key, info) in enumerate(CLIENTS.items(), 1):
         for n in range(LOST_COUNTS[year][(number - 1) % 5]):
             lines = pick_lines(info, volume)
             month = rng.randint(1, 10 if year == 2026 else 12)
-            DEALS[f"L{number}-{year}-{n + 1}"] = (key, currency, f"{deal_label(lines)} - Proposta {MONTH_NAMES[month - 1]}/{year}", "Closed Lost", f"{year}-{month:02d}-{rng.randint(12, 25):02d}", lines, ("Nao", "Baixo", families(lines), "Sem Seguimento"))
+            DEALS[f"L{number}-{year}-{n + 1}"] = (key, currency, f"{deal_label(lines)} - Proposal {MONTH_NAMES[month - 1]}/{year}", "Closed Lost", f"{year}-{month:02d}-{rng.randint(12, 25):02d}", lines, ("Nao", "Baixo", families(lines), "Sem Seguimento"))
     for n in range(1 if number <= 3 else 2):
         lines = pick_lines(info)
         stage, (decider, potential, follow_up) = OPEN_STAGES[(number + n) % 3]
-        DEALS[f"A{number}-{n + 1}"] = (key, currency, f"{deal_label(lines)} - Projeto {OPEN_CLOSE_DATES[(number + n) % 4][:4]}{' (fase ' + str(n + 1) + ')' if n else ''}", stage, OPEN_CLOSE_DATES[(number + n) % 4], lines, (decider, potential, families(lines), follow_up))
+        DEALS[f"A{number}-{n + 1}"] = (key, currency, f"{deal_label(lines)} - Project {OPEN_CLOSE_DATES[(number + n) % 4][:4]}{' (phase ' + str(n + 1) + ')' if n else ''}", stage, OPEN_CLOSE_DATES[(number + n) % 4], lines, (decider, potential, families(lines), follow_up))
     if number % 5 == 1:
         okey = f"OD{number}"
         DRAFT_LINES[okey] = [(info["products"][0], 8000)]
         ORDERS[okey] = (key, f"K{number}", None, "2026-10-20", "Draft")
 
 # Named open deals that the email template test and the demo script rely on.
-DEALS["D4"] = ("C1", "EUR", "Sofiplus AT - Cabo Automóvel EV", "Proposal/Quote", "2026-12-15", [("AT", 15000)], ("Sim", "Alto", "Sofiplus", "Enviar Proposta"))
-DEALS["D7"] = ("C2", "RSD", "R-Polyamis - Projeto 2027", "Negotiation", "2027-01-30", [("RPA", 10000)], ("Nao", "Medio", "Polyamis", "Enviar Ficha Tecnica"))
-DEALS["D10"] = ("C3", "MAD", "BIO-Lacoflex - Coleção 2027", "Qualification", "2027-02-28", [("BIO", 8000)], ("Nao", "Medio", "Lacoflex", "Agendar Nova Visita"))
+DEALS["D4"] = ("C1", "EUR", "Sofiplus AT - EV Automotive Cable", "Proposal/Quote", "2026-12-15", [("AT", 15000)], ("Sim", "Alto", "Sofiplus", "Enviar Proposta"))
+DEALS["D7"] = ("C2", "RSD", "R-Polyamis - Project 2027", "Negotiation", "2027-01-30", [("RPA", 10000)], ("Nao", "Medio", "Polyamis", "Enviar Ficha Tecnica"))
+DEALS["D10"] = ("C3", "MAD", "BIO-Lacoflex - Collection 2027", "Qualification", "2027-02-28", [("BIO", 8000)], ("Nao", "Medio", "Lacoflex", "Agendar Nova Visita"))
 
 # Invoice numbers run in date order within each year.
 counters = collections.Counter()
@@ -265,7 +265,7 @@ for okey in sorted(INVOICES, key=lambda k: INVOICES[k][0]):
     counters[year] += 1
     client_key, contract, deal = ORDERS[okey][:3]
     currency = CONTRACTS[contract][1]
-    INVOICE_ROWS.append({"order": okey, "number": f"FT DEMO-{year}-{counters[year]:03d}", "issued": issued, "days": terms, "state": state, "paid": paid, "client": client_key, "currency": currency,
+    INVOICE_ROWS.append({"order": okey, "number": f"INV DEMO-{year}-{counters[year]:03d}", "issued": issued, "days": terms, "state": state, "paid": paid, "client": client_key, "currency": currency,
                          "total": line_total(DEALS[deal][5], currency)})
 
 OPEN_BALANCE = {key: 0 for key in CLIENTS}
@@ -306,11 +306,11 @@ if PLAN_ONLY:
 def build_excel(deal_name, lines, currency):
     wb = openpyxl.Workbook()
     ws = wb.active
-    ws.title = "Orçamento"
-    ws.append(["ORÇAMENTO DE DEMONSTRAÇÃO - dados fictícios, preços ilustrativos e não oficiais"])
-    ws.append(["Negócio", deal_name])
+    ws.title = "Quote"
+    ws.append(["DEMO QUOTE - fictitious data, illustrative and unofficial prices"])
+    ws.append(["Deal", deal_name])
     ws.append([])
-    ws.append(["Produto", "Quantidade (kg)", f"Preço ({currency}/kg)", f"Total ({currency})"])
+    ws.append(["Product", "Quantity (kg)", f"Price ({currency}/kg)", f"Total ({currency})"])
     first = ws.max_row + 1
     for key, kg in lines:
         row = ws.max_row + 1
@@ -343,8 +343,8 @@ keys = list(PRODUCTS)
 product_ids = dict(zip(keys, insert("Product2", [
     {"Name": PRODUCTS[k][0], "ProductCode": f"DEMO-{k}", "Family": PRODUCTS[k][1], "Description": PRODUCTS[k][2] + DEMO_NOTE, "QuantityUnitOfMeasure": "kg",
      "IsActive": True, "External_ID__c": f"{TAG}-PROD-{k}"} for k in keys])))
-book = insert("Pricebook2", [{"Name": "Cabopol Demo 2026 - Preços Ilustrativos (não oficiais)", "IsActive": True, "External_ID__c": f"{TAG}-PB",
-                              "Description": "Preços fictícios por kg para demonstração. Não são preços Cabopol."}])[0]
+book = insert("Pricebook2", [{"Name": "Cabopol Demo 2026 - Illustrative Prices (not official)", "IsActive": True, "External_ID__c": f"{TAG}-PB",
+                              "Description": "Fictitious prices per kg for the demo. These are not Cabopol prices."}])[0]
 currencies = ["EUR", "USD", "RSD", "MAD"]
 insert("PricebookEntry", [{"Pricebook2Id": standard_book, "Product2Id": product_ids[k], "UnitPrice": price(PRODUCTS[k][3], c), "CurrencyIsoCode": c, "IsActive": True}
                           for k in keys for c in currencies])
@@ -356,7 +356,7 @@ print("Clients", flush=True)
 ckeys = list(CLIENTS)
 account_ids = dict(zip(ckeys, insert("Account", [
     {"RecordTypeId": rt_account, "CurrencyIsoCode": CLIENTS[k]["currency"], "Industry": "Manufacturing", "RGPD_Consentimento__c": True, "RGPD_Data__c": "2025-01-15",
-     "External_ID__c": f"{TAG}-ACC-{k}", "analyticsdemo_batch_id__c": TAG, "Description": "Cliente fictício criado para a demonstração Cabopol.",
+     "External_ID__c": f"{TAG}-ACC-{k}", "analyticsdemo_batch_id__c": TAG, "Description": "Fictitious customer created for the Cabopol demo.",
      "Name": CLIENTS[k]["Name"], "BillingStreet": CLIENTS[k]["BillingStreet"], "BillingCity": CLIENTS[k]["BillingCity"], "BillingPostalCode": CLIENTS[k]["BillingPostalCode"], "BillingCountry": CLIENTS[k]["BillingCountry"],
      "Phone": f"{CLIENTS[k]['dial']} 000 000 {n:03d}", "NIF__c": f"DEMO-{CLIENTS[k]['nif']}-{n:04d}", "Numero_Cliente_PHC__c": f"DEMO-{1000 + n}",
      "Aplicacoes__c": CLIENTS[k]["Aplicacoes__c"], "Familias_Interesse__c": ";".join(sorted({PRODUCTS[p][1] for p in CLIENTS[k]["products"]})), "Solucoes_Eco__c": CLIENTS[k]["Solucoes_Eco__c"],
@@ -377,23 +377,23 @@ print("Contracts", flush=True)
 kkeys = list(CONTRACTS)
 contract_ids = dict(zip(kkeys, insert("Contract", [
     {"AccountId": account_ids[CONTRACTS[k][0]], "CurrencyIsoCode": CONTRACTS[k][1], "Status": "Draft", "StartDate": "2025-01-01", "ContractTerm": 36,
-     "Description": "Contrato fictício de demonstração.", "SpecialTerms": "Termos ilustrativos, sem valor comercial.", "External_ID__c": f"{TAG}-CTR-{k}"} for k in kkeys])))
+     "Description": "Fictitious demo contract.", "SpecialTerms": "Illustrative terms, with no commercial value.", "External_ID__c": f"{TAG}-CTR-{k}"} for k in kkeys])))
 
 print("Deals", flush=True)
 dkeys = list(DEALS)
 deal_ids = dict(zip(dkeys, insert("Opportunity", [
     {"RecordTypeId": rt_opp, "AccountId": account_ids[DEALS[k][0]], "CurrencyIsoCode": DEALS[k][1], "Name": DEALS[k][2], "StageName": DEALS[k][3], "CloseDate": DEALS[k][4],
      "Pricebook2Id": book, "Decisor_Presente__c": DEALS[k][6][0], "Potencial_Venda__c": DEALS[k][6][1], "Familias_Discutidas__c": DEALS[k][6][2],
-     "Seguimento_Recomendado__c": DEALS[k][6][3], "Description": "Negócio fictício de demonstração.", "External_ID__c": f"{TAG}-OPP-{k}"} for k in dkeys])))
+     "Seguimento_Recomendado__c": DEALS[k][6][3], "Description": "Fictitious demo deal.", "External_ID__c": f"{TAG}-OPP-{k}"} for k in dkeys])))
 insert("OpportunityLineItem", [
     {"OpportunityId": deal_ids[k], "PricebookEntryId": entry_ids[(p, DEALS[k][1])], "Quantity": kg, "UnitPrice": price(PRODUCTS[p][3], DEALS[k][1])}
     for k in dkeys for p, kg in DEALS[k][5]])
 
 print("Quotes and Excel", flush=True)
-quotes = {"D4": ("Cotação Sofiplus AT - Demo", "Presented", "2026-12-31", "C1"), "D7": ("Cotação R-Polyamis - Demo", "In Review", "2027-01-31", "C2")}
+quotes = {"D4": ("Quote Sofiplus AT - Demo", "Presented", "2026-12-31", "C1"), "D7": ("Quote R-Polyamis - Demo", "In Review", "2027-01-31", "C2")}
 for k, d in DEALS.items():
     if k not in quotes and d[3] in ("Proposal/Quote", "Negotiation"):
-        quotes[k] = (f"Cotação {deal_label(d[5])} - Demo", "Presented" if d[3] == "Proposal/Quote" else "In Review", "2027-03-31", d[0])
+        quotes[k] = (f"Quote {deal_label(d[5])} - Demo", "Presented" if d[3] == "Proposal/Quote" else "In Review", "2027-03-31", d[0])
 qkeys = list(quotes)
 quote_ids = dict(zip(qkeys, insert("Quote", [
     {"OpportunityId": deal_ids[k], "QuoteAccountId": account_ids[quotes[k][3]], "Pricebook2Id": book, "Name": quotes[k][0], "Status": quotes[k][1], "ExpirationDate": quotes[k][2],
@@ -402,17 +402,17 @@ insert("QuoteLineItem", [
     {"QuoteId": quote_ids[k], "PricebookEntryId": entry_ids[(p, DEALS[k][1])], "Product2Id": product_ids[p], "Quantity": kg, "UnitPrice": price(PRODUCTS[p][3], DEALS[k][1])}
     for k in qkeys for p, kg in DEALS[k][5]])
 excel = build_excel(DEALS["D4"][2], DEALS["D4"][5], DEALS["D4"][1])
-excel_name = "Orcamento_Demo_Sofiplus_AT.xlsx"
+excel_name = "Demo_Quote_Sofiplus_AT.xlsx"
 with open(os.path.join(OUT_DIR, excel_name), "wb") as f:
     f.write(excel)
-insert("ContentVersion", [{"Title": "Orçamento Demo Sofiplus AT", "PathOnClient": excel_name, "VersionData": base64.b64encode(excel).decode(), "FirstPublishLocationId": deal_ids["D4"]}])
+insert("ContentVersion", [{"Title": "Demo Quote Sofiplus AT", "PathOnClient": excel_name, "VersionData": base64.b64encode(excel).decode(), "FirstPublishLocationId": deal_ids["D4"]}])
 
 print("Orders", flush=True)
 okeys = list(ORDERS)
 order_ids = dict(zip(okeys, insert("Order", [
     {"AccountId": account_ids[ORDERS[k][0]], "ContractId": contract_ids[ORDERS[k][1]], "OpportunityId": deal_ids[ORDERS[k][2]] if ORDERS[k][2] else None,
      "EffectiveDate": ORDERS[k][3], "Status": ORDERS[k][4], "Pricebook2Id": book, "CurrencyIsoCode": CONTRACTS[ORDERS[k][1]][1],
-     "Description": "Encomenda fictícia de demonstração.", "External_ID__c": f"{TAG}-ORD-{k}"} for k in okeys])))
+     "Description": "Fictitious demo order.", "External_ID__c": f"{TAG}-ORD-{k}"} for k in okeys])))
 order_lines, totals = [], {}
 for k in okeys:
     currency = CONTRACTS[ORDERS[k][1]][1]
@@ -434,12 +434,12 @@ entries, n = [], 0
 for invoice_id, r in zip(invoice_ids, INVOICE_ROWS):
     due = days_after(r["issued"], r["days"])
     n += 1
-    entries.append({"Name": f"CC DEMO-{n:04d}", "Cliente__c": account_ids[r["client"]], "Fatura__c": invoice_id, "Data_Documento__c": r["issued"], "Data_Vencimento__c": due,
+    entries.append({"Name": f"ST DEMO-{n:04d}", "Cliente__c": account_ids[r["client"]], "Fatura__c": invoice_id, "Data_Documento__c": r["issued"], "Data_Vencimento__c": due,
                     "Tipo_Movimento__c": "Debito", "Estado__c": "Regularizado" if r["paid"] == 1.0 else "Em Aberto", "Valor__c": r["total"], "CurrencyIsoCode": r["currency"]})
     if r["paid"] > 0:
         n += 1
         paid_on = min(due, TODAY) if r["paid"] == 1.0 else min(days_after(r["issued"], 20), TODAY)
-        entries.append({"Name": f"CC DEMO-{n:04d}", "Cliente__c": account_ids[r["client"]], "Fatura__c": invoice_id, "Data_Documento__c": paid_on, "Data_Vencimento__c": paid_on,
+        entries.append({"Name": f"ST DEMO-{n:04d}", "Cliente__c": account_ids[r["client"]], "Fatura__c": invoice_id, "Data_Documento__c": paid_on, "Data_Vencimento__c": paid_on,
                         "Tipo_Movimento__c": "Credito", "Estado__c": "Regularizado", "Valor__c": round(r["total"] * r["paid"], 2), "CurrencyIsoCode": r["currency"]})
 insert("Conta_Corrente__c", entries)
 for c in ckeys:
@@ -448,14 +448,14 @@ for c in ckeys:
         raise SystemExit(f"Balance update failed: {json.dumps(result)[:400]}")
 
 print("Service and activities", flush=True)
-CASE_SUBJECTS = {"C1": ("Pedido de ficha técnica - Sofiplus HZ", "New", "Medium"), "C2": ("Questão de qualidade - lote de Sofiprime TEC", "Working", "High"), "C3": ("Pedido de ficha técnica - Lacoflex SBS", "Working", "Medium")}
+CASE_SUBJECTS = {"C1": ("Data sheet request - Sofiplus HZ", "New", "Medium"), "C2": ("Quality issue - Sofiprime TEC batch", "Working", "High"), "C3": ("Data sheet request - Lacoflex SBS", "Working", "Medium")}
 insert("Case", [
-    {"AccountId": account_ids[c], "ContactId": first_contact[c], "Subject": CASE_SUBJECTS.get(c, (f"Pedido de ficha técnica - {PRODUCTS[CLIENTS[c]['products'][0]][0]}",))[0],
+    {"AccountId": account_ids[c], "ContactId": first_contact[c], "Subject": CASE_SUBJECTS.get(c, (f"Data sheet request - {PRODUCTS[CLIENTS[c]['products'][0]][0]}",))[0],
      "Status": CASE_SUBJECTS.get(c, ("", "New" if n % 2 else "Working"))[1], "Priority": CASE_SUBJECTS.get(c, ("", "", "Medium"))[2], "Origin": "Phone", "Type": "Product Support",
-     "BusinessHoursId": business_hours, "Description": "Caso fictício de demonstração.", "External_ID__c": f"{TAG}-CAS-{n}"} for n, c in enumerate(ckeys, 1)])
-named_tasks = [("Acompanhar cotação Sofiplus AT", "Not Started", "High", "2026-11-12", "D4", "C1"), ("Rever orçamento em Excel", "In Progress", "Normal", "2026-11-20", "D4", "C1"),
-               ("Enviar ficha técnica de R-Polyamis", "Not Started", "Normal", "2026-11-18", "D7", "C2"), ("Agendar reunião sobre BIO-Lacoflex", "Not Started", "Normal", "2026-11-25", "D10", "C3")]
-other_tasks = [(f"Acompanhar {DEALS[k][2]}", "Not Started", "Normal", days_after(TODAY, 7 + 3 * n), k, DEALS[k][0]) for n, k in enumerate(k for k in dkeys if k.startswith("A"))]
+     "BusinessHoursId": business_hours, "Description": "Fictitious demo case.", "External_ID__c": f"{TAG}-CAS-{n}"} for n, c in enumerate(ckeys, 1)])
+named_tasks = [("Follow up Sofiplus AT quote", "Not Started", "High", "2026-11-12", "D4", "C1"), ("Review the Excel quote", "In Progress", "Normal", "2026-11-20", "D4", "C1"),
+               ("Send R-Polyamis data sheet", "Not Started", "Normal", "2026-11-18", "D7", "C2"), ("Schedule BIO-Lacoflex meeting", "Not Started", "Normal", "2026-11-25", "D10", "C3")]
+other_tasks = [(f"Follow up {DEALS[k][2]}", "Not Started", "Normal", days_after(TODAY, 7 + 3 * n), k, DEALS[k][0]) for n, k in enumerate(k for k in dkeys if k.startswith("A"))]
 insert("Task", [{"Subject": subject[:255], "Status": status, "Priority": priority, "ActivityDate": due, "WhatId": deal_ids[k], "WhoId": first_contact[c], "External_ID__c": f"{TAG}-TSK-{n}"}
                 for n, (subject, status, priority, due, k, c) in enumerate(named_tasks + other_tasks, 1)])
 

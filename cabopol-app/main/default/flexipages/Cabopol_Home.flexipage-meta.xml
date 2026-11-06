@@ -1,50 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Native Salesforce report charts. Cabopol customers only. EUR default; MAD/RSD tabs; current-year/all-time tabs. No custom chart components.</description>
+    <description>Native report charts by customer billing country; All countries default; all currencies converted to EUR; year/history tabs. Daily activities preserved.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-EUR-Body</value>
+                    <value>Facet-ALL-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>EUR</value>
+                    <value>All countries</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>currency_EUR</identifier>
+                <identifier>country_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-MAD-Body</value>
+                    <value>Facet-PT-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>MAD</value>
+                    <value>Portugal</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>currency_MAD</identifier>
+                <identifier>country_PT</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-RSD-Body</value>
+                    <value>Facet-ES-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>RSD</value>
+                    <value>Spain</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>currency_RSD</identifier>
+                <identifier>country_ES</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-CurrencyTabs</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-RS-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Serbia</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_RS</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-MA-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Morocco</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_MA</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-CountryTabs</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -52,179 +80,31 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-EUR-YEAR-Body</value>
+                    <value>Facet-ALL-YEAR-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Ano atual</value>
+                    <value>Current Year</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_EUR_YEAR</identifier>
+                <identifier>country_period_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-EUR-ALL-Body</value>
+                    <value>Facet-ALL-ALL-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Histórico</value>
+                    <value>All Time</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_EUR_ALL</identifier>
+                <identifier>country_period_ALL_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-EUR-PeriodTabs</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Orders_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Customers_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>cacheAge</name>
-                    <value>60</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_EUR_YEAR</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showRefreshButton</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_EUR_YEAR</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-EUR-YEAR-Body</name>
+        <name>Facet-ALL-Periods</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -236,14 +116,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_EUR_ALL</value>
+                    <value>Cabopol_Country_Monthly_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_EUR_ALL</identifier>
+                <identifier>country_chart_Monthly_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -254,14 +134,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_EUR_ALL</value>
+                    <value>Cabopol_Country_Customers_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_EUR_ALL</identifier>
+                <identifier>country_chart_Customers_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -272,14 +152,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_EUR_ALL</value>
+                    <value>Cabopol_Country_Stage_Amount_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_EUR_ALL</identifier>
+                <identifier>country_chart_Stage_Amount_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -290,14 +170,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Orders_EUR_ALL</value>
+                    <value>Cabopol_Country_Products_Qty_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_EUR_ALL</identifier>
+                <identifier>country_chart_Products_Qty_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -308,14 +188,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_EUR_ALL</value>
+                    <value>Cabopol_Country_Products_Value_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_EUR_ALL</identifier>
+                <identifier>country_chart_Products_Value_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -326,14 +206,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Customers_EUR_ALL</value>
+                    <value>Cabopol_Country_Won_Count_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_EUR_ALL</identifier>
+                <identifier>country_chart_Won_Count_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -344,14 +224,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_EUR_ALL</value>
+                    <value>Cabopol_Country_Won_Value_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_EUR_ALL</identifier>
+                <identifier>country_chart_Won_Value_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -362,17 +242,201 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_EUR_ALL</value>
+                    <value>Cabopol_Country_Pipeline_ALL_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_EUR_ALL</identifier>
+                <identifier>country_chart_Pipeline_ALL_YEAR</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-EUR-ALL-Body</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_ALL_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_ALL_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-ALL-YEAR-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Monthly_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Monthly_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Customers_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Customers_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Stage_Amount_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Stage_Amount_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Qty_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Qty_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Value_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Value_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Count_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Count_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Value_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Value_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Pipeline_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Pipeline_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_ALL_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_ALL_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-ALL-ALL-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -380,13 +444,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
-                    <value>Facet-EUR-PeriodTabs</value>
+                    <value>Facet-ALL-Periods</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
-                <identifier>periods_EUR</identifier>
+                <identifier>country_periods_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-EUR-Body</name>
+        <name>Facet-ALL-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -394,31 +458,31 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-MAD-YEAR-Body</value>
+                    <value>Facet-PT-YEAR-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Ano atual</value>
+                    <value>Current Year</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_MAD_YEAR</identifier>
+                <identifier>country_period_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-MAD-ALL-Body</value>
+                    <value>Facet-PT-ALL-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Histórico</value>
+                    <value>All Time</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_MAD_ALL</identifier>
+                <identifier>country_period_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-MAD-PeriodTabs</name>
+        <name>Facet-PT-Periods</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -430,14 +494,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_MAD_YEAR</value>
+                    <value>Cabopol_Country_Monthly_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_MAD_YEAR</identifier>
+                <identifier>country_chart_Monthly_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -448,14 +512,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_MAD_YEAR</value>
+                    <value>Cabopol_Country_Customers_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_MAD_YEAR</identifier>
+                <identifier>country_chart_Customers_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -466,14 +530,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_MAD_YEAR</value>
+                    <value>Cabopol_Country_Stage_Amount_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_MAD_YEAR</identifier>
+                <identifier>country_chart_Stage_Amount_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -484,14 +548,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Orders_MAD_YEAR</value>
+                    <value>Cabopol_Country_Products_Qty_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_MAD_YEAR</identifier>
+                <identifier>country_chart_Products_Qty_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -502,14 +566,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_MAD_YEAR</value>
+                    <value>Cabopol_Country_Products_Value_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_MAD_YEAR</identifier>
+                <identifier>country_chart_Products_Value_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -520,14 +584,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Customers_MAD_YEAR</value>
+                    <value>Cabopol_Country_Won_Count_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_MAD_YEAR</identifier>
+                <identifier>country_chart_Won_Count_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -538,14 +602,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_MAD_YEAR</value>
+                    <value>Cabopol_Country_Won_Value_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_MAD_YEAR</identifier>
+                <identifier>country_chart_Won_Value_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -556,17 +620,35 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_MAD_YEAR</value>
+                    <value>Cabopol_Country_Pipeline_PT_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_MAD_YEAR</identifier>
+                <identifier>country_chart_Pipeline_PT_YEAR</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-MAD-YEAR-Body</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_PT_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_PT_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-PT-YEAR-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -578,14 +660,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_MAD_ALL</value>
+                    <value>Cabopol_Country_Monthly_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_MAD_ALL</identifier>
+                <identifier>country_chart_Monthly_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -596,14 +678,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_MAD_ALL</value>
+                    <value>Cabopol_Country_Customers_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_MAD_ALL</identifier>
+                <identifier>country_chart_Customers_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -614,14 +696,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_MAD_ALL</value>
+                    <value>Cabopol_Country_Stage_Amount_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_MAD_ALL</identifier>
+                <identifier>country_chart_Stage_Amount_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -632,14 +714,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Orders_MAD_ALL</value>
+                    <value>Cabopol_Country_Products_Qty_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_MAD_ALL</identifier>
+                <identifier>country_chart_Products_Qty_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -650,14 +732,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_MAD_ALL</value>
+                    <value>Cabopol_Country_Products_Value_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_MAD_ALL</identifier>
+                <identifier>country_chart_Products_Value_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -668,14 +750,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Customers_MAD_ALL</value>
+                    <value>Cabopol_Country_Won_Count_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_MAD_ALL</identifier>
+                <identifier>country_chart_Won_Count_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -686,14 +768,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_MAD_ALL</value>
+                    <value>Cabopol_Country_Won_Value_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_MAD_ALL</identifier>
+                <identifier>country_chart_Won_Value_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -704,17 +786,35 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_MAD_ALL</value>
+                    <value>Cabopol_Country_Pipeline_PT_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_MAD_ALL</identifier>
+                <identifier>country_chart_Pipeline_PT_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-MAD-ALL-Body</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_PT_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_PT_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-PT-ALL-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -722,13 +822,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
-                    <value>Facet-MAD-PeriodTabs</value>
+                    <value>Facet-PT-Periods</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
-                <identifier>periods_MAD</identifier>
+                <identifier>country_periods_PT</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-MAD-Body</name>
+        <name>Facet-PT-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -736,31 +836,31 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-RSD-YEAR-Body</value>
+                    <value>Facet-ES-YEAR-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Ano atual</value>
+                    <value>Current Year</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_RSD_YEAR</identifier>
+                <identifier>country_period_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-RSD-ALL-Body</value>
+                    <value>Facet-ES-ALL-Body</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Histórico</value>
+                    <value>All Time</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>tab_RSD_ALL</identifier>
+                <identifier>country_period_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-RSD-PeriodTabs</name>
+        <name>Facet-ES-Periods</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -772,14 +872,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_RSD_YEAR</value>
+                    <value>Cabopol_Country_Monthly_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_RSD_YEAR</identifier>
+                <identifier>country_chart_Monthly_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -790,14 +890,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_RSD_YEAR</value>
+                    <value>Cabopol_Country_Customers_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_RSD_YEAR</identifier>
+                <identifier>country_chart_Customers_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -808,14 +908,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_RSD_YEAR</value>
+                    <value>Cabopol_Country_Stage_Amount_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_RSD_YEAR</identifier>
+                <identifier>country_chart_Stage_Amount_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -826,14 +926,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Orders_RSD_YEAR</value>
+                    <value>Cabopol_Country_Products_Qty_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_RSD_YEAR</identifier>
+                <identifier>country_chart_Products_Qty_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -844,14 +944,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_RSD_YEAR</value>
+                    <value>Cabopol_Country_Products_Value_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_RSD_YEAR</identifier>
+                <identifier>country_chart_Products_Value_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -862,14 +962,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Customers_RSD_YEAR</value>
+                    <value>Cabopol_Country_Won_Count_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_RSD_YEAR</identifier>
+                <identifier>country_chart_Won_Count_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -880,14 +980,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_RSD_YEAR</value>
+                    <value>Cabopol_Country_Won_Value_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_RSD_YEAR</identifier>
+                <identifier>country_chart_Won_Value_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -898,17 +998,35 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_RSD_YEAR</value>
+                    <value>Cabopol_Country_Pipeline_ES_YEAR</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_RSD_YEAR</identifier>
+                <identifier>country_chart_Pipeline_ES_YEAR</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-RSD-YEAR-Body</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_ES_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_ES_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-ES-YEAR-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -920,14 +1038,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Count_RSD_ALL</value>
+                    <value>Cabopol_Country_Monthly_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Count_RSD_ALL</identifier>
+                <identifier>country_chart_Monthly_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -938,14 +1056,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Won_Value_RSD_ALL</value>
+                    <value>Cabopol_Country_Customers_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Won_Value_RSD_ALL</identifier>
+                <identifier>country_chart_Customers_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -956,14 +1074,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Pipeline_RSD_ALL</value>
+                    <value>Cabopol_Country_Stage_Amount_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Pipeline_RSD_ALL</identifier>
+                <identifier>country_chart_Stage_Amount_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -974,14 +1092,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Orders_RSD_ALL</value>
+                    <value>Cabopol_Country_Products_Qty_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Orders_RSD_ALL</identifier>
+                <identifier>country_chart_Products_Qty_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -992,14 +1110,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Monthly_RSD_ALL</value>
+                    <value>Cabopol_Country_Products_Value_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Monthly_RSD_ALL</identifier>
+                <identifier>country_chart_Products_Value_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1010,14 +1128,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Customers_RSD_ALL</value>
+                    <value>Cabopol_Country_Won_Count_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Customers_RSD_ALL</identifier>
+                <identifier>country_chart_Won_Count_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1028,14 +1146,14 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Qty_RSD_ALL</value>
+                    <value>Cabopol_Country_Won_Value_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Qty_RSD_ALL</identifier>
+                <identifier>country_chart_Won_Value_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1046,17 +1164,35 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>reportName</name>
-                    <value>Cabopol_Home_Products_Value_RSD_ALL</value>
+                    <value>Cabopol_Country_Pipeline_ES_ALL</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showRefreshButton</name>
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>chart_Products_Value_RSD_ALL</identifier>
+                <identifier>country_chart_Pipeline_ES_ALL</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-RSD-ALL-Body</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_ES_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_ES_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-ES-ALL-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1064,13 +1200,377 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
-                    <value>Facet-RSD-PeriodTabs</value>
+                    <value>Facet-ES-Periods</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
-                <identifier>periods_RSD</identifier>
+                <identifier>country_periods_ES</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-RSD-Body</name>
+        <name>Facet-ES-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-RS-YEAR-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Current Year</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_period_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-RS-ALL-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>All Time</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_period_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-RS-Periods</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Monthly_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Monthly_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Customers_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Customers_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Stage_Amount_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Stage_Amount_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Qty_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Qty_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Value_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Value_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Count_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Count_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Value_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Value_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Pipeline_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Pipeline_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_RS_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_RS_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-RS-YEAR-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Monthly_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Monthly_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Customers_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Customers_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Stage_Amount_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Stage_Amount_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Qty_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Qty_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Value_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Value_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Count_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Count_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Value_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Value_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Pipeline_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Pipeline_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_RS_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_RS_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-RS-ALL-Body</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1078,10 +1578,402 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
-                    <value>Facet-CurrencyTabs</value>
+                    <value>Facet-RS-Periods</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
-                <identifier>currencies</identifier>
+                <identifier>country_periods_RS</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-RS-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-MA-YEAR-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Current Year</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_period_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-MA-ALL-Body</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>All Time</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>country_period_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-MA-Periods</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Monthly_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Monthly_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Customers_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Customers_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Stage_Amount_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Stage_Amount_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Qty_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Qty_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Value_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Value_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Count_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Count_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Value_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Value_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Pipeline_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Pipeline_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_MA_YEAR</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_MA_YEAR</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-MA-YEAR-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Monthly_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Monthly_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Customers_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Customers_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Stage_Amount_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Stage_Amount_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Qty_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Qty_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Products_Value_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Products_Value_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Count_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Count_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Won_Value_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Won_Value_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Pipeline_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Pipeline_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>60</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Cabopol_Country_Orders_MA_ALL</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>country_chart_Orders_MA_ALL</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-MA-ALL-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-MA-Periods</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>country_periods_MA</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-MA-Body</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-CountryTabs</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>countries</identifier>
             </componentInstance>
         </itemInstances>
         <name>top</name>
@@ -1111,7 +2003,7 @@
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>Cabopol — Visão Geral</masterLabel>
+    <masterLabel>Cabopol — Overview</masterLabel>
     <template>
         <name>home:desktopTemplate</name>
     </template>

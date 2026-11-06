@@ -3,10 +3,10 @@
     <fullName>Cliente__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>Customer this fictitious statement entry belongs to.</description>
-    <inlineHelpText>Cliente a que este movimento pertence.</inlineHelpText>
-    <label>Cliente</label>
+    <inlineHelpText>Customer this entry belongs to.</inlineHelpText>
+    <label>Customer</label>
     <referenceTo>Account</referenceTo>
-    <relationshipLabel>Contas Correntes</relationshipLabel>
+    <relationshipLabel>Account Statements</relationshipLabel>
     <relationshipName>Contas_Correntes</relationshipName>
     <required>true</required>
     <trackHistory>false</trackHistory>

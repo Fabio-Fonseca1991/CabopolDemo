@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Papel do cliente na cadeia de valor: fabricante de cabos, transformador, distribuidor, etc. --></help>
-    <label><!-- Tipo de Cliente --></label>
+    <help><!-- The customer&apos;s role in the value chain: cable manufacturer, converter, distributor, etc. --></help>
+    <label><!-- Customer Type --></label>
     <name>Tipo_Cliente__c</name>
     <picklistValues>
-        <masterLabel>Distribuidor</masterLabel>
-        <translation><!-- Distribuidor --></translation>
+        <masterLabel>Cable Manufacturer</masterLabel>
+        <translation><!-- Cable Manufacturer --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Fabricante de Cabos</masterLabel>
-        <translation><!-- Fabricante de Cabos --></translation>
+        <masterLabel>Converter</masterLabel>
+        <translation><!-- Converter --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Fabricante de Calçado</masterLabel>
-        <translation><!-- Fabricante de Calçado --></translation>
+        <masterLabel>Distributor</masterLabel>
+        <translation><!-- Distributor --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Outro</masterLabel>
-        <translation><!-- Outro --></translation>
+        <masterLabel>Footwear Manufacturer</masterLabel>
+        <translation><!-- Footwear Manufacturer --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Transformador</masterLabel>
-        <translation><!-- Transformador --></translation>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
     </picklistValues>
 </CustomFieldTranslation>

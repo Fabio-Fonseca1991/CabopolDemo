@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Seguimento_Recomendado__c</fullName>
     <description>Visit report: recommended next action.</description>
-    <inlineHelpText>Próxima ação recomendada após a visita.</inlineHelpText>
-    <label>Seguimento Recomendado</label>
+    <inlineHelpText>Recommended next action after the visit.</inlineHelpText>
+    <label>Recommended Follow-up</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
@@ -15,22 +15,22 @@
             <value>
                 <fullName>Agendar Nova Visita</fullName>
                 <default>false</default>
-                <label>Agendar Nova Visita</label>
+                <label>Schedule New Visit</label>
             </value>
             <value>
                 <fullName>Enviar Proposta</fullName>
                 <default>false</default>
-                <label>Enviar Proposta</label>
+                <label>Send Proposal</label>
             </value>
             <value>
                 <fullName>Enviar Ficha Tecnica</fullName>
                 <default>false</default>
-                <label>Enviar Ficha Técnica</label>
+                <label>Send Data Sheet</label>
             </value>
             <value>
                 <fullName>Sem Seguimento</fullName>
                 <default>false</default>
-                <label>Sem Seguimento</label>
+                <label>No Follow-up</label>
             </value>
         </valueSetDefinition>
     </valueSet>

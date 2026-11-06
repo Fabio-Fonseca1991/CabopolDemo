@@ -3,6 +3,6 @@
     <active>true</active>
     <entityName>Opportunity</entityName>
     <fieldName>StageName</fieldName>
-    <masterLabel>Negócio Cabopol</masterLabel>
+    <masterLabel>Cabopol Deal</masterLabel>
     <recordTypeName>Negocio_Cabopol</recordTypeName>
 </PathAssistant>

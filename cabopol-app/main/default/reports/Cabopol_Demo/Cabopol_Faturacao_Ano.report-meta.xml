@@ -22,7 +22,7 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Faturação por ano (EUR, convertido)</title>
+        <title>Invoicing by year (EUR, converted)</title>
         <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
@@ -57,7 +57,7 @@
         <field>Fatura__c.Data_Emissao__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Cabopol - Faturação por Ano</name>
+    <name>Cabopol - Invoicing by Year</name>
     <params>
         <name>co</name>
         <value>1</value>

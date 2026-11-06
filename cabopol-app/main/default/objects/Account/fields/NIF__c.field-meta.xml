@@ -3,8 +3,8 @@
     <fullName>NIF__c</fullName>
     <description>Tax number shown in the customer identification section of the Cabopol demo.</description>
     <externalId>false</externalId>
-    <inlineHelpText>Número de identificação fiscal do cliente. Na demonstração use apenas valores fictícios.</inlineHelpText>
-    <label>NIF</label>
+    <inlineHelpText>Customer tax ID. Use only fictitious values in the demo.</inlineHelpText>
+    <label>Tax ID</label>
     <length>20</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

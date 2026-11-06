@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Potencial_Venda__c</fullName>
     <description>Visit report: sales potential assessed by the commercial team.</description>
-    <inlineHelpText>Avaliação do potencial de venda após a visita.</inlineHelpText>
-    <label>Potencial de Venda</label>
+    <inlineHelpText>Sales potential assessed after the visit.</inlineHelpText>
+    <label>Sales Potential</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
@@ -15,22 +15,22 @@
             <value>
                 <fullName>Baixo</fullName>
                 <default>false</default>
-                <label>Baixo</label>
+                <label>Low</label>
             </value>
             <value>
                 <fullName>Medio</fullName>
                 <default>false</default>
-                <label>Médio</label>
+                <label>Medium</label>
             </value>
             <value>
                 <fullName>Alto</fullName>
                 <default>false</default>
-                <label>Alto</label>
+                <label>High</label>
             </value>
             <value>
                 <fullName>Encomenda Confirmada</fullName>
                 <default>false</default>
-                <label>Encomenda Confirmada</label>
+                <label>Order Confirmed</label>
             </value>
         </valueSetDefinition>
     </valueSet>

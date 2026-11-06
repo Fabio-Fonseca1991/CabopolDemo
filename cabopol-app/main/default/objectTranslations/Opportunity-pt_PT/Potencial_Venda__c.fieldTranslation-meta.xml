@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Avaliação do potencial de venda após a visita. --></help>
-    <label><!-- Potencial de Venda --></label>
+    <help><!-- Sales potential assessed after the visit. --></help>
+    <label><!-- Sales Potential --></label>
     <name>Potencial_Venda__c</name>
     <picklistValues>
-        <masterLabel>Alto</masterLabel>
-        <translation><!-- Alto --></translation>
+        <masterLabel>High</masterLabel>
+        <translation><!-- High --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Baixo</masterLabel>
-        <translation><!-- Baixo --></translation>
+        <masterLabel>Low</masterLabel>
+        <translation><!-- Low --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Encomenda Confirmada</masterLabel>
-        <translation><!-- Encomenda Confirmada --></translation>
+        <masterLabel>Medium</masterLabel>
+        <translation><!-- Medium --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Médio</masterLabel>
-        <translation><!-- Médio --></translation>
+        <masterLabel>Order Confirmed</masterLabel>
+        <translation><!-- Order Confirmed --></translation>
     </picklistValues>
 </CustomFieldTranslation>

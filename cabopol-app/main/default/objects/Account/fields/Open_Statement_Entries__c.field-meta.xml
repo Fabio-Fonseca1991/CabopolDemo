@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Statement_Entries__c</fullName>
+    <description>Number of open debit entries on the customer&apos;s account statement. Kept up to date by AccountPaymentStatusService; feeds the Payment Status light.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Calculated from the account statement. Do not edit.</inlineHelpText>
+    <label>Open Statement Entries</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

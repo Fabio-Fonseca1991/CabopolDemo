@@ -13,6 +13,10 @@
         <translation>Rascunho</translation>
     </valueTranslation>
     <valueTranslation>
+        <masterLabel>In Transportation</masterLabel>
+        <translation><!-- In Transportation --></translation>
+    </valueTranslation>
+    <valueTranslation>
         <masterLabel>Shipped</masterLabel>
         <translation>Expedida</translation>
     </valueTranslation>

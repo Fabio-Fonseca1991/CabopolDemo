@@ -29,6 +29,11 @@
             <field>RecordType</field>
             <table>Account</table>
         </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>BillingCountry</field>
+            <table>Account</table>
+        </columns>
         <masterLabel>Account</masterLabel>
     </sections>
     <sections>

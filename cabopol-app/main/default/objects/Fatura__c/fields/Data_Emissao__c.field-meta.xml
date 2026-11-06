@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Data_Emissao__c</fullName>
     <description>Invoice issue date.</description>
-    <inlineHelpText>Data de emissão da fatura.</inlineHelpText>
-    <label>Data de Emissão</label>
+    <inlineHelpText>Invoice issue date.</inlineHelpText>
+    <label>Issue Date</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

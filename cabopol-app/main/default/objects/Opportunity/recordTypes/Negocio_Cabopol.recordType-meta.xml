@@ -5,7 +5,7 @@
     <businessProcess>Simple Sales Process</businessProcess>
     <compactLayoutAssignment>Opportunity_Layout</compactLayoutAssignment>
     <description>Commercial deal in the Cabopol demo, using the existing sales stages.</description>
-    <label>Negócio Cabopol</label>
+    <label>Cabopol Deal</label>
     <picklistValues>
         <picklist>Decisor_Presente__c</picklist>
         <values>

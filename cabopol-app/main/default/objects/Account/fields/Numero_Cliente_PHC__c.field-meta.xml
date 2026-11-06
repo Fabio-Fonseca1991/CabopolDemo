@@ -3,8 +3,8 @@
     <fullName>Numero_Cliente_PHC__c</fullName>
     <description>Illustrative ERP reference only. There is no PHC integration in this demo.</description>
     <externalId>false</externalId>
-    <inlineHelpText>Referência ilustrativa do cliente no ERP. Não existe integração com o PHC nesta demonstração.</inlineHelpText>
-    <label>N.º Cliente PHC</label>
+    <inlineHelpText>Illustrative customer reference in the ERP. This demo is not connected to PHC.</inlineHelpText>
+    <label>PHC Customer No.</label>
     <length>20</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

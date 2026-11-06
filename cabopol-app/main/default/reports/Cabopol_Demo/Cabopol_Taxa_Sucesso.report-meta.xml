@@ -6,7 +6,7 @@
         <developerName>FORMULA1</developerName>
         <isActive>true</isActive>
         <isCrossBlock>false</isCrossBlock>
-        <masterLabel>Taxa de Sucesso</masterLabel>
+        <masterLabel>Win Rate</masterLabel>
         <scale>0</scale>
     </aggregates>
     <chart>
@@ -30,7 +30,7 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Taxa de sucesso: 2025 e 2026</title>
+        <title>Win rate: 2025 and 2026</title>
         <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
@@ -61,7 +61,7 @@
         <field>CLOSE_DATE</field>
         <sortOrder>Desc</sortOrder>
     </groupingsDown>
-    <name>Cabopol - Taxa de Sucesso</name>
+    <name>Cabopol - Win Rate</name>
     <params>
         <name>terr</name>
         <value>all</value>

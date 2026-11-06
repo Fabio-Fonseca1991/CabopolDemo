@@ -36,6 +36,12 @@ python scripts/cabopol/load_demo_data.py <alias>
 python scripts/cabopol/cleanup_demo_data.py <alias>
 ```
 
+To add the demo leads and campaigns, run `python scripts/cabopol/add_demo_leads.py <alias> <marketing alias>`. Creating and removing campaigns needs a login with the Marketing User setting, so run `cleanup_demo_data.py` with that login.
+
+The demo is in English. API names such as `Fatura__c` and picklist API values stay in Portuguese, because reports, scripts and data depend on them.
+
+Before deploying pages, pull them from the org first, and ask people to close App Builder. A page left open there and saved later overwrites what was deployed.
+
 Do not set a demo order to Activated. That fires the active `RC_` flows, which create assets and billing records.
 
 ## Rules for this repository

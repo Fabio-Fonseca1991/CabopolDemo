@@ -62,13 +62,13 @@ const INSIGHTS_QUERY = gql`
 
 function formatMoney(amount, currency) {
     if (!currency) {
-        return new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+        return new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
     }
-    return new Intl.NumberFormat('pt-PT', { style: 'currency', currency }).format(amount);
+    return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(amount);
 }
 
 function formatQuantity(value) {
-    return new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2 }).format(value);
+    return new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 }).format(value);
 }
 
 function moneyLines(totals) {
@@ -96,7 +96,7 @@ export default class CabopolAccountInsights extends LightningElement {
     handleResult({ data, errors }) {
         if (errors) {
             this.isLoading = false;
-            this.errorMessage = 'Não foi possível carregar os indicadores deste cliente.';
+            this.errorMessage = 'Could not load the indicators for this customer.';
             return;
         }
         if (data) {
@@ -166,6 +166,6 @@ export default class CabopolAccountInsights extends LightningElement {
     }
 
     get currentYearLabel() {
-        return `Ano atual (${this.currentYear})`;
+        return `Current year (${this.currentYear})`;
     }
 }

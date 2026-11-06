@@ -22,7 +22,7 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Negócios em aberto (EUR, convertido)</title>
+        <title>Open deals (EUR, converted)</title>
         <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
@@ -47,7 +47,7 @@
         <field>STAGE_NAME</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Cabopol - Negócios por Fase</name>
+    <name>Cabopol - Deals by Stage</name>
     <params>
         <name>terr</name>
         <value>all</value>

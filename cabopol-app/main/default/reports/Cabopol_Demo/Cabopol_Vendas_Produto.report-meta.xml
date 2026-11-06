@@ -22,7 +22,7 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Vendas por produto (EUR, convertido)</title>
+        <title>Sales by product (EUR, converted)</title>
         <titleColor>#000000</titleColor>
         <titleSize>14</titleSize>
     </chart>
@@ -61,7 +61,7 @@
         <sortOrder>Desc</sortOrder>
         <sortType>Aggregate</sortType>
     </groupingsDown>
-    <name>Cabopol - Vendas por Produto</name>
+    <name>Cabopol - Sales by Product</name>
     <params>
         <name>co</name>
         <value>1</value>

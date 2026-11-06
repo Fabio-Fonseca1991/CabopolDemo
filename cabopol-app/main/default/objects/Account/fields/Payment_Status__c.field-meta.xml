@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Status__c</fullName>
+    <description>Coloured dot for the highlight panel. Green: no open entries. Yellow: open entries, none past due. Red: at least one open entry past its due date.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  BLANKVALUE(Open_Statement_Entries__c, 0) = 0,
+  IMAGE(&quot;/resource/Cabopol_Dot_Green&quot;, &quot;Green&quot;, 14, 14) &amp; &quot; Up to date&quot;,
+  IF(
+    Oldest_Open_Due_Date__c &lt; TODAY(),
+    IMAGE(&quot;/resource/Cabopol_Dot_Red&quot;, &quot;Red&quot;, 14, 14) &amp; &quot; Overdue&quot;,
+    IMAGE(&quot;/resource/Cabopol_Dot_Yellow&quot;, &quot;Yellow&quot;, 14, 14) &amp; &quot; Payment pending&quot;
+  )
+)</formula>
+    <inlineHelpText>Up to date: nothing to pay. Payment pending: open payments, none past due. Overdue: at least one payment past its due date. Based on the account statement.</inlineHelpText>
+    <label>Payment Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

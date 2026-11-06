@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Famílias de compostos Cabopol de interesse para este cliente. --></help>
-    <label><!-- Famílias de Interesse --></label>
+    <help><!-- Cabopol compound families this customer is interested in. --></help>
+    <label><!-- Families of Interest --></label>
     <name>Familias_Interesse__c</name>
     <picklistValues>
         <masterLabel>Lacoflex</masterLabel>

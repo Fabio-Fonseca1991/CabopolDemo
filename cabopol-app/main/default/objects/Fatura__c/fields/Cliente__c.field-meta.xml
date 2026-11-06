@@ -3,10 +3,10 @@
     <fullName>Cliente__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>Customer this fictitious invoice belongs to.</description>
-    <inlineHelpText>Cliente a que esta fatura pertence.</inlineHelpText>
-    <label>Cliente</label>
+    <inlineHelpText>Customer this invoice belongs to.</inlineHelpText>
+    <label>Customer</label>
     <referenceTo>Account</referenceTo>
-    <relationshipLabel>Faturas</relationshipLabel>
+    <relationshipLabel>Invoices</relationshipLabel>
     <relationshipName>Faturas</relationshipName>
     <required>true</required>
     <trackHistory>false</trackHistory>
