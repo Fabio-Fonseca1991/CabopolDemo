@@ -40,6 +40,10 @@
             <section>Personal Data Collection Statement</section>
         </sections>
     </layouts>
+    <quickActions>
+        <label><!-- New Opportunity --></label>
+        <name>Cabopol_New_Opportunity</name>
+    </quickActions>
     <recordTypes>
         <description><!-- Industrial B2B customer in the Cabopol demo. --></description>
         <label><!-- Cabopol Customer --></label>
