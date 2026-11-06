@@ -4,15 +4,15 @@
     <description>Sales cycle for polymer compounds: qualify the need, have the material tested and approved, send and negotiate the quote, deliver the order and close.</description>
     <isActive>true</isActive>
     <values>
+        <fullName>Awaiting Delivery</fullName>
+        <default>false</default>
+    </values>
+    <values>
         <fullName>Closed Lost</fullName>
         <default>false</default>
     </values>
     <values>
         <fullName>Closed Won</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Order %26 Delivery</fullName>
         <default>false</default>
     </values>
     <values>

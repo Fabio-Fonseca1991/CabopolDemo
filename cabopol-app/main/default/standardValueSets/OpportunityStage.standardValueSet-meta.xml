@@ -52,10 +52,10 @@
         <won>false</won>
     </standardValue>
     <standardValue>
-        <fullName>Order &amp; Delivery</fullName>
+        <fullName>Awaiting Delivery</fullName>
         <color>#006699</color>
         <default>false</default>
-        <label>Order &amp; Delivery</label>
+        <label>Awaiting Delivery</label>
         <closed>false</closed>
         <forecastCategory>Forecast</forecastCategory>
         <probability>90</probability>

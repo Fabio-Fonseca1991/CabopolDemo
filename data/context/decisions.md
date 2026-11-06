@@ -52,14 +52,14 @@ As of 2026-11-06. Unless a line says otherwise, the project owner made or approv
 | Visit Report renamed Commercial Assessment | The information may not come from a visit |
 | Samples & Approval replaces Discovery | Discovery didn't fit the business, and no Cabopol deal used it. Compound customers usually test a material before buying. That is the industry's general practice, not something Cabopol confirmed |
 | Samples & Approval sits before Proposal/Quote | As proposed, and the project owner accepted the stage. Whether Cabopol samples before quoting isn't confirmed |
-| Order & Delivery replaces Negotiation | Negotiation happens on the quote, so it duplicated Proposal/Quote. The project owner suggested "On Delivery or something more accurate". This name was chosen because the stage runs from the accepted quote to delivered goods, not only while goods are moving |
-| A deal stays open until the order is delivered | It follows from that stage: Closed Won now means delivered. The existing won deals already have Delivered or Shipped orders |
-| The 10 Negotiation deals: 7 to Proposal/Quote with quotes In Review, 3 to Order & Delivery with quotes Accepted, one per currency | A quote still under review is still being negotiated, and the new stage needs examples. Demo orders weren't added, so an order can be created live |
+| Awaiting Delivery replaces Negotiation | Negotiation happens on the quote, so it duplicated Proposal/Quote. The project owner proposed "Waiting Delivery", and this is the same idea in standard English. An earlier name, Order & Delivery, lasted one day and still shows in the Stage History of 3 demo deals |
+| A deal stays open until the order is delivered | Confirmed by the project owner. Closed Won means delivered, so forecasts and win dates follow delivery. The existing won deals already have Delivered or Shipped orders |
+| The 10 Negotiation deals: 7 to Proposal/Quote with quotes In Review, 3 to Awaiting Delivery with quotes Accepted, one per currency | A quote still under review is still being negotiated, and the new stage needs examples. Demo orders weren't added, so an order can be created live |
 | A separate Cabopol Sales Process | So the SDO's own deals keep their stages |
 | The stage is a status only, with no sample records | The Roadmap leaves sample, approval and production records out of scope |
 | A description on each stage, through Path key fields and Guidance for Success | The pattern the project owner set on their LOBAUTO project |
-| Proposal/Quote stays at 75%, and Order & Delivery takes Negotiation's 90% | Probabilities weren't decided. Lowering Proposal/Quote changes Expected Revenue |
-| Transportation is not its own stage | Order & Delivery covers that period, and an In Transportation order status follows the detail |
+| Probabilities stay at 20%, 40%, 75% and 90% | The project owner's decision, after a suggestion to lower Proposal/Quote to 60% |
+| Transportation is not its own stage | Awaiting Delivery covers that period, and an In Transportation order status follows the detail |
 
 ## Transportation
 

@@ -4,9 +4,6 @@ As of 2026-11-06. Most urgent first within each group. The org's trial ends on *
 
 ## Decisions waiting on the project owner
 
-- **The name Order & Delivery.** It was chosen in place of the suggested "On Delivery". Say if the other is preferred.
-- **Does a deal stay open until delivery?** That is how the stages now work, so Closed Won means delivered. Forecasts and win dates then follow delivery, not the customer's yes. If Cabopol counts a sale as won when the order is placed, Order & Delivery should come after the win, on the Order.
-- **Stage probabilities.** Proposal/Quote at 75% looks high now that it includes negotiation, and 60% was suggested. Order & Delivery took the 90% from Negotiation. Lowering them changes Expected Revenue.
 - **Do samples come before the quote at Cabopol?** Samples & Approval sits before Proposal/Quote. Swap them if Cabopol quotes first.
 - **Should sync start by itself** when a quote is Accepted? It is a manual Start Sync today.
 - **"Schedule New Visit"** is still an option under Recommended Follow-up. It implies an earlier visit, so "Schedule Visit" may read better.
@@ -26,7 +23,7 @@ As of 2026-11-06. Most urgent first within each group. The org's trial ends on *
 
 ## Still to build
 
-- **Transport phase on the order.** Order & Delivery tells the rep to create the order and follow it, and an In Transportation order status exists, but no demo order uses it. The Transportation line doesn't reach Orders yet, and this needs designing with the team
+- **Transport phase on the order.** Awaiting Delivery tells the rep to create the order and follow it, and an In Transportation order status exists, but no demo order uses it. The Transportation line doesn't reach Orders yet, and this needs designing with the team
 - **Sales Agent** (D04). Only the default employee agent exists, for email drafts. Licences must be confirmed first
 - **Order history chart** on the Customer
 - **Slack**

@@ -262,11 +262,11 @@ DEALS["D10"] = ("C3", "MAD", "BIO-Lacoflex - Collection 2027", "Qualification", 
 for sample_deal in ("A6-1", "A9-1", "A15-1"):
     DEALS[sample_deal] = DEALS[sample_deal][:3] + ("Samples & Approval",) + DEALS[sample_deal][4:]
 # Negotiation happens on the quote, so those deals sit at Proposal/Quote with the quote In Review.
-# One per currency has its quote accepted and sits at Order & Delivery.
+# One per currency has its quote accepted and sits at Awaiting Delivery.
 ORDER_DEALS = ("A4-2", "A10-2", "A14-1")
 IN_REVIEW = {k for k, d in DEALS.items() if d[3] == "Negotiation"}
 for review_deal in IN_REVIEW:
-    DEALS[review_deal] = DEALS[review_deal][:3] + ("Order & Delivery" if review_deal in ORDER_DEALS else "Proposal/Quote",) + DEALS[review_deal][4:]
+    DEALS[review_deal] = DEALS[review_deal][:3] + ("Awaiting Delivery" if review_deal in ORDER_DEALS else "Proposal/Quote",) + DEALS[review_deal][4:]
 
 # Invoice numbers run in date order within each year.
 counters = collections.Counter()
@@ -404,7 +404,7 @@ insert("OpportunityLineItem", [
 print("Quotes and Excel", flush=True)
 quotes = {"D4": ("Quote Sofiplus AT - Demo", "Presented", "2026-12-31", "C1"), "D7": ("Quote R-Polyamis - Demo", "In Review", "2027-01-31", "C2")}
 for k, d in DEALS.items():
-    if k not in quotes and d[3] in ("Proposal/Quote", "Order & Delivery"):
+    if k not in quotes and d[3] in ("Proposal/Quote", "Awaiting Delivery"):
         status = "Accepted" if k in ORDER_DEALS else "In Review" if k in IN_REVIEW else "Presented"
         quotes[k] = (f"Quote {deal_label(d[5])} - Demo", status, "2027-03-31", d[0])
 qkeys = list(quotes)

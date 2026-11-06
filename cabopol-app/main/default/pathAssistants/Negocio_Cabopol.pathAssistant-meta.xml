@@ -5,6 +5,14 @@
     <fieldName>StageName</fieldName>
     <masterLabel>Cabopol Deal</masterLabel>
     <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>Quote_Transportation_Needed__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <info>&lt;p&gt;The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered.&lt;/p&gt;</info>
+        <picklistValueName>Awaiting Delivery</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
         <fieldNames>Description</fieldNames>
         <fieldNames>CloseDate</fieldNames>
         <info>&lt;p&gt;Record why the deal was lost in Description: price, material approval or delivery. It helps the next proposal to this customer.&lt;/p&gt;</info>
@@ -15,14 +23,6 @@
         <fieldNames>CloseDate</fieldNames>
         <info>&lt;p&gt;The order was delivered. Invoices and the payment status are followed on the customer.&lt;/p&gt;</info>
         <picklistValueName>Closed Won</picklistValueName>
-    </pathAssistantSteps>
-    <pathAssistantSteps>
-        <fieldNames>Amount</fieldNames>
-        <fieldNames>Quote_Transportation_Needed__c</fieldNames>
-        <fieldNames>NextStep</fieldNames>
-        <fieldNames>CloseDate</fieldNames>
-        <info>&lt;p&gt;The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered.&lt;/p&gt;</info>
-        <picklistValueName>Order &amp; Delivery</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>Amount</fieldNames>

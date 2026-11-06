@@ -50,11 +50,11 @@ Each stage has key fields and a description under Guidance for Success on the Pa
 | Qualification | 20% | Confirm the need is real: the application, the expected volume and who decides. Record what you learned in Commercial Assessment, whether it came from a visit, a call or an email. |
 | Samples & Approval | 40% | Send samples of the compound and follow the customer's trials. Move on once the customer approves the material for its process. |
 | Proposal/Quote | 75% | Build the proposal on a Quote, with New under Products & Quotes: products, quantities and whether the customer needs transportation. Negotiate price, payment terms and delivery on the quote, and press Start Sync so the deal takes its products and value. Move on once the customer accepts. |
-| Order & Delivery | 90% | The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered. |
+| Awaiting Delivery | 90% | The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered. |
 | Closed Won | 100% | The order was delivered. Invoices and the payment status are followed on the customer. |
 | Closed Lost | 0% | Record why the deal was lost in Description: price, material approval or delivery. It helps the next proposal to this customer. |
 
-Samples & Approval and Order & Delivery only say where a deal stands. There are no sample records behind the first, and the 3 demo deals in the second have their quotes Accepted but no orders yet, so an order can be created live. Negotiation stays in the org for the SDO's own process, as does Discovery.
+A deal stays open until its order is delivered, so Closed Won means delivered. Samples & Approval and Awaiting Delivery only say where a deal stands. There are no sample records behind the first, and the 3 demo deals in the second have their quotes Accepted but no orders yet, so an order can be created live. Negotiation stays in the org for the SDO's own process, as does Discovery.
 
 The Deal page's Summary tab has a **Commercial Assessment** section, formerly Visit Report: Decision Maker Present?, Sales Potential, Families Discussed, Recommended Follow-up, and the two transportation fields below.
 
@@ -106,7 +106,7 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
 | Quotes | 20 |
 
-Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Order & Delivery 3, Closed Won 120, Closed Lost 42.
+Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Awaiting Delivery 3, Closed Won 120, Closed Lost 42.
 
 Each customer also has 2 contacts, a contract, account statement entries, 1 case and tasks. A teammate's 5 tasks on demo customers are also not in the manifest.
 
