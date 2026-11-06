@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Transportation_Needed__c</fullName>
+    <description>Commercial assessment: shows the Transportation Needed answer of the synced quote.</description>
+    <externalId>false</externalId>
+    <formula>TEXT(SyncedQuote.Transportation_Needed__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Comes from the synced quote. Answer it on the Quote, then press Start Sync.</inlineHelpText>
+    <label>Transportation Needed?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

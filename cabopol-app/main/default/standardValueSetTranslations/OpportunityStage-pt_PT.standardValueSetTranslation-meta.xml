@@ -17,11 +17,19 @@
         <translation>Negociação</translation>
     </valueTranslation>
     <valueTranslation>
+        <masterLabel>Order &amp; Delivery</masterLabel>
+        <translation><!-- Order &amp; Delivery --></translation>
+    </valueTranslation>
+    <valueTranslation>
         <masterLabel>Proposal/Quote</masterLabel>
         <translation>Proposta/Cotação</translation>
     </valueTranslation>
     <valueTranslation>
         <masterLabel>Qualification</masterLabel>
         <translation>Qualificação</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Samples &amp; Approval</masterLabel>
+        <translation><!-- Samples &amp; Approval --></translation>
     </valueTranslation>
 </StandardValueSetTranslation>

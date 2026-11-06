@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Comes from the synced quote. Answer it on the Quote, then press Start Sync. --></help>
+    <label><!-- Transportation Needed? --></label>
+    <name>Quote_Transportation_Needed__c</name>
+</CustomFieldTranslation>

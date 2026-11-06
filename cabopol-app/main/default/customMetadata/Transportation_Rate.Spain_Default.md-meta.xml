@@ -28,10 +28,10 @@
     </values>
     <values>
         <field>Rate_Per_Km__c</field>
-        <value xsi:type="xsd:double">1.71</value>
+        <value xsi:type="xsd:double">1.8</value>
     </values>
     <values>
         <field>Source__c</field>
-        <value xsi:type="xsd:string">Spanish cost observatory figure for international general cargo, EUR 1.71 per km, as reported in the 2026 trade press.</value>
+        <value xsi:type="xsd:string">Spanish cost observatory, international general cargo articulated truck, EUR 1.8045 per loaded km, July 2026, as tabulated by Dashdoc.</value>
     </values>
 </CustomMetadata>

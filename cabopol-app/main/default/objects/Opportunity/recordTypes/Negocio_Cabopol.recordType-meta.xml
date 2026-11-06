@@ -2,7 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Negocio_Cabopol</fullName>
     <active>true</active>
-    <businessProcess>Simple Sales Process</businessProcess>
+    <businessProcess>Cabopol Sales Process</businessProcess>
     <compactLayoutAssignment>Opportunity_Layout</compactLayoutAssignment>
     <description>Commercial deal in the Cabopol demo, using the existing sales stages.</description>
     <label>Cabopol Deal</label>
@@ -141,17 +141,6 @@
         </values>
         <values>
             <fullName>Sem Seguimento</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Transportation_Needed__c</picklist>
-        <values>
-            <fullName>No</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Yes</fullName>
             <default>false</default>
         </values>
     </picklistValues>

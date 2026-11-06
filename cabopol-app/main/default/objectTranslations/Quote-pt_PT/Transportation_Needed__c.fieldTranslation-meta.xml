@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Say whether the customer needs Cabopol to arrange transportation. If yes, add the Transportation product to this deal. --></help>
+    <help><!-- Say whether the customer needs Cabopol to arrange transportation. Yes adds the Transportation product to this quote, priced from the weight of its products and the delivery location. Start Sync carries it to the deal. --></help>
     <label><!-- Transportation Needed? --></label>
     <name>Transportation_Needed__c</name>
     <picklistValues>

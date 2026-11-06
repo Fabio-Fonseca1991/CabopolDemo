@@ -62,12 +62,12 @@
                 <field>Potencial_Venda__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Transportation_Needed__c</field>
+                <behavior>Readonly</behavior>
+                <field>Quote_Transportation_Needed__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Transportation_Calculation__c</field>
+                <field>Quote_Transportation_Calculation__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>

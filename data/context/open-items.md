@@ -1,0 +1,68 @@
+# What is still open
+
+As of 2026-11-06. Most urgent first within each group. The org's trial ends on **2026-12-05**.
+
+## Decisions waiting on the project owner
+
+- **The name Order & Delivery.** It was chosen in place of the suggested "On Delivery". Say if the other is preferred.
+- **Does a deal stay open until delivery?** That is how the stages now work, so Closed Won means delivered. Forecasts and win dates then follow delivery, not the customer's yes. If Cabopol counts a sale as won when the order is placed, Order & Delivery should come after the win, on the Order.
+- **Stage probabilities.** Proposal/Quote at 75% looks high now that it includes negotiation, and 60% was suggested. Order & Delivery took the 90% from Negotiation. Lowering them changes Expected Revenue.
+- **Do samples come before the quote at Cabopol?** Samples & Approval sits before Proposal/Quote. Swap them if Cabopol quotes first.
+- **Should sync start by itself** when a quote is Accepted? It is a manual Start Sync today.
+- **"Schedule New Visit"** is still an option under Recommended Follow-up. It implies an earlier visit, so "Schedule Visit" may read better.
+- **Payment status ideas not chosen:** a grace period before a customer turns red, and a credit limit indicator.
+
+## To confirm with people who know Cabopol
+
+- Transportation rates, ideally replaced with real carrier prices. See [transportation-rates.md](transportation-rates.md)
+- Products, prices, customer types and the illustrative list values (D05)
+- Whether customers really test samples before buying, and from which plant each market is supplied
+- Official colours (D07). `#22283D` is set in the app, unconfirmed
+- Indicator rules: "current year" based on CloseDate, history including all years, orders in totals being all except Draft, chart values converted to EUR
+- Exchange rates (D03)
+- Whether financial calculations must be dynamic (D02). Today the objects don't calculate balances, and balances were entered to match the entries
+- Whether Customer Terms is needed. It is not built
+- The presentation user and mobile access (D08), and the demo date (D09)
+
+## Still to build
+
+- **Transport phase on the order.** Order & Delivery tells the rep to create the order and follow it, and an In Transportation order status exists, but no demo order uses it. The Transportation line doesn't reach Orders yet, and this needs designing with the team
+- **Sales Agent** (D04). Only the default employee agent exists, for email drafts. Licences must be confirmed first
+- **Order history chart** on the Customer
+- **Slack**
+- **Client presentation, and a mobile video**
+- **Campaigns tab** in the Cabopol app's navigation. Campaign pages only open from the lead today
+- The transportation question isn't on the teammate's New Opportunity action (`Cabopol_New_Opportunity`). That is right if the question stays on the Quote
+
+## In progress by teammates
+
+- **AI account summary.** It is deployed and switched on, and the repository holds a snapshot. Ask its owner about its status. See [current-state.md](current-state.md)
+- **Home page and country reports.** Today's Tasks and Today's Events on the page show SDO sample records
+
+## Not tested or not confirmed
+
+- **Start Sync, then a real change in a browser.** The first sync was confirmed in a real browser. Recalculation afterwards was only checked by script in a rolled-back transaction
+- **Editing a synced deal's line quantity in a browser.** By script, sending only quantity changes the unit price, which is why the guidance says to make changes on the quote
+- **Add Products** on a quote with transportation switched on, through the browser
+- **Stopping a sync.** The deal keeps its lines, while its two formula fields go blank
+- **A second quote on a deal** that is already synced. It inherits the answer by a unit test, but copying lines through the New Quote button wasn't tried
+- **The Draft with AI button in English.** Confirmed only on the earlier Portuguese version
+- **The subject of emails sent through the agent.** It once came out with an unfilled field, and hasn't been retested
+- **Lead conversion**, creating records on screen, and all mobile use
+- **RSD and all-time views on the Home page.** They open without errors, but their values weren't compared
+- **The cause of the stale field cache**, and of the "CSS Error" under automation. See [org-change-rules.md](org-change-rules.md)
+
+## Known issues to live with or fix
+
+- **My Domain deploy fails.** Pressing Deploy New Domain returns "Time limit exceeded" after about 2 minutes. The cause isn't confirmed, and the size of the SDO is only a guess. The demo works on the current domain. Don't press Cancel New Domain. Retry off-peak or open a support case
+- **Agent activation warnings** were not resolved: overlapping subagents, conflicting instructions, Data Cloud off
+- **The win rate report has fixed years**, 2025 and 2026, so it needs editing when the year changes
+- **USD in brackets** appears beside amounts for logins whose personal currency is USD. Changing it to EUR gives euros there, which suits the demo better
+- **Header actions:** New Contact and New Deal were configured but didn't appear on the Customer in earlier tests, and the country doesn't show at the top. Recheck after the team's page changes
+- **SDO records** remain in the org and in customer lists, next to the Cabopol ones
+- **Cases:** all 15 were assigned to one team member with an SDO entitlement by the org's rules
+
+## Clean up after the demo
+
+- Delete the public `cabopol-login` GitHub repository, which serves the login page panel
+- Remove the demo data with `cleanup_demo_data.py`, run with the second admin login because campaigns need it. Teammates' records aren't in the manifest

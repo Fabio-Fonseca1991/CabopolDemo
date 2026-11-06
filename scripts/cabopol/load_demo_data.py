@@ -258,6 +258,15 @@ for number, (key, info) in enumerate(CLIENTS.items(), 1):
 DEALS["D4"] = ("C1", "EUR", "Sofiplus AT - EV Automotive Cable", "Proposal/Quote", "2026-12-15", [("AT", 15000)], ("Sim", "Alto", "Sofiplus", "Enviar Proposta"))
 DEALS["D7"] = ("C2", "RSD", "R-Polyamis - Project 2027", "Negotiation", "2027-01-30", [("RPA", 10000)], ("Nao", "Medio", "Polyamis", "Enviar Ficha Tecnica"))
 DEALS["D10"] = ("C3", "MAD", "BIO-Lacoflex - Collection 2027", "Qualification", "2027-02-28", [("BIO", 8000)], ("Nao", "Medio", "Lacoflex", "Agendar Nova Visita"))
+# One open deal per currency sits in the stage where the customer tests the material.
+for sample_deal in ("A6-1", "A9-1", "A15-1"):
+    DEALS[sample_deal] = DEALS[sample_deal][:3] + ("Samples & Approval",) + DEALS[sample_deal][4:]
+# Negotiation happens on the quote, so those deals sit at Proposal/Quote with the quote In Review.
+# One per currency has its quote accepted and sits at Order & Delivery.
+ORDER_DEALS = ("A4-2", "A10-2", "A14-1")
+IN_REVIEW = {k for k, d in DEALS.items() if d[3] == "Negotiation"}
+for review_deal in IN_REVIEW:
+    DEALS[review_deal] = DEALS[review_deal][:3] + ("Order & Delivery" if review_deal in ORDER_DEALS else "Proposal/Quote",) + DEALS[review_deal][4:]
 
 # Invoice numbers run in date order within each year.
 counters = collections.Counter()
@@ -391,15 +400,13 @@ deal_ids = dict(zip(dkeys, insert("Opportunity", [
 insert("OpportunityLineItem", [
     {"OpportunityId": deal_ids[k], "PricebookEntryId": entry_ids[(p, DEALS[k][1])], "Quantity": kg, "UnitPrice": price(PRODUCTS[p][3], DEALS[k][1])}
     for k in dkeys for p, kg in DEALS[k][5]])
-# One open deal shows transportation. The triggers add the line, so it isn't in the manifest; it goes when its deal is deleted.
-transport_deal = next(k for k in dkeys if DEALS[k][0] == "C7" and not DEALS[k][3].startswith("Closed"))
-rest("PATCH", f"/sobjects/Opportunity/{deal_ids[transport_deal]}", {"Transportation_Needed__c": "Yes"})
 
 print("Quotes and Excel", flush=True)
 quotes = {"D4": ("Quote Sofiplus AT - Demo", "Presented", "2026-12-31", "C1"), "D7": ("Quote R-Polyamis - Demo", "In Review", "2027-01-31", "C2")}
 for k, d in DEALS.items():
-    if k not in quotes and d[3] in ("Proposal/Quote", "Negotiation"):
-        quotes[k] = (f"Quote {deal_label(d[5])} - Demo", "Presented" if d[3] == "Proposal/Quote" else "In Review", "2027-03-31", d[0])
+    if k not in quotes and d[3] in ("Proposal/Quote", "Order & Delivery"):
+        status = "Accepted" if k in ORDER_DEALS else "In Review" if k in IN_REVIEW else "Presented"
+        quotes[k] = (f"Quote {deal_label(d[5])} - Demo", status, "2027-03-31", d[0])
 qkeys = list(quotes)
 quote_ids = dict(zip(qkeys, insert("Quote", [
     {"OpportunityId": deal_ids[k], "QuoteAccountId": account_ids[quotes[k][3]], "Pricebook2Id": book, "Name": quotes[k][0], "Status": quotes[k][1], "ExpirationDate": quotes[k][2],
@@ -407,6 +414,10 @@ quote_ids = dict(zip(qkeys, insert("Quote", [
 insert("QuoteLineItem", [
     {"QuoteId": quote_ids[k], "PricebookEntryId": entry_ids[(p, DEALS[k][1])], "Product2Id": product_ids[p], "Quantity": kg, "UnitPrice": price(PRODUCTS[p][3], DEALS[k][1])}
     for k in qkeys for p, kg in DEALS[k][5]])
+# One quote shows transportation, synced to its deal. Salesforce makes those lines, so they aren't in the manifest; they go with their parents.
+transport_deal = next(k for k in qkeys if DEALS[k][0] == "C7")
+rest("PATCH", f"/sobjects/Quote/{quote_ids[transport_deal]}", {"Transportation_Needed__c": "Yes"})
+rest("PATCH", f"/sobjects/Opportunity/{deal_ids[transport_deal]}", {"SyncedQuoteId": quote_ids[transport_deal]})
 excel = build_excel(DEALS["D4"][2], DEALS["D4"][5], DEALS["D4"][1])
 excel_name = "Demo_Quote_Sofiplus_AT.xlsx"
 with open(os.path.join(OUT_DIR, excel_name), "wb") as f:

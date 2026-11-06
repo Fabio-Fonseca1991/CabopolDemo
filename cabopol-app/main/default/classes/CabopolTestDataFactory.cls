@@ -64,6 +64,19 @@ public class CabopolTestDataFactory {
     }
 
     /**
+     * @param deals Deals to quote.
+     * @return One inserted quote per deal, on the standard price book.
+     */
+    public static List<Quote> createQuotes(List<Opportunity> deals) {
+        List<Quote> quotes = new List<Quote>();
+        for (Opportunity deal : deals) {
+            quotes.add(new Quote(Name = 'Transport Test Quote', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId()));
+        }
+        insert quotes;
+        return quotes;
+    }
+
+    /**
      * @param customerId Customer the entry belongs to.
      * @param entryType Entry type API value, such as Debito or Credito.
      * @param status Entry status API value, such as Em Aberto or Regularizado.

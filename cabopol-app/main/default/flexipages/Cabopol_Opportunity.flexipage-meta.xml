@@ -244,9 +244,9 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Transportation_Needed__c</fieldItem>
+                <fieldItem>Record.Quote_Transportation_Needed__c</fieldItem>
                 <identifier>RecordTransportationNeededc_70</identifier>
             </fieldInstance>
         </itemInstances>
@@ -256,7 +256,7 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Transportation_Calculation__c</fieldItem>
+                <fieldItem>Record.Quote_Transportation_Calculation__c</fieldItem>
                 <identifier>RecordTransportationCalculationc_71</identifier>
             </fieldInstance>
         </itemInstances>
@@ -552,6 +552,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>QUOTE.TOTALPRICE</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>QUOTE.ISSYNCING</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>

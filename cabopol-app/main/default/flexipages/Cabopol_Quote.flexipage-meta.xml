@@ -67,6 +67,9 @@
                         <valueListItems>
                             <value>Edit</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>SyncQuote</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -191,6 +194,36 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.GrandTotal</fieldItem>
                 <identifier>RecordGrandTotal_18</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsSyncing</fieldItem>
+                <identifier>RecordIsSyncing_81</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Transportation_Needed__c</fieldItem>
+                <identifier>RecordTransportationNeededc_82</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Transportation_Calculation__c</fieldItem>
+                <identifier>RecordTransportationCalculationc_83</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-col_13</name>

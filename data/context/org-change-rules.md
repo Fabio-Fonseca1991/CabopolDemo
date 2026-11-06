@@ -1,0 +1,48 @@
+# Rules for changing the org
+
+Follow these before changing the org or this repository. The first section holds the project's standing rules, set by the project owner. The rest are lessons from things that have already gone wrong.
+
+## Standing rules
+
+1. **Get explicit approval before changing the org or its configuration files.** Approval of one phase doesn't cover the next. Once a design is approved, build it, and only ask again if something new changes what was approved or the step is destructive.
+2. **Never deploy the whole of `force-app`.** It is a reference copy. Deploy only explicitly selected components from `cabopol-app`.
+3. **Don't delete, deactivate, rename or replace existing metadata** without explaining the impact and getting approval. Check dependencies first.
+4. **Keep secrets and real data out.** No secrets, tokens, real personal data or business records in analysis files, prompts or reports, and never print login URLs.
+5. **Don't invent data that looks real.** Nothing that could pass for a real customer, official price, real invoice or confirmed certification. Every price is illustrative and must never be presented as official. Don't copy data from the reference CRM screenshots.
+6. **Commit or push only when asked.**
+7. **If a job is faster for the project owner to do by hand, say so and guide them.** Explain unclear things in simple language.
+
+## Before deploying
+
+- **The team edits this org directly, so pull first.** Retrieve the page or layout right before changing it, then check `SetupAuditTrail` right before deploying.
+- **An open App Builder tab can overwrite your deployment** when someone saves it later. This has already reverted a translation. Ask people to close App Builder and reload.
+- **Leave the Home page and the AI summary to the teammates building them**, unless asked.
+- **Don't put Days Overdue back on the Customer 360 panel.** It was removed on purpose.
+- **This org requires tests when Apex deploys.** Use `--test-level RunSpecifiedTests`. A deployment's `numberTestsCompleted` shows 0 even when the tests ran, so run them separately with `sf apex run test` for real numbers. A synchronous run can only take one class.
+- **For deletions, validate first** with `sf project deploy validate` and a destructive manifest. Remove the local files afterwards.
+- **Deploying a changed prompt template does not change its published version**, even when the deploy reports success. Remove both version IDs from the source, deploy, read the new ID back, and set it as active.
+- **`scripts/cabopol/generate_cabopol.py` is out of date.** It doesn't know about the Home page or about edits made in the org, and running it overwrites files. Don't use it without checking `git diff`.
+- **Use the CLI from PowerShell, or `sf.cmd` from Python.** The `sf` in Git Bash doesn't work on this machine.
+
+## Data
+
+- **Don't set a demo Order to Activated, or clear its Contract.** Both fire the active `RC_` flows, which create assets and billing records.
+- **Change demo records in place. Don't delete and reload**, unless that is the task. Records made by teammates sit on demo customers and are not in the manifest. To reload, use `load_demo_data.py` and `cleanup_demo_data.py`.
+- **Only one demo quote uses transportation, as the project owner asked.** Don't fill in others without asking.
+- **The AI summary is on, so changing related records queues AI work.** Before any bulk change or data reload, check with its owner whether to set `Enabled__c` to false on `Cabopol_AI_Summary_Config__mdt`, so it doesn't queue a summary for every affected customer.
+- **API inserts of leads fire the assignment rules.** Send the header `Sforce-Auto-Assign: FALSE`. Create leads without a phone number first, because the SDO flow `SDO_Service_Lead_On_Create` sends an SMS, and add the phones afterwards. `add_demo_leads.py` already does this.
+- **Campaigns need a login with the Marketing User setting.** Only the second admin login has it. Campaign member statuses take the language of the user who creates the campaign.
+- **When updating a deal line by API, send `UnitPrice` along with `Quantity`.** If only `Quantity` is sent, Salesforce keeps the line total and changes the unit price: 31,000 × 2.10 became 62,000 × 1.05. Editing in the browser is not known to have this problem.
+- **Test with real records in a rolled-back transaction.** In anonymous Apex, set a savepoint, make the change, roll back, then throw an exception carrying the results. Flows can have side effects, and this leaves nothing behind.
+
+## Checking your work
+
+- **Validation is not enough.** Real pages and data have repeatedly found defects that a successful deployment did not. Look at the screen, and confirm the page has finished loading before believing a check. A count of 0 on a half-loaded page proves nothing.
+- **Automated browsers can mislead here.** Playwright doesn't find the Draft with AI button. Start Sync shows "Sorry to interrupt: CSS Error" in Playwright, even in a visible window, while it works in a real browser. If a standard button fails only under automation, ask a person to try it before treating it as an org fault.
+- **Fields can go missing from pages because of a stale cache.** After one deployment that both added and deleted fields on Opportunity, Lightning pages kept using the old field list: the new fields didn't show and the deleted ones were still listed, while the REST API was correct. Redeploying the unchanged page did nothing. Deploying a small real change to a field on that object fixed it straight away. Why the cache went stale wasn't established.
+- **`uiBehavior` read-only on a page doesn't stop administrators from editing the field.** The pencil stays. If a value must not be edited on a page, use a formula field.
+- **Check figures against the source page, not a search summary.** One transport rate came from a summary and turned out to be on no page that could be opened.
+
+## Repository
+
+Keep passwords, tokens, login links, org IDs, record IDs, usernames and real personal data out of tracked files. Scripts take real addresses as arguments. `force-app/` stays ignored.
