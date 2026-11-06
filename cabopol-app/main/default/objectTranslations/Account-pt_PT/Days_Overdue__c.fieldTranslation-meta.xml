@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Days since the oldest unpaid entry fell due. Blank when nothing is past due. --></help>
+    <label><!-- Days Overdue --></label>
+    <name>Days_Overdue__c</name>
+</CustomFieldTranslation>

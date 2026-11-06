@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Status_Label__c</fullName>
+    <description>Payment status as plain text, so reports and list views can group and filter by it. Payment Status adds the coloured dot.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  BLANKVALUE(Open_Statement_Entries__c, 0) = 0,
+  &quot;Up to date&quot;,
+  IF(Oldest_Open_Due_Date__c &lt; TODAY(), &quot;Overdue&quot;, &quot;Payment pending&quot;)
+)</formula>
+    <inlineHelpText>Up to date, Payment pending or Overdue. Based on the account statement.</inlineHelpText>
+    <label>Payment Status (Text)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

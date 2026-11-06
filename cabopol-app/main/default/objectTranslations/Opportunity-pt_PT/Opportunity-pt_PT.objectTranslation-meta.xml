@@ -12,12 +12,12 @@
     <layouts>
         <layout>Negocio Cabopol</layout>
         <sections>
-            <label><!-- Deal Information --></label>
-            <section>Deal Information</section>
+            <label><!-- Commercial Assessment --></label>
+            <section>Commercial Assessment</section>
         </sections>
         <sections>
-            <label><!-- Visit Report --></label>
-            <section>Visit Report</section>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
         </sections>
     </layouts>
     <recordTypes>

@@ -99,7 +99,7 @@ def days_after(iso, days):
     return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=days)).isoformat()
 
 
-# Name, family, material and application follow cabopol.com. Price is illustrative EUR per kg.
+# Name, family, material and application follow cabopol.com. Price is illustrative EUR per kg. Transportation is a list price only: deals calculate it from weight and location.
 PRODUCTS = {
     "POWER": ("Polyprime POWER", "Polyprime", "PVC. Energy: low voltage.", 1.85),
     "T2T3": ("Polyprime T2/T3", "Polyprime", "PVC. Automotive cable: T2, T3, JASO, CIVUS, data, coaxial.", 2.30),
@@ -121,8 +121,11 @@ PRODUCTS = {
     "RPP": ("R-Sofiprime", "Sofiprime", "Recycled PP. Automotive, industry, consumer goods, home appliances.", 1.60),
     "PA": ("Polyamis", "Polyamis", "PA6, PA6.6. Automotive, industry, consumer goods.", 3.70),
     "RPA": ("R-Polyamis", "Polyamis", "Recycled PA6, PA6.6. Automotive, construction, consumer goods.", 3.10),
+    "TRANSPORT": ("Transportation", "Service", "Delivery of the whole order, priced from its weight and the delivery location.", 300.00),
 }
 DEMO_NOTE = " Name from the public Cabopol catalogue; demo code and price, not official."
+SERVICE_NOTE = " Demo price, not official."
+SERVICE_UNITS = {"TRANSPORT": "Order"}
 
 CABLES = ["POWER", "PDATA", "HZ", "T2T3", "ONELS"]
 AUTO = ["PPTEC", "RPP", "PA", "RPA", "SEBS"]
@@ -341,10 +344,10 @@ business_hours = query("SELECT Id FROM BusinessHours WHERE IsDefault = true")[0]
 print("Catalogue", flush=True)
 keys = list(PRODUCTS)
 product_ids = dict(zip(keys, insert("Product2", [
-    {"Name": PRODUCTS[k][0], "ProductCode": f"DEMO-{k}", "Family": PRODUCTS[k][1], "Description": PRODUCTS[k][2] + DEMO_NOTE, "QuantityUnitOfMeasure": "kg",
+    {"Name": PRODUCTS[k][0], "ProductCode": f"DEMO-{k}", "Family": PRODUCTS[k][1], "Description": PRODUCTS[k][2] + (SERVICE_NOTE if k in SERVICE_UNITS else DEMO_NOTE), "QuantityUnitOfMeasure": SERVICE_UNITS.get(k, "kg"),
      "IsActive": True, "External_ID__c": f"{TAG}-PROD-{k}"} for k in keys])))
 book = insert("Pricebook2", [{"Name": "Cabopol Demo 2026 - Illustrative Prices (not official)", "IsActive": True, "External_ID__c": f"{TAG}-PB",
-                              "Description": "Fictitious prices per kg for the demo. These are not Cabopol prices."}])[0]
+                              "Description": "Fictitious demo prices: per kg for compounds, calculated per order for transportation. These are not Cabopol prices."}])[0]
 currencies = ["EUR", "USD", "RSD", "MAD"]
 insert("PricebookEntry", [{"Pricebook2Id": standard_book, "Product2Id": product_ids[k], "UnitPrice": price(PRODUCTS[k][3], c), "CurrencyIsoCode": c, "IsActive": True}
                           for k in keys for c in currencies])
@@ -388,6 +391,9 @@ deal_ids = dict(zip(dkeys, insert("Opportunity", [
 insert("OpportunityLineItem", [
     {"OpportunityId": deal_ids[k], "PricebookEntryId": entry_ids[(p, DEALS[k][1])], "Quantity": kg, "UnitPrice": price(PRODUCTS[p][3], DEALS[k][1])}
     for k in dkeys for p, kg in DEALS[k][5]])
+# One open deal shows transportation. The triggers add the line, so it isn't in the manifest; it goes when its deal is deleted.
+transport_deal = next(k for k in dkeys if DEALS[k][0] == "C7" and not DEALS[k][3].startswith("Closed"))
+rest("PATCH", f"/sobjects/Opportunity/{deal_ids[transport_deal]}", {"Transportation_Needed__c": "Yes"})
 
 print("Quotes and Excel", flush=True)
 quotes = {"D4": ("Quote Sofiplus AT - Demo", "Presented", "2026-12-31", "C1"), "D7": ("Quote R-Polyamis - Demo", "In Review", "2027-01-31", "C2")}

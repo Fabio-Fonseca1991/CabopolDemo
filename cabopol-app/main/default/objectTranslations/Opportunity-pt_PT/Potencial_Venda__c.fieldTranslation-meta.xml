@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Sales potential assessed after the visit. --></help>
+    <help><!-- Sales potential assessed by the commercial team. --></help>
     <label><!-- Sales Potential --></label>
     <name>Potencial_Venda__c</name>
     <picklistValues>

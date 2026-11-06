@@ -12,11 +12,91 @@ private class AccountPaymentStatusServiceTest {
     }
 
     private static List<Account> getCustomers() {
-        return [SELECT Id, Open_Statement_Entries__c, Oldest_Open_Due_Date__c, Payment_Status__c FROM Account WHERE Name LIKE 'Payment Test Customer%' ORDER BY Name];
+        return [SELECT Id, Open_Statement_Entries__c, Oldest_Open_Due_Date__c, Payment_Status__c, Payment_Status_Label__c, Open_Amount__c, Days_Overdue__c FROM Account WHERE Name LIKE 'Payment Test Customer%' ORDER BY Name];
     }
 
     private static Account getCustomer(Id customerId) {
-        return [SELECT Id, Open_Statement_Entries__c, Oldest_Open_Due_Date__c, Payment_Status__c FROM Account WHERE Id = :customerId];
+        return [SELECT Id, Open_Statement_Entries__c, Oldest_Open_Due_Date__c, Payment_Status__c, Payment_Status_Label__c, Open_Amount__c, Days_Overdue__c FROM Account WHERE Id = :customerId];
+    }
+
+    @isTest
+    static void shouldSumOpenAmount_WhenSeveralDebitsOpen() {
+        Id customerId = getCustomers()[0].Id;
+        Conta_Corrente__c first = CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(5));
+        Conta_Corrente__c second = CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(9));
+        second.Valor__c = 250;
+        Test.startTest();
+        insert new List<Conta_Corrente__c>{ first, second };
+        Test.stopTest();
+        Assert.areEqual(350, getCustomer(customerId).Open_Amount__c, 'Open amount should add up the open debits');
+    }
+
+    @isTest
+    static void shouldSubtractCredit_WhenInvoiceIsPartlyPaid() {
+        Id customerId = getCustomers()[0].Id;
+        Id invoiceId = CabopolTestDataFactory.createInvoice(customerId).Id;
+        Conta_Corrente__c debit = CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(5));
+        debit.Fatura__c = invoiceId;
+        Conta_Corrente__c credit = CabopolTestDataFactory.buildStatementEntry(customerId, CREDIT, SETTLED, Date.today());
+        credit.Fatura__c = invoiceId;
+        credit.Valor__c = 40;
+        Test.startTest();
+        insert new List<Conta_Corrente__c>{ debit, credit };
+        Test.stopTest();
+        Assert.areEqual(60, getCustomer(customerId).Open_Amount__c, 'A partial payment should reduce the open amount');
+    }
+
+    @isTest
+    static void shouldConvertToCustomerCurrency_WhenEntryInAnotherCurrency() {
+        Id customerId = getCustomers()[0].Id;
+        Map<String, Decimal> rates = new Map<String, Decimal>();
+        for (CurrencyType rate : [SELECT IsoCode, ConversionRate FROM CurrencyType WHERE IsActive = true AND IsoCode IN ('EUR', 'USD')]) {
+            rates.put(rate.IsoCode, rate.ConversionRate);
+        }
+        Conta_Corrente__c debit = CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(5));
+        debit.CurrencyIsoCode = 'USD';
+        Test.startTest();
+        insert debit;
+        Test.stopTest();
+        Decimal expected = (100 / rates.get('USD') * rates.get('EUR')).setScale(2, System.RoundingMode.HALF_UP);
+        Assert.areEqual(expected, getCustomer(customerId).Open_Amount__c, 'A USD entry should count in the customer currency');
+    }
+
+    @isTest
+    static void shouldCountDays_WhenEntryIsLate() {
+        Id customerId = getCustomers()[0].Id;
+        Integer daysLate = 12;
+        Test.startTest();
+        insert CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(-daysLate));
+        Test.stopTest();
+        Account customer = getCustomer(customerId);
+        Assert.areEqual(daysLate, customer.Days_Overdue__c, 'Days overdue should count from the oldest due date');
+        Assert.areEqual('Overdue', customer.Payment_Status_Label__c, 'The text label should say Overdue');
+    }
+
+    @isTest
+    static void shouldLeaveDaysBlank_WhenNothingIsLate() {
+        Id customerId = getCustomers()[0].Id;
+        Test.startTest();
+        insert CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(3));
+        Test.stopTest();
+        Account customer = getCustomer(customerId);
+        Assert.isNull(customer.Days_Overdue__c, 'Nothing is late, so days overdue should be blank');
+        Assert.areEqual('Payment pending', customer.Payment_Status_Label__c, 'The text label should say Payment pending');
+    }
+
+    @isTest
+    static void shouldClearOpenAmount_WhenEntryIsSettled() {
+        Id customerId = getCustomers()[0].Id;
+        Conta_Corrente__c entry = CabopolTestDataFactory.buildStatementEntry(customerId, DEBIT, OPEN_STATUS, Date.today().addDays(-2));
+        insert entry;
+        Test.startTest();
+        entry.Estado__c = SETTLED;
+        update entry;
+        Test.stopTest();
+        Account customer = getCustomer(customerId);
+        Assert.areEqual(0, customer.Open_Amount__c, 'Nothing should remain open');
+        Assert.areEqual('Up to date', customer.Payment_Status_Label__c, 'The text label should say Up to date');
     }
 
     @isTest

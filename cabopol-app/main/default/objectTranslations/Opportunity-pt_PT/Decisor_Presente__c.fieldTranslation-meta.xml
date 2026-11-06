@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Say whether the decision maker attended the visit. --></help>
+    <help><!-- Say whether the decision maker took part in the conversation. --></help>
     <label><!-- Decision Maker Present? --></label>
     <name>Decisor_Presente__c</name>
     <picklistValues>

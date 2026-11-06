@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- What the customer still has to pay, from the account statement. Entries in another currency are converted at the org&apos;s rates. --></help>
+    <label><!-- Open Amount --></label>
+    <name>Open_Amount__c</name>
+</CustomFieldTranslation>

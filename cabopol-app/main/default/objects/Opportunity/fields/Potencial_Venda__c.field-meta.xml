@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Potencial_Venda__c</fullName>
-    <description>Visit report: sales potential assessed by the commercial team.</description>
-    <inlineHelpText>Sales potential assessed after the visit.</inlineHelpText>
+    <description>Commercial assessment: sales potential assessed by the commercial team.</description>
+    <inlineHelpText>Sales potential assessed by the commercial team.</inlineHelpText>
     <label>Sales Potential</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

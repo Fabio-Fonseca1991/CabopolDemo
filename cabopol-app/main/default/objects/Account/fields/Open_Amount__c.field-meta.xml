@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Amount__c</fullName>
+    <description>Amount still to be paid on open statement entries, net of credits on the same invoice, in the customer&apos;s currency. Kept up to date by AccountPaymentStatusService.</description>
+    <inlineHelpText>What the customer still has to pay, from the account statement. Entries in another currency are converted at the org&apos;s rates.</inlineHelpText>
+    <label>Open Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

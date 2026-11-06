@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
-    <help><!-- Recommended next action after the visit. --></help>
+    <help><!-- Recommended next action with this customer. --></help>
     <label><!-- Recommended Follow-up --></label>
     <name>Seguimento_Recomendado__c</name>
     <picklistValues>

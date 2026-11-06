@@ -5706,5 +5706,41 @@
  {
   "type": "CampaignMember",
   "id": "00vg800000Ef7s3AAB"
+ },
+ {
+  "type": "Product2",
+  "id": "01tg8000008S1CfAAK"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBMPAA2"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBO1AAM"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBPdAAM"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBW5AAM"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBXhAAM"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBZJAA2"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBavAAE"
+ },
+ {
+  "type": "PricebookEntry",
+  "id": "01ug8000005fBcXAAU"
  }
 ]

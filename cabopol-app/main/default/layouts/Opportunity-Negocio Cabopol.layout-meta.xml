@@ -51,7 +51,7 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
-        <label>Visit Report</label>
+        <label>Commercial Assessment</label>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -60,6 +60,14 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Potencial_Venda__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Transportation_Needed__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Transportation_Calculation__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>

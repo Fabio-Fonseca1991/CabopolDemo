@@ -240,6 +240,26 @@
                 <identifier>RecordPotencialVendac_23</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Transportation_Needed__c</fieldItem>
+                <identifier>RecordTransportationNeededc_70</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Transportation_Calculation__c</fieldItem>
+                <identifier>RecordTransportationCalculationc_71</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-col_21</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -456,7 +476,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Visit Report</value>
+                    <value>Commercial Assessment</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection_30</identifier>

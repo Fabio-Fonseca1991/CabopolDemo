@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The Transportation Rate type holds, per delivery location, the plant that supplies it, the road distance, the full-truck rate per km and the minimum charge. Deals use it to price the Transportation product. Illustrative values taken from public benchmarks, not Cabopol tariffs.</description>
+    <label>Transportation Rate</label>
+    <pluralLabel>Transportation Rates</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

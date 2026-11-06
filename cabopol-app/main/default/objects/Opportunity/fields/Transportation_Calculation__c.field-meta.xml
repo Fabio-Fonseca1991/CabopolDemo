@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transportation_Calculation__c</fullName>
+    <description>Commercial assessment: how the Transportation line was priced. Filled by OpportunityTransportationService.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>How the Transportation price was worked out from the weight of the products and the delivery location. Filled in automatically.</inlineHelpText>
+    <label>Transportation Calculation</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

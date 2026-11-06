@@ -145,6 +145,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Transportation_Needed__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Add-On Business</fullName>
