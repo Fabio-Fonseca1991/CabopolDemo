@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ticked while the order differs from its contract and nobody has answered the question yet. --></help>
+    <label><!-- Needs Contract Review --></label>
+    <name>Needs_Contract_Review__c</name>
+</CustomFieldTranslation>

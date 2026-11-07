@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The material agreed on this line.</description>
+    <inlineHelpText>The material agreed on this line. Orders count against the line with the same material.</inlineHelpText>
+    <label>Material</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Contract Lines</relationshipLabel>
+    <relationshipName>Contract_Lines</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

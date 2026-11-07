@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Percent_Shipped__c</fullName>
+    <description>Shipped tons as a share of contracted tons.</description>
+    <formula>IF(Contracted_Tons__c &gt; 0, Shipped_Tons__c / Contracted_Tons__c, NULL)</formula>
+    <inlineHelpText>Shipped tons as a share of contracted tons.</inlineHelpText>
+    <label>% Shipped</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

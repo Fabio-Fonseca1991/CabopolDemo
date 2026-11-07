@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Shipped tons as a share of contracted tons. --></help>
+    <label><!-- % Shipped --></label>
+    <name>Percent_Shipped__c</name>
+</CustomFieldTranslation>

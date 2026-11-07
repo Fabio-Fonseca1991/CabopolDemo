@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Material_Required</fullName>
+    <active>true</active>
+    <description>Every contract line needs a material, because orders are matched by material.</description>
+    <errorConditionFormula>ISBLANK(Product__c)</errorConditionFormula>
+    <errorDisplayField>Product__c</errorDisplayField>
+    <errorMessage>Choose the material for this line.</errorMessage>
+</ValidationRule>

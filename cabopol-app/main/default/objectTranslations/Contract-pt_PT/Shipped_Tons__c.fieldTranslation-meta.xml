@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total tons on orders that are Shipped, In Transportation or Delivered. --></help>
+    <label><!-- Shipped (t) --></label>
+    <name>Shipped_Tons__c</name>
+</CustomFieldTranslation>

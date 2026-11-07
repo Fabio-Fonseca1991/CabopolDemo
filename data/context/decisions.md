@@ -1,6 +1,6 @@
 # Decisions and why
 
-As of 2026-11-06. Unless a line says otherwise, the project owner made or approved the decision. Items still awaiting confirmation are in [open-items.md](open-items.md).
+As of 2026-11-07. Unless a line says otherwise, the project owner made or approved the decision. Items still awaiting confirmation are in [open-items.md](open-items.md).
 
 ## Foundations
 
@@ -23,7 +23,7 @@ As of 2026-11-06. Unless a line says otherwise, the project owner made or approv
 | Custom objects for invoices and account statements | Standard Invoice doesn't allow creating records directly, and standard Payment brings payment gateway fields |
 | 15 customers, 5 per currency, billing for 2025 and 2026 | Reports need a year-on-year comparison, and each currency needs a real set of customers |
 | Illustrative prices, marked as unofficial | Cabopol publishes none |
-| Orders stay Delivered, Shipped or Draft, each with a contract | So the `RC_` flows never fire |
+| Orders are never Activated | So the `RC_` flows that create assets and billing never fire. Orders without a contract were checked on 2026-11-07: changing their status or clearing their contract creates no contract and no asset |
 | 10 demo leads linked to campaigns | To show where a lead came from |
 
 ## Customer view and reports
@@ -60,6 +60,26 @@ As of 2026-11-06. Unless a line says otherwise, the project owner made or approv
 | A description on each stage, through Path key fields and Guidance for Success | The pattern the project owner set on their LOBAUTO project |
 | Probabilities stay at 20%, 40%, 75% and 90% | The project owner's decision, after a suggestion to lower Proposal/Quote to 60% |
 | Transportation is not its own stage | Awaiting Delivery covers that period, and an In Transportation order status follows the detail |
+
+## Contracts and delivery
+
+| Decision | Why |
+| --- | --- |
+| Some deals have a supply contract and others don't, linked by the standard Contract field on the deal | The project owner's requirement. The standard field already exists, and blank simply means no contract |
+| One Contract Line per material, with the tons typed in | A single total can't tell which material the shipped tons were when a contract covers two. Standard contract line items only work on Service Contracts |
+| Ordered, Shipped and Delivered calculated by Apex from the orders, summed on the contract by roll-ups | Orders link to the contract by lookup and are matched by material, so a standard roll-up can't do it. Storing the figures lets reports and lists use them |
+| Shipped means Shipped, In Transportation or Delivered; drafts only count as ordered | The project owner's answer |
+| One order is one shipment | It keeps the figures simple. A partial shipment is entered as its own order |
+| A deal stays open until all of it is delivered, then closes as Won by itself, dated that day | The project owner's rule. Closing as Won by hand earlier is blocked; an ended contract (expired, terminated or canceled) allows it, so a contract the customer stops early can still be closed |
+| Deals without a contract follow the same rule: they close once their orders have delivered the kg on the deal | The project owner chose "same rule" |
+| Going over the contract shows a warning and a question, rather than blocking the order | The project owner's choice: real deliveries often run slightly over |
+| The question is a screen flow card on the order page, shown only while there is an unanswered difference | A record page flow with a visibility rule is a standard Salesforce pattern, and the card appears without anyone having to look for a button |
+| Yes updates both the deal and the contract, and the synced quote follows | The project owner's choice. Updating only the deal would leave the contract warning on |
+| The demo has 6 contract deals: per currency one finished 2025 contract and one live one | The project owner's choice. The live ones reuse the 3 Awaiting Delivery deals, raised to contract volumes (200 t in EUR, matching the project owner's example); the finished ones reuse a large 2025 won deal and its delivered order, so no invoices had to change |
+| The 16 generic demo contracts were deleted and every demo order unlinked | The project owner wanted all records built on the new structure, and the generic contracts held no quantities |
+| Shipped demo orders on won deals were set to Delivered | A won deal must now be fully delivered. Moving those deals back to Awaiting Delivery would have changed won counts in the home page reports |
+| Tons shown with 1 decimal | 3 decimals read like thousands in the Portuguese number format ("200,000") |
+| A Mark as Delivered button on orders | Orders really come from Cabopol's order system through an integration; the button simulates that system closing an order in the demo |
 
 ## Transportation
 

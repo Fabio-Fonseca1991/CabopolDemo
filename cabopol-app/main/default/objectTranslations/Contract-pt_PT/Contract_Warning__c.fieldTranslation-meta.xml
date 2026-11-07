@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Shows when orders go over the contracted tons or include a material that is not in the contract. --></help>
+    <label><!-- Contract Warning --></label>
+    <name>Contract_Warning__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total tons agreed on the contract lines. --></help>
+    <label><!-- Contracted (t) --></label>
+    <name>Contracted_Tons__c</name>
+</CustomFieldTranslation>

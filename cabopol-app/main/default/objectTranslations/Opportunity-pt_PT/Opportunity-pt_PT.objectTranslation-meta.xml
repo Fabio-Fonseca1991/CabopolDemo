@@ -20,6 +20,10 @@
             <section>Deal Information</section>
         </sections>
     </layouts>
+    <quickActions>
+        <label><!-- Create Contract --></label>
+        <name>Cabopol_Create_Contract</name>
+    </quickActions>
     <recordTypes>
         <description><!-- Commercial deal in the Cabopol demo, using the existing sales stages. --></description>
         <label><!-- Cabopol Deal --></label>

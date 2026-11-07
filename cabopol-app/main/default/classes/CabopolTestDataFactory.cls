@@ -77,6 +77,45 @@ public class CabopolTestDataFactory {
     }
 
     /**
+     * @param customerId Customer the deal belongs to.
+     * @param currencyCode Deal currency.
+     * @param kgByEntryId Products to sell, as standard price book entry and kg.
+     * @return An inserted Cabopol deal at Proposal/Quote, on the standard price book, with those products.
+     */
+    public static Opportunity createCabopolDeal(Id customerId, String currencyCode, Map<Id, Decimal> kgByEntryId) {
+        Id cabopolType = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Negocio_Cabopol').getRecordTypeId();
+        Opportunity deal = new Opportunity(Name = 'Contract Test Deal', AccountId = customerId, CurrencyIsoCode = currencyCode, StageName = 'Proposal/Quote', CloseDate = Date.today().addDays(90), Pricebook2Id = Test.getStandardPricebookId(), RecordTypeId = cabopolType);
+        insert deal;
+        List<OpportunityLineItem> lines = new List<OpportunityLineItem>();
+        for (Id entryId : kgByEntryId.keySet()) {
+            lines.add(new OpportunityLineItem(OpportunityId = deal.Id, PricebookEntryId = entryId, Quantity = kgByEntryId.get(entryId), UnitPrice = 2));
+        }
+        insert lines;
+        return deal;
+    }
+
+    /**
+     * @param customerId Customer the order is for.
+     * @param contractId Contract the order is placed against, or null.
+     * @param dealId Deal the order belongs to, or null.
+     * @param startDate Order start date.
+     * @return An unsaved Draft order with no price book, so it is filled from its deal on insert.
+     */
+    public static Order buildOrder(Id customerId, Id contractId, Id dealId, Date startDate) {
+        return new Order(AccountId = customerId, ContractId = contractId, OpportunityId = dealId, EffectiveDate = startDate, Status = 'Draft');
+    }
+
+    /**
+     * @param orderId Order to add to.
+     * @param entryId Standard price book entry.
+     * @param weightKg Quantity in kg.
+     * @return An unsaved order product.
+     */
+    public static OrderItem buildOrderItem(Id orderId, Id entryId, Decimal weightKg) {
+        return new OrderItem(OrderId = orderId, PricebookEntryId = entryId, Quantity = weightKg, UnitPrice = 2);
+    }
+
+    /**
      * @param customerId Customer the entry belongs to.
      * @param entryType Entry type API value, such as Debito or Credito.
      * @param status Entry status API value, such as Em Aberto or Regularizado.

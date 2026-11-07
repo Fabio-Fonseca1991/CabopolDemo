@@ -22,11 +22,15 @@ Follow these before changing the org or this repository. The first section holds
 - **For deletions, validate first** with `sf project deploy validate` and a destructive manifest. Remove the local files afterwards.
 - **Deploying a changed prompt template does not change its published version**, even when the deploy reports success. Remove both version IDs from the source, deploy, read the new ID back, and set it as active.
 - **`scripts/cabopol/generate_cabopol.py` is out of date.** It doesn't know about the Home page or about edits made in the org, and running it overwrites files. Don't use it without checking `git diff`.
-- **Use the CLI from PowerShell, or `sf.cmd` from Python.** The `sf` in Git Bash doesn't work on this machine.
+- **Use the CLI from PowerShell, or `sf.cmd` from Python.** The `sf` in Git Bash doesn't work on this machine. PowerShell 5.1's `Set-Content -Encoding utf8` adds a byte-order mark that breaks anonymous Apex files, so write them another way.
+- **Apex ignores case.** A constant `DELIVERED` and a field `delivered` are the same name, and a method called `order` clashes with the Order type. Pick names that differ by more than case.
+- **A permission set needs read access to an object's parents** before it can grant access to the object: Contract Line needed Contract, which needed Account, which needed Contact.
 
 ## Data
 
-- **Don't set a demo Order to Activated, or clear its Contract.** Both fire the active `RC_` flows, which create assets and billing records.
+- **Don't set a demo Order to Activated.** That fires the active `RC_` flows, which create assets and billing records. Clearing an order's contract also starts `RC_Order_Contract_Creation_and_Association`, but it stops when the order has no subscription products, as all demo orders are; this was checked on 2026-11-07.
+- **A Cabopol deal can't be closed as Won by hand until everything is delivered.** Scripts that load won deals insert them as Closed Won (the check only runs on an update), or deliver their orders first. Delivering the last order closes the deal by itself.
+- **Contract lines' Ordered, Shipped and Delivered are calculated.** Change orders, not those fields. Run `ContractDeliveryService.recalculate` for a contract if its figures ever look wrong.
 - **Change demo records in place. Don't delete and reload**, unless that is the task. Records made by teammates sit on demo customers and are not in the manifest. To reload, use `load_demo_data.py` and `cleanup_demo_data.py`.
 - **Only one demo quote uses transportation, as the project owner asked.** Don't fill in others without asking.
 - **The AI summary is on, so changing related records queues AI work.** Before any bulk change or data reload, check with its owner whether to set `Enabled__c` to false on `Cabopol_AI_Summary_Config__mdt`, so it doesn't queue a summary for every affected customer.
@@ -37,6 +41,7 @@ Follow these before changing the org or this repository. The first section holds
 
 ## Checking your work
 
+- **In tests, keep queries out of loops before `Test.startTest()`.** A helper that queried inside a 251-record loop used up the 100-query limit before the code under test ran, which looked like a problem in the automation.
 - **Validation is not enough.** Real pages and data have repeatedly found defects that a successful deployment did not. Look at the screen, and confirm the page has finished loading before believing a check. A count of 0 on a half-loaded page proves nothing.
 - **Automated browsers can mislead here.** Playwright doesn't find the Draft with AI button. Start Sync shows "Sorry to interrupt: CSS Error" in Playwright, even in a visible window, while it works in a real browser. If a standard button fails only under automation, ask a person to try it before treating it as an org fault.
 - **Fields can go missing from pages because of a stale cache.** After one deployment that both added and deleted fields on Opportunity, Lightning pages kept using the old field list: the new fields didn't show and the deleted ones were still listed, while the REST API was correct. Redeploying the unchanged page did nothing. Deploying a small real change to a field on that object fixed it straight away. Why the cache went stale wasn't established.

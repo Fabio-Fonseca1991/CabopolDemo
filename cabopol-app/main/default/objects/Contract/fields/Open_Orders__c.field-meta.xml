@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Orders__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Orders against the contract that are not Delivered yet. Filled by ContractDeliveryService.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Orders against this contract that are not Delivered yet. Calculated from the orders.</inlineHelpText>
+    <label>Open Orders</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

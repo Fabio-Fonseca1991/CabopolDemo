@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Simulates the order system confirming delivery. In real use, delivery arrives through the integration.</description>
+    <flowDefinition>Cabopol_Mark_Order_Delivered</flowDefinition>
+    <label>Mark as Delivered</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

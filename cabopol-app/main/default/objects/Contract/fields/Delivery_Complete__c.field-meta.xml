@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delivery_Complete__c</fullName>
+    <description>True when every contracted ton is delivered and no order is open. The deal then closes as Won.</description>
+    <formula>AND(Contracted_Tons__c &gt; 0, Not_Delivered_Tons__c = 0, Open_Orders__c = 0)</formula>
+    <inlineHelpText>Ticked when every contracted ton is delivered and no order is still open. The deal then closes as Won by itself.</inlineHelpText>
+    <label>Delivery Complete</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -6,10 +6,11 @@
     <masterLabel>Cabopol Deal</masterLabel>
     <pathAssistantSteps>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>Quote_Transportation_Needed__c</fieldNames>
+        <fieldNames>ContractId</fieldNames>
+        <fieldNames>Contract_Delivery__c</fieldNames>
         <fieldNames>NextStep</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <info>&lt;p&gt;The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered.&lt;/p&gt;</info>
+        <info>&lt;p&gt;The customer accepted the quote. For a supply agreement, press Create Contract, then create one order per shipment from the contract&amp;#39;s Orders list: the contract shows how much is ordered, shipped and delivered. For a single delivery, create the order from Orders. The deal closes as Won by itself once everything is delivered.&lt;/p&gt;</info>
         <picklistValueName>Awaiting Delivery</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -21,7 +22,7 @@
     <pathAssistantSteps>
         <fieldNames>Amount</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <info>&lt;p&gt;The order was delivered. Invoices and the payment status are followed on the customer.&lt;/p&gt;</info>
+        <info>&lt;p&gt;Everything on the deal was delivered. Invoices and the payment status are followed on the customer.&lt;/p&gt;</info>
         <picklistValueName>Closed Won</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

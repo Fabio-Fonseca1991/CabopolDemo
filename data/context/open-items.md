@@ -1,6 +1,6 @@
 # What is still open
 
-As of 2026-11-06. Most urgent first within each group. The org's trial ends on **2026-12-05**.
+As of 2026-11-07. Most urgent first within each group. The org's trial ends on **2026-12-05**.
 
 ## Decisions waiting on the project owner
 
@@ -23,7 +23,9 @@ As of 2026-11-06. Most urgent first within each group. The org's trial ends on *
 
 ## Still to build
 
-- **Transport phase on the order.** Awaiting Delivery tells the rep to create the order and follow it, and an In Transportation order status exists, but no demo order uses it. The Transportation line doesn't reach Orders yet, and this needs designing with the team
+- **A Cabopol-branded quote PDF button**, with the Cabopol logo and a professional look. Requested on 2026-11-07, design not agreed yet
+- **Invoices for the 9 orders on the live contracts.** They have none, so the customers' balances don't include them
+- **Transportation on orders.** Two contract orders are In Transportation, but the Transportation line only lives on quotes and deals; it doesn't reach orders or count against a contract
 - **Sales Agent** (D04). Only the default employee agent exists, for email drafts. Licences must be confirmed first
 - **Order history chart** on the Customer
 - **Slack**
@@ -33,11 +35,14 @@ As of 2026-11-06. Most urgent first within each group. The org's trial ends on *
 
 ## In progress by teammates
 
-- **AI account summary.** It is deployed and switched on, and the repository holds a snapshot. Ask its owner about its status. See [current-state.md](current-state.md)
+- **AI account summary.** It is deployed and switched on, and the repository holds a snapshot. On 2026-11-07 no demo customer had a summary yet: 9 showed Error from runs on 2026-11-06 and 6 had never run. A refresh for Fios do Vouga Demo, requested on 2026-11-07 after the contract rebuild, also ended in Error, so the other 14 weren't requested. Its owner needs to look at why it fails. See [current-state.md](current-state.md)
 - **Home page and country reports.** Today's Tasks and Today's Events on the page show SDO sample records
 
 ## Not tested or not confirmed
 
+- **Create Contract and the contract question in a real browser.** Both were checked on the real data by script in rolled-back transactions, and the pages render, but no one has pressed them on screen. Mark as Delivered opened and answered correctly under automation
+- **The question card after answering.** It hides once the page is reloaded; whether Lightning hides it straight away wasn't checked
+- **Contracts with a different start than their orders.** Salesforce may refuse an order that starts before its contract; Create Contract only moves deal orders that start on or after the contract
 - **Start Sync, then a real change in a browser.** The first sync was confirmed in a real browser. Recalculation afterwards was only checked by script in a rolled-back transaction
 - **Editing a synced deal's line quantity in a browser.** By script, sending only quantity changes the unit price, which is why the guidance says to make changes on the quote
 - **Add Products** on a quote with transportation switched on, through the browser

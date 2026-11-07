@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Review_Done__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set when someone answered the contract difference question for this order. Cleared when a new difference appears.</description>
+    <inlineHelpText>Ticked once someone answered whether to update the deal for this contract difference.</inlineHelpText>
+    <label>Contract Difference Reviewed</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Contracted tons not shipped yet. --></help>
+    <label><!-- Remaining to Ship (t) --></label>
+    <name>Remaining_Tons__c</name>
+</CustomFieldTranslation>

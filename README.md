@@ -33,8 +33,11 @@ Run these from the project root:
 
 ```
 python scripts/cabopol/load_demo_data.py <alias>
+python scripts/cabopol/build_contract_demo.py <alias>
 python scripts/cabopol/cleanup_demo_data.py <alias>
 ```
+
+`build_contract_demo.py` adds the 6 contract deals after a load. Switch off the AI account summary first (`Cabopol_AI_Summary_Config__mdt`, `Enabled`), or every change queues a summary.
 
 To add the demo leads and campaigns, run `python scripts/cabopol/add_demo_leads.py <alias> <marketing alias>`. Creating and removing campaigns needs a login with the Marketing User setting, so run `cleanup_demo_data.py` with that login.
 
@@ -43,6 +46,8 @@ The demo is in English. API names such as `Fatura__c` and picklist API values st
 Before deploying pages, pull them from the org first, and ask people to close App Builder. A page left open there and saved later overwrites what was deployed.
 
 Do not set a demo order to Activated. That fires the active `RC_` flows, which create assets and billing records.
+
+For the current state, decisions and rules, read `data/context/` and `AGENTS.md`.
 
 ## Rules for this repository
 

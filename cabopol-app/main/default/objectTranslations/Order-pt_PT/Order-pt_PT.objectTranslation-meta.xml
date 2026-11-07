@@ -9,4 +9,8 @@
         <value>Encomendas</value>
     </caseValues>
     <gender>Feminine</gender>
+    <quickActions>
+        <label><!-- Mark as Delivered --></label>
+        <name>Cabopol_Mark_Delivered</name>
+    </quickActions>
 </CustomObjectTranslation>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contracted_Tons_Not_Negative</fullName>
+    <active>true</active>
+    <description>Contracted tons are 0 or more.</description>
+    <errorConditionFormula>Contracted_Tons__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Contracted_Tons__c</errorDisplayField>
+    <errorMessage>Contracted tons can&apos;t be negative.</errorMessage>
+</ValidationRule>

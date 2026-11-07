@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Warning__c</fullName>
+    <description>Which materials on this order go over its contract or are not in it. Filled by ContractDeliveryService.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Which materials on this order go over its contract or are not in it. Calculated from the contract.</inlineHelpText>
+    <label>Contract Warning</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

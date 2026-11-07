@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Over_Contract_Tons__c</fullName>
+    <description>Total tons ordered beyond what the lines agree.</description>
+    <inlineHelpText>Total tons ordered beyond the contracted tons, line by line.</inlineHelpText>
+    <label>Over Contract (t)</label>
+    <summarizedField>Contract_Line__c.Over_Tons__c</summarizedField>
+    <summaryForeignKey>Contract_Line__c.Contract__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

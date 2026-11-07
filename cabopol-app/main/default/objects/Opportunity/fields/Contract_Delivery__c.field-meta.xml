@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Delivery__c</fullName>
+    <description>Commercial assessment: how much of the deal&apos;s contract has been shipped and delivered.</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(ContractId), &quot;&quot;, TEXT(Contract.Shipped_Tons__c) &amp; &quot; of &quot; &amp; TEXT(Contract.Contracted_Tons__c) &amp; &quot; t shipped, &quot; &amp; TEXT(Contract.Delivered_Tons__c) &amp; &quot; t delivered&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>How much of this deal&apos;s contract has been shipped and delivered. Comes from the contract.</inlineHelpText>
+    <label>Contract Delivery</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

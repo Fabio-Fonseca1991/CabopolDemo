@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- How much of this deal&apos;s contract has been shipped and delivered. Comes from the contract. --></help>
+    <label><!-- Contract Delivery --></label>
+    <name>Contract_Delivery__c</name>
+</CustomFieldTranslation>

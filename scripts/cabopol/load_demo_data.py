@@ -7,7 +7,8 @@ The same seed always gives the same data. Needs openpyxl. Every created Id goes 
 so scripts/cabopol/cleanup_demo_data.py can remove exactly these records.
 
 Product names are from cabopol.com. Prices, codes, clients and values are fictitious.
-Orders are never set to Activated and always have a Contract, so the active RC_ Order flows do not fire.
+Orders are never set to Activated, so the active RC_ Order flows that create assets and billing do not fire.
+Orders have no contract here. Run scripts/cabopol/build_contract_demo.py afterwards to add the contract deals.
 Accounts set analyticsdemo_batch_id__c, the field the SDO Case flows use to skip automation.
 """
 import base64
@@ -229,7 +230,7 @@ for number, (key, info) in enumerate(CLIENTS.items(), 1):
             dkey = f"W{number}-{year}-{n}"
             DEALS[dkey] = (key, deal_currency, label or f"{deal_label(lines)} - Supply {MONTH_NAMES[month - 1]}/{year}", "Closed Won", closed, lines, ("Sim", "Encomenda Confirmada", families(lines), "Agendar Nova Visita"))
             okey = f"O{number}-{year}-{n}"
-            ORDERS[okey] = (key, contract, dkey, days_after(closed, 6), "Shipped" if year == 2026 and n == 4 else "Delivered")
+            ORDERS[okey] = (key, contract, dkey, days_after(closed, 6), "Delivered")
             issued = days_after(closed, 16)
             due = days_after(issued, terms)
             if year == 2025 or n <= 2 or deal_currency != currency:
@@ -385,11 +386,7 @@ contact_ids = insert("Contact", [
      "Email": f"{ascii_name(first).lower()}.demo@example.com", "Phone": f"{CLIENTS[c]['dial']} 000 000 {ckeys.index(c) + 1:03d}", "External_ID__c": f"{TAG}-CON-{ascii_name(first)}"} for c, first, title, dep in contact_rows])
 first_contact = {c: contact_ids[[row[0] for row in contact_rows].index(c)] for c in ckeys}
 
-print("Contracts", flush=True)
-kkeys = list(CONTRACTS)
-contract_ids = dict(zip(kkeys, insert("Contract", [
-    {"AccountId": account_ids[CONTRACTS[k][0]], "CurrencyIsoCode": CONTRACTS[k][1], "Status": "Draft", "StartDate": "2025-01-01", "ContractTerm": 36,
-     "Description": "Fictitious demo contract.", "SpecialTerms": "Illustrative terms, with no commercial value.", "External_ID__c": f"{TAG}-CTR-{k}"} for k in kkeys])))
+# CONTRACTS only carries each order's currency now. Contract deals are built by build_contract_demo.py.
 
 print("Deals", flush=True)
 dkeys = list(DEALS)
@@ -427,7 +424,7 @@ insert("ContentVersion", [{"Title": "Demo Quote Sofiplus AT", "PathOnClient": ex
 print("Orders", flush=True)
 okeys = list(ORDERS)
 order_ids = dict(zip(okeys, insert("Order", [
-    {"AccountId": account_ids[ORDERS[k][0]], "ContractId": contract_ids[ORDERS[k][1]], "OpportunityId": deal_ids[ORDERS[k][2]] if ORDERS[k][2] else None,
+    {"AccountId": account_ids[ORDERS[k][0]], "OpportunityId": deal_ids[ORDERS[k][2]] if ORDERS[k][2] else None,
      "EffectiveDate": ORDERS[k][3], "Status": ORDERS[k][4], "Pricebook2Id": book, "CurrencyIsoCode": CONTRACTS[ORDERS[k][1]][1],
      "Description": "Fictitious demo order.", "External_ID__c": f"{TAG}-ORD-{k}"} for k in okeys])))
 order_lines, totals = [], {}

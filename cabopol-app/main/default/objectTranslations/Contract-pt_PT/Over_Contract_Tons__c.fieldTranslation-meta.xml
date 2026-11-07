@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total tons ordered beyond the contracted tons, line by line. --></help>
+    <label><!-- Over Contract (t) --></label>
+    <name>Over_Contract_Tons__c</name>
+</CustomFieldTranslation>

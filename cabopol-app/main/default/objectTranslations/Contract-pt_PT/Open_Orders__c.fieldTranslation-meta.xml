@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Orders against this contract that are not Delivered yet. Calculated from the orders. --></help>
+    <label><!-- Open Orders --></label>
+    <name>Open_Orders__c</name>
+</CustomFieldTranslation>

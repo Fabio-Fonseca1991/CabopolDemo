@@ -1,6 +1,6 @@
 # Current state
 
-As of 2026-11-06.
+As of 2026-11-07.
 
 ## The project
 
@@ -17,8 +17,8 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | Folder | Contents |
 | --- | --- |
 | `cabopol-app/` | The metadata that gets deployed |
-| `scripts/cabopol/` | Demo data load and removal, verification, and an old metadata generator |
-| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,436 records) and a demo Excel quote |
+| `scripts/cabopol/` | Demo data load and removal, the contract deals (`build_contract_demo.py`), verification, and an old metadata generator |
+| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,455 records) and a demo Excel quote |
 | `data/context/` | These files |
 | `analysis/` | Read-only org inventory, dependencies and screenshots, from before the demo data |
 | `force-app/` | Local reference copy of the whole org. Not in Git, not in `packageDirectories`, **never deploy it** |
@@ -30,7 +30,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | App | Cabopol Lightning app with 18 tabs |
 | Pages | Customer 360, Deal, Contact, Quote, Order, Case, Contract, Invoice, Account Statement and Home |
 | Customer page | Tabs Details, Summary, Sales, Finance, Customer Service, Reports, Activity and Chatter, plus a highlight panel and side lists |
-| Custom objects | `Fatura__c` (Invoice) and `Conta_Corrente__c` (Account Statement) |
+| Custom objects | `Fatura__c` (Invoice), `Conta_Corrente__c` (Account Statement) and `Contract_Line__c` (Contract Line) |
 | Indicators | `cabopolAccountInsights` LWC: won deals and sales by product for the open customer, never adding currencies together |
 | Customer reports | 4 report charts on the Reports tab, filtered by the open customer |
 | Home page | Report charts by currency and period, built by a teammate: 48 home reports and 90 country reports. All reports are in the `Cabopol_Demo` folder, 143 in total |
@@ -50,13 +50,37 @@ Each stage has key fields and a description under Guidance for Success on the Pa
 | Qualification | 20% | Confirm the need is real: the application, the expected volume and who decides. Record what you learned in Commercial Assessment, whether it came from a visit, a call or an email. |
 | Samples & Approval | 40% | Send samples of the compound and follow the customer's trials. Move on once the customer approves the material for its process. |
 | Proposal/Quote | 75% | Build the proposal on a Quote, with New under Products & Quotes: products, quantities and whether the customer needs transportation. Negotiate price, payment terms and delivery on the quote, and press Start Sync so the deal takes its products and value. Move on once the customer accepts. |
-| Awaiting Delivery | 90% | The customer accepted the quote. Create the order under Orders and follow its delivery there, including the In Transportation status. Close the deal once the order is delivered. |
-| Closed Won | 100% | The order was delivered. Invoices and the payment status are followed on the customer. |
+| Awaiting Delivery | 90% | The customer accepted the quote. For a supply agreement, press Create Contract, then create one order per shipment from the contract's Orders list: the contract shows how much is ordered, shipped and delivered. For a single delivery, create the order from Orders. The deal closes as Won by itself once everything is delivered. |
+| Closed Won | 100% | Everything on the deal was delivered. Invoices and the payment status are followed on the customer. |
 | Closed Lost | 0% | Record why the deal was lost in Description: price, material approval or delivery. It helps the next proposal to this customer. |
 
-A deal stays open until its order is delivered, so Closed Won means delivered. Samples & Approval and Awaiting Delivery only say where a deal stands. There are no sample records behind the first, and the 3 demo deals in the second have their quotes Accepted but no orders yet, so an order can be created live. Negotiation stays in the org for the SDO's own process, as does Discovery.
+A deal stays open until everything it sold is delivered, so Closed Won means delivered, and the deal closes by itself (see Contracts and delivery). Samples & Approval only says where a deal stands: there are no sample records behind it. Negotiation stays in the org for the SDO's own process, as does Discovery.
 
 The Deal page's Summary tab has a **Commercial Assessment** section, formerly Visit Report: Decision Maker Present?, Sales Potential, Families Discussed, Recommended Follow-up, and the two transportation fields below.
+
+## Contracts and delivery
+
+Some deals become a supply contract and others don't. A contract says how many tons of each material the customer will take, and the orders placed against it show how much has been ordered, shipped and delivered.
+
+- **Deal to contract:** the standard Contract field on the deal. The **Create Contract** button on the deal (flow `Cabopol_Create_Contract`, class `CreateContractFromDealAction`) creates a Draft contract with one **Contract Line** per material sold in kg, at the deal's tons, links it to the deal, and moves the deal's earlier orders onto it. Activate the contract once signed.
+- **Order to contract:** the standard Contract field on the order. An order created from the contract's Orders list, or from a contract deal, gets its deal, contract, price book and currency filled in (`DealDeliveryService.fillOrdersFromDeals`). One order is one shipment.
+- **The figures:** `ContractDeliveryService` recalculates a contract whenever one of its orders, or an order product, changes. Per line it stores Ordered (all orders, drafts included), Shipped (Shipped, In Transportation or Delivered) and Delivered (Delivered). Formulas give Remaining to Ship, Over Contract, Not Yet Delivered, % Shipped and a Status. The contract adds the lines up with roll-up summaries and counts its Open Orders (not Delivered). Tons are shown with 1 decimal; orders are in kg. Transportation and products not sold in kg don't count.
+- **Over the contract:** a material ordered beyond its contracted tons, or not in the contract at all (it gets a line with 0 contracted), sets a warning on the contract and on each order involved (`Order.Contract_Warning__c`). The order page then shows a card with the question **"Do you want to update the products on this Opportunity?"** (flow `Cabopol_Order_Contract_Review`, class `ReviewOrderContractAction`). Yes raises the deal's products and the contract lines by the extra tons, and the deal's synced quote follows. No keeps them, and the warning stays. Either answer hides the card, after a page reload, until a new difference appears.
+- **Closing the deal:** a Cabopol deal closes as Won by itself, dated that day, once its delivery is complete. With a contract, that means every contracted ton delivered and no open order (`Contract.Delivery_Complete__c`). Without one, its orders must have delivered at least the kg on the deal, with none open. Closing as Won by hand before that is blocked with a message (`CabopolOpportunityTrigger`); for a contract deal, setting the contract to Contract Expired, Contract Terminated or Canceled allows it. Closing as Lost is always allowed.
+- **Mark as Delivered:** a button on the order (flow `Cabopol_Mark_Order_Delivered`) that sets it to Delivered. In real use the order system sends deliveries through an integration; the button simulates that in the demo.
+
+The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py` through the same code as the button:
+
+| Contract | Customer | Contracted | Shipped | Delivered | State |
+| --- | --- | --- | --- | --- | --- |
+| Finished 2025, Contract Expired | Cabos Atlântico Demo (EUR) | 35 t | 35 t | 35 t | Complete; deal Closed Won |
+| Finished 2025, Contract Expired | AutoDelovi Demo (RSD) | 41 t | 41 t | 41 t | Complete; deal Closed Won |
+| Finished 2025, Contract Expired | Composants Rif Demo (MAD) | 34 t | 34 t | 34 t | Complete; deal Closed Won |
+| Live, Activated | Fios do Vouga Demo (EUR) | 200 t | 50 t | 35 t | 150 t to ship; one order in transportation, one draft |
+| Live, Activated | Obuća Zlatibor Demo (RSD) | 60 t | 30 t | 20 t | 30 t to ship; one order shipped |
+| Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 24 t | A draft order goes 8 t over on R-Sofiprime and adds Sofiprime TEC, which is not in the contract: shows the warning and the question |
+
+The live deals sit at Awaiting Delivery with their quotes Accepted and synced; their quantities were raised to contract volumes, so their amounts grew (EUR 424,000, RSD 14,470,800 and MAD 813,120). The finished contracts reuse a 2025 won deal and its single delivered order. Every other deal has its own order and no contract.
 
 ## Transportation
 
@@ -91,7 +115,7 @@ The `Days_Overdue__c` field still exists and feeds those list views and that rep
 
 ## AI account summary: in progress, by a teammate
 
-A teammate is building this. It was deployed to the org on 2026-11-06 and is **switched on**, through the `Default` record of `Cabopol_AI_Summary_Config__mdt`.
+A teammate is building this. It was deployed to the org on 2026-11-06 and is **switched on** (it was off for about an hour on 2026-11-07 while the contract data was rebuilt), through the `Default` record of `Cabopol_AI_Summary_Config__mdt`.
 
 It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the related objects, 4 `AI_*` fields on Account, a prompt template `Cabopol_Account_AI_Summary`, and an AI Summary section on Customer 360. When a related record changes, it queues a new summary for that customer. The repository holds a snapshot of this work. Leave it to its owner, and see the data-change warning in [org-change-rules.md](org-change-rules.md).
 
@@ -102,16 +126,17 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Customers | 15: 5 in EUR (4 Portugal, 1 Spain), 5 in RSD (Serbia), 5 in MAD (Morocco) |
 | Products | 20 compounds, plus Transportation |
 | Deals | 192 demo deals, plus 1 made by a teammate that is not in the manifest |
-| Orders | 123, of which 3 are drafts |
+| Orders | 132: 124 Delivered, 1 Shipped, 2 In Transportation and 5 Draft. 9 belong to the live contracts |
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
 | Quotes | 20 |
+| Contracts | 6, with 9 contract lines |
 
 Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Awaiting Delivery 3, Closed Won 120, Closed Lost 42.
 
-Each customer also has 2 contacts, a contract, account statement entries, 1 case and tasks. A teammate's 5 tasks on demo customers are also not in the manifest.
+Each customer also has 2 contacts, account statement entries, 1 case and tasks. The 9 orders on the live contracts have no invoices yet. A teammate's 5 tasks on demo customers are also not in the manifest.
 
 ## Tests
 
-The last run of `QuoteTransportationServiceTest` and `AccountPaymentStatusServiceTest` gave 56 of 56 passing, with 100% coverage of the transportation and payment services and their triggers. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+The last run of the five Cabopol test classes (`ContractDeliveryServiceTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`) gave 106 of 106 passing. Coverage is 98-100% on the contract, transportation and payment classes and their triggers. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
 
-The start of the sync was confirmed by the project owner in a real browser. Recalculation on a synced quote was checked in a rolled-back transaction: changing the weight updates both sides, and No removes the line from both.
+Contract behaviour was also checked on the real demo data in rolled-back transactions: answering Yes on the MAD order raised the deal, its synced quote and the contract and cleared the warning; a manual win was blocked; delivering the last 30 t on the RSD contract closed its deal as Won; deleting a contract works. The start of the sync was confirmed by the project owner in a real browser. Recalculation on a synced quote was checked in a rolled-back transaction: changing the weight updates both sides, and No removes the line from both.
