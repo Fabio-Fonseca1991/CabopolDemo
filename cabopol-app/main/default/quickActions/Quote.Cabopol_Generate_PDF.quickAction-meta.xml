@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Creates the Cabopol quote PDF and saves it under Quote PDFs.</description>
+    <flowDefinition>Cabopol_Generate_Quote_PDF</flowDefinition>
+    <label>Generate PDF</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

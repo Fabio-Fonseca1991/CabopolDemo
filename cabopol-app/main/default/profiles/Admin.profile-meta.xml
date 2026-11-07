@@ -38,6 +38,14 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>CabopolQuotePdfController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CabopolQuotePdfTest</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>CabopolTestDataFactory</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -59,6 +67,10 @@
     </classAccesses>
     <classAccesses>
         <apexClass>DealDeliveryService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>GenerateQuotePdfAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
@@ -448,6 +460,10 @@
         <object>Fatura__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
+    <pageAccesses>
+        <apexPage>CabopolQuotePdf</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Account.Cliente_Cabopol</recordType>

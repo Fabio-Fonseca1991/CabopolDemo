@@ -68,6 +68,9 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Quote.Cabopol_Generate_PDF</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>SyncQuote</value>
                         </valueListItems>
                     </valueList>

@@ -36,6 +36,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | Home page | Report charts by currency and period, built by a teammate: 48 home reports and 90 country reports. All reports are in the `Cabopol_Demo` folder, 143 in total |
 | Currencies | EUR is the corporate currency; RSD and MAD active; USD remains. Demo rates: 1 EUR = 1.17647 USD = 117.647 RSD = 10.588 MAD |
 | Leads | 10 demo leads linked to 5 demo campaigns. None converted, so conversion can be shown live |
+| Quote PDF | **Generate PDF** on the quote (flow `Cabopol_Generate_Quote_PDF`, class `GenerateQuotePdfAction`) renders the Visualforce page `CabopolQuotePdf` and saves it under the quote's Quote PDFs, where Email Quote can attach it. A4, with the Cabopol logo (static resource `Cabopol_Logo`, the light-mode header logo), customer and tax ID, the sales rep from the deal owner, lines in kg with prices, totals, payment terms, transportation and validity. The footer says the prices are illustrative. The Vigo and 200 t quotes have one PDF each |
 | AI email | Default agent `Copilot_for_Salesforce` with the standard draft email action, and prompt template `Cabopol_Sales_Email` |
 | Login page | The right-hand panel shows an image from a small public GitHub Pages repository, `cabopol-login` |
 

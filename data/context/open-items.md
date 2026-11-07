@@ -23,7 +23,6 @@ As of 2026-11-07. Most urgent first within each group. The org's trial ends on *
 
 ## Still to build
 
-- **A Cabopol-branded quote PDF button**, with the Cabopol logo and a professional look. Requested on 2026-11-07, design not agreed yet
 - **Invoices for the 9 orders on the live contracts.** They have none, so the customers' balances don't include them
 - **Transportation on orders.** Two contract orders are In Transportation, but the Transportation line only lives on quotes and deals; it doesn't reach orders or count against a contract
 - **Sales Agent** (D04). Only the default employee agent exists, for email drafts. Licences must be confirmed first
@@ -40,6 +39,7 @@ As of 2026-11-07. Most urgent first within each group. The org's trial ends on *
 
 ## Not tested or not confirmed
 
+- **Generate PDF pressed on screen.** The button shows and the PDF was generated through the same action by script; the window wasn't pressed in a real browser. The PDF shows the deal owner's login email as the sales contact, so check you're happy with which email appears
 - **Create Contract and the contract question in a real browser.** Both were checked on the real data by script in rolled-back transactions, and the pages render, but no one has pressed them on screen. Mark as Delivered opened and answered correctly under automation
 - **The question card after answering.** It hides once the page is reloaded; whether Lightning hides it straight away wasn't checked
 - **Contracts with a different start than their orders.** Salesforce may refuse an order that starts before its contract; Create Contract only moves deal orders that start on or after the contract

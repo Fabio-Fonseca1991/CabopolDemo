@@ -1,0 +1,153 @@
+<apex:page standardController="Quote" extensions="CabopolQuotePdfController" renderAs="pdf" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false">
+<html>
+<head>
+<style type="text/css">
+    @page {
+        size: A4;
+        margin: 16mm 15mm 24mm 15mm;
+        @bottom-left { content: element(footer); }
+    }
+    body { font-family: 'Arial Unicode MS', Arial, sans-serif; font-size: 9pt; color: #2B2F3A; }
+    .footer { position: running(footer); width: 180mm; border-top: 0.6pt solid #C9CCD3; padding-top: 2mm; font-size: 7pt; color: #7A7F8C; }
+    .footer td { font-size: 7pt; color: #7A7F8C; }
+    .page-number:before { content: counter(page) " / " counter(pages); }
+    table { border-collapse: collapse; width: 100%; }
+    .head td { vertical-align: top; }
+    .logo { width: 62mm; }
+    .doc-title { font-size: 20pt; color: #22283D; letter-spacing: 2pt; text-align: right; }
+    .doc-meta { text-align: right; font-size: 8.5pt; color: #4A4F5C; line-height: 1.5; }
+    .accent { border-top: 2pt solid #E3262B; margin: 5mm 0 6mm 0; }
+    .label { font-size: 7pt; color: #8A8F9C; text-transform: uppercase; letter-spacing: 0.8pt; padding-bottom: 1.5mm; }
+    .party td { vertical-align: top; width: 50%; padding-right: 8mm; line-height: 1.45; }
+    .party .name { font-size: 10.5pt; font-weight: bold; color: #22283D; }
+    .reference { margin: 6mm 0 4mm 0; font-size: 8.5pt; color: #4A4F5C; }
+    .lines th { background-color: #22283D; color: #FFFFFF; font-size: 7.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5pt; padding: 2.2mm 2mm; text-align: left; }
+    .lines td { padding: 2.4mm 2mm; border-bottom: 0.5pt solid #E1E3E8; vertical-align: top; }
+    .lines tr.even td { background-color: #F6F7F9; }
+    .num { text-align: right; white-space: nowrap; }
+    .lines th.num { text-align: right; }
+    .item { font-weight: bold; color: #22283D; }
+    .note { font-size: 7.5pt; color: #7A7F8C; padding-top: 0.8mm; }
+    .totals { width: 78mm; margin-left: auto; margin-top: 4mm; }
+    .totals td { padding: 1.6mm 2mm; }
+    .totals .grand td { border-top: 1.2pt solid #22283D; font-size: 11pt; font-weight: bold; color: #22283D; padding-top: 2.4mm; }
+    .terms { margin-top: 9mm; }
+    .terms td { vertical-align: top; padding: 1.4mm 0; }
+    .terms .key { width: 38mm; color: #8A8F9C; }
+    .notes { margin-top: 5mm; line-height: 1.45; }
+    .closing { margin-top: 10mm; color: #4A4F5C; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="footer">
+    <table>
+        <tr>
+            <td>Cabopol, Polymer Compounds &#183; www.cabopol.com &#183; Demonstration document: prices are illustrative and are not an offer from Cabopol.</td>
+            <td style="text-align: right; width: 18mm;"><span class="page-number"></span></td>
+        </tr>
+    </table>
+</div>
+
+<table class="head">
+    <tr>
+        <td><img class="logo" src="{!URLFOR($Resource.Cabopol_Logo)}" alt="Cabopol"/></td>
+        <td>
+            <div class="doc-title">QUOTATION</div>
+            <div class="doc-meta">
+                No. {!record.QuoteNumber}<br/>
+                Date {!issueDate}<br/>
+                <apex:outputText rendered="{!NOT(ISBLANK(validUntil))}">Valid until {!validUntil}<br/></apex:outputText>
+                Currency {!record.CurrencyIsoCode}
+            </div>
+        </td>
+    </tr>
+</table>
+
+<div class="accent"></div>
+
+<table class="party">
+    <tr>
+        <td>
+            <div class="label">Prepared for</div>
+            <div class="name">{!record.Account.Name}</div>
+            <apex:repeat value="{!customerAddress}" var="addressLine">{!addressLine}<br/></apex:repeat>
+            <apex:outputText rendered="{!NOT(ISBLANK(record.Account.NIF__c))}">Tax ID {!record.Account.NIF__c}<br/></apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(record.ContactId))}"><br/>Attn. {!record.Contact.Name}<apex:outputText rendered="{!NOT(ISBLANK(record.Contact.Title))}">, {!record.Contact.Title}</apex:outputText><br/>
+                <apex:outputText rendered="{!NOT(ISBLANK(record.Contact.Email))}">{!record.Contact.Email}<br/></apex:outputText>
+            </apex:outputText>
+        </td>
+        <td>
+            <div class="label">Prepared by</div>
+            <div class="name">Cabopol, Polymer Compounds</div>
+            {!record.Opportunity.Owner.Name}<br/>
+            <apex:outputText rendered="{!NOT(ISBLANK(record.Opportunity.Owner.Email))}">{!record.Opportunity.Owner.Email}<br/></apex:outputText>
+            www.cabopol.com
+        </td>
+    </tr>
+</table>
+
+<div class="reference"><strong>{!record.Name}</strong><apex:outputText rendered="{!NOT(ISBLANK(record.OpportunityId))}"> &#183; {!record.Opportunity.Name}</apex:outputText></div>
+
+<table class="lines">
+    <thead>
+        <tr>
+            <th style="width: 7mm;">#</th>
+            <th>Material</th>
+            <th class="num" style="width: 24mm;">Quantity</th>
+            <th style="width: 13mm;">Unit</th>
+            <th class="num" style="width: 26mm;">Unit price</th>
+            <th class="num" style="width: 15mm;">Disc.</th>
+            <th class="num" style="width: 30mm;">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <apex:repeat value="{!lines}" var="row">
+            <tr class="{!IF(MOD(row.position, 2) == 0, 'even', 'odd')}">
+                <td>{!row.position}</td>
+                <td>
+                    <div class="item">{!row.name}</div>
+                    <apex:outputText rendered="{!NOT(ISBLANK(row.note))}"><div class="note">{!row.note}</div></apex:outputText>
+                </td>
+                <td class="num">{!row.quantity}</td>
+                <td>{!row.unit}</td>
+                <td class="num">{!row.unitPrice}</td>
+                <td class="num">{!row.discount}</td>
+                <td class="num">{!row.amount}</td>
+            </tr>
+        </apex:repeat>
+    </tbody>
+</table>
+
+<table class="totals">
+    <tr><td>Subtotal</td><td class="num">{!record.CurrencyIsoCode} {!subtotal}</td></tr>
+    <apex:outputText rendered="{!NOT(ISBLANK(discountAmount))}">
+        <tr><td>Discount ({!discountPercent})</td><td class="num">- {!record.CurrencyIsoCode} {!discountAmount}</td></tr>
+    </apex:outputText>
+    <apex:outputText rendered="{!NOT(ISBLANK(tax))}">
+        <tr><td>Tax</td><td class="num">{!record.CurrencyIsoCode} {!tax}</td></tr>
+    </apex:outputText>
+    <tr class="grand"><td>Total</td><td class="num">{!record.CurrencyIsoCode} {!total}</td></tr>
+</table>
+
+<table class="terms">
+    <tr><td colspan="2" class="label">Terms</td></tr>
+    <apex:outputText rendered="{!NOT(ISBLANK(paymentTerms))}">
+        <tr><td class="key">Payment</td><td>{!paymentTerms}</td></tr>
+    </apex:outputText>
+    <tr><td class="key">Transportation</td><td>{!transportation}</td></tr>
+    <apex:outputText rendered="{!NOT(ISBLANK(validUntil))}">
+        <tr><td class="key">Validity</td><td>This quotation is valid until {!validUntil}.</td></tr>
+    </apex:outputText>
+    <tr><td class="key">Quantities</td><td>In kilograms unless stated otherwise. Unit prices for materials are per kilogram.</td></tr>
+</table>
+
+<apex:outputText rendered="{!NOT(ISBLANK(record.Description))}">
+    <div class="notes"><div class="label">Notes</div>{!record.Description}</div>
+</apex:outputText>
+
+<div class="closing">Thank you for considering Cabopol. We remain at your disposal for any question about this quotation.</div>
+
+</body>
+</html>
+</apex:page>

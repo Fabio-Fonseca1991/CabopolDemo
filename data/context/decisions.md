@@ -81,6 +81,16 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | Tons shown with 1 decimal | 3 decimals read like thousands in the Portuguese number format ("200,000") |
 | A Mark as Delivered button on orders | Orders really come from Cabopol's order system through an integration; the button simulates that system closing an order in the demo |
 
+## Quote PDF
+
+| Decision | Why |
+| --- | --- |
+| A Visualforce page rendered as PDF, saved as a Quote PDF by a button | Quote templates can't be deployed as metadata, and a Visualforce page gives full control of the layout. Saving it as a Quote PDF lets the standard Email Quote button send it |
+| The light-mode Cabopol logo already in the org | The project owner's choice. It is the logo the header shows in light mode |
+| Only Cabopol's name and website, no address | The project owner didn't ask for the address; it is easy to add |
+| A discreet footer: "Demonstration document: prices are illustrative and are not an offer from Cabopol" | Approved by the project owner. The project rules say demo prices must never look official |
+| Numbers as 1 234,56 and dates as dd/mm/yyyy | Matches Portugal, Serbia and Morocco, whatever the user's own locale |
+
 ## Transportation
 
 | Decision | Why |

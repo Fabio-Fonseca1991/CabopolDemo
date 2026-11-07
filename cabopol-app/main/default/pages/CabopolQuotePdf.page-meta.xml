@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <availableInTouch>false</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description>The Cabopol quote PDF, with logo, customer, lines, totals and terms. Saved to Quote PDFs by GenerateQuotePdfAction.</description>
+    <label>Cabopol Quote PDF</label>
+</ApexPage>

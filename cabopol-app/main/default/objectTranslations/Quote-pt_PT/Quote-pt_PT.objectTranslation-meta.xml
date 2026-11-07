@@ -9,4 +9,8 @@
         <value>Cotações</value>
     </caseValues>
     <gender>Feminine</gender>
+    <quickActions>
+        <label><!-- Generate PDF --></label>
+        <name>Cabopol_Generate_PDF</name>
+    </quickActions>
 </CustomObjectTranslation>
