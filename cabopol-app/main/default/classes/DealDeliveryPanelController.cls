@@ -20,14 +20,17 @@ public with sharing class DealDeliveryPanelController {
         panel.dealClosed = deal.IsClosed;
         panel.canAddShipment = !deal.IsClosed && deal.StageName == AWAITING_DELIVERY;
         panel.materials = getMaterials(deal);
-        panel.orders = getOrders(deal);
+        Set<Id> contractProductIds = new Set<Id>();
         if (deal.ContractId != null) {
-            addContract(panel, deal.ContractId);
+            contractProductIds = addContract(panel, deal.ContractId);
         } else {
             addDealProgress(panel, deal);
         }
+        panel.orders = getOrders(deal, contractProductIds);
         panel.percentShipped = percentOf(panel.shippedTons, panel.totalTons);
         panel.percentDelivered = percentOf(panel.deliveredTons, panel.totalTons);
+        // Pending tons show after the shipped ones, so they only fill what is left of the bar.
+        panel.percentPending = Math.min(percentOf(panel.pendingTons, panel.totalTons), 100 - panel.percentShipped);
         return panel;
     }
 
@@ -84,8 +87,10 @@ public with sharing class DealDeliveryPanelController {
                 Pricebook2Id = deal.Pricebook2Id, CurrencyIsoCode = deal.CurrencyIsoCode, Description = 'Shipment created from the opportunity.');
             Database.insert(placed, AccessLevel.USER_MODE);
             Database.insert(new OrderItem(OrderId = placed.Id, PricebookEntryId = getEntryId(deal, productId), Quantity = tons * ContractDeliveryService.KG_PER_TON, UnitPrice = getUnitPrice(deal, productId)), AccessLevel.USER_MODE);
+            Order saved = [SELECT OrderNumber, Contract_Warning__c FROM Order WHERE Id = :placed.Id WITH USER_MODE];
             ActionResult result = new ActionResult();
-            result.message = 'Order ' + [SELECT OrderNumber FROM Order WHERE Id = :placed.Id WITH USER_MODE].OrderNumber + ' was created for ' + tons.stripTrailingZeros().toPlainString() + ' t.';
+            result.message = 'Order ' + saved.OrderNumber + ' was created for ' + tons.stripTrailingZeros().toPlainString() + ' t'
+                + (String.isBlank(saved.Contract_Warning__c) ? '.' : ', at the opportunity\'s price. It goes over the contract, so agree the price of the extra tons: they are outside the contract terms.');
             return result;
         } catch (AuraHandledException problem) {
             throw problem;
@@ -158,7 +163,7 @@ public with sharing class DealDeliveryPanelController {
         return [SELECT UnitPrice FROM PricebookEntry WHERE Pricebook2Id = :deal.Pricebook2Id AND CurrencyIsoCode = :deal.CurrencyIsoCode AND Product2Id = :productId WITH USER_MODE LIMIT 1].UnitPrice;
     }
 
-    private static List<OrderRow> getOrders(Opportunity deal) {
+    private static List<OrderRow> getOrders(Opportunity deal, Set<Id> contractProductIds) {
         List<OrderRow> rows = new List<OrderRow>();
         Id contractId = deal.ContractId;
         Map<String, String> labelsByStatus = new Map<String, String>();
@@ -167,7 +172,7 @@ public with sharing class DealDeliveryPanelController {
         }
         for (Order placed : [
             SELECT Id, OrderNumber, Status, EffectiveDate, Shipped_Date__c, Delivered_Date__c, TotalAmount, Contract_Warning__c, ContractId,
-                (SELECT Product2.Name, Quantity FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :ContractDeliveryService.WEIGHT_UNIT AND Product2.ProductCode != :ContractDeliveryService.TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
+                (SELECT Product2Id, Product2.Name, Quantity FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :ContractDeliveryService.WEIGHT_UNIT AND Product2.ProductCode != :ContractDeliveryService.TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
             FROM Order
             WHERE OpportunityId = :deal.Id OR (ContractId != null AND ContractId = :contractId)
             WITH USER_MODE
@@ -176,15 +181,30 @@ public with sharing class DealDeliveryPanelController {
         ]) {
             OrderRow row = new OrderRow(placed, labelsByStatus.get(placed.Status) ?? placed.Status);
             row.outsideContract = contractId != null && placed.ContractId != contractId;
+            if (contractId != null && !row.outsideContract) {
+                row.outsideMaterials = describeOutsideMaterials(placed, contractProductIds);
+            }
             rows.add(row);
         }
         return rows;
     }
 
-    private static void addContract(Panel panel, Id contractId) {
+    // A contract order's materials that are not in the contract, such as "Sofiprime TEC 4 t", or null.
+    private static String describeOutsideMaterials(Order placed, Set<Id> contractProductIds) {
+        List<String> parts = new List<String>();
+        for (OrderItem item : placed.OrderItems) {
+            if (!contractProductIds.contains(item.Product2Id)) {
+                parts.add(item.Product2.Name + ' ' + ContractDeliveryService.toTons(item.Quantity).stripTrailingZeros().toPlainString() + ' t');
+            }
+        }
+        return parts.isEmpty() ? null : String.join(parts, ', ');
+    }
+
+    // Returns the materials in the contract.
+    private static Set<Id> addContract(Panel panel, Id contractId) {
         Contract agreement = [
-            SELECT Id, ContractNumber, toLabel(Status), StartDate, EndDate, Contracted_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Remaining_Tons__c, Contract_Warning__c, Delivery_Complete__c,
-                (SELECT Product__r.Name, Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Line_Status__c FROM Contract_Lines__r ORDER BY Product__r.Name)
+            SELECT Id, ContractNumber, toLabel(Status), StartDate, EndDate, Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Remaining_Tons__c, Contract_Warning__c, Delivery_Complete__c,
+                (SELECT Product__c, Product__r.Name, Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Line_Status__c FROM Contract_Lines__r WHERE Contracted_Tons__c > 0 ORDER BY Product__r.Name)
             FROM Contract
             WHERE Id = :contractId
             WITH USER_MODE
@@ -199,12 +219,16 @@ public with sharing class DealDeliveryPanelController {
         panel.shippedTons = agreement.Shipped_Tons__c ?? 0;
         panel.deliveredTons = agreement.Delivered_Tons__c ?? 0;
         panel.remainingTons = agreement.Remaining_Tons__c ?? 0;
+        panel.pendingTons = Math.max(0, (agreement.Ordered_Tons__c ?? 0) - panel.shippedTons);
         panel.warning = agreement.Contract_Warning__c;
         panel.deliveryComplete = agreement.Delivery_Complete__c;
         panel.lines = new List<MaterialRow>();
+        Set<Id> productIds = new Set<Id>();
         for (Contract_Line__c line : agreement.Contract_Lines__r) {
             panel.lines.add(new MaterialRow(line));
+            productIds.add(line.Product__c);
         }
+        return productIds;
     }
 
     private static void addDealProgress(Panel panel, Opportunity deal) {
@@ -215,6 +239,7 @@ public with sharing class DealDeliveryPanelController {
         }
         Decimal shippedKg = 0;
         Decimal deliveredKg = 0;
+        Decimal pendingKg = 0;
         for (AggregateResult row : [
             SELECT Order.Status status, SUM(Quantity) weightKg
             FROM OrderItem
@@ -226,6 +251,8 @@ public with sharing class DealDeliveryPanelController {
             Decimal weightKg = (Decimal) row.get('weightKg');
             if (status != DRAFT) {
                 shippedKg += weightKg;
+            } else {
+                pendingKg += weightKg;
             }
             if (status == ContractDeliveryService.DELIVERED) {
                 deliveredKg += weightKg;
@@ -234,6 +261,7 @@ public with sharing class DealDeliveryPanelController {
         panel.totalTons = ContractDeliveryService.toTons(soldKg);
         panel.shippedTons = ContractDeliveryService.toTons(shippedKg);
         panel.deliveredTons = ContractDeliveryService.toTons(deliveredKg);
+        panel.pendingTons = ContractDeliveryService.toTons(pendingKg);
         panel.remainingTons = Math.max(0, panel.totalTons - panel.shippedTons);
     }
 
@@ -258,6 +286,8 @@ public with sharing class DealDeliveryPanelController {
         @AuraEnabled public Decimal shippedTons;
         @AuraEnabled public Decimal deliveredTons;
         @AuraEnabled public Decimal remainingTons;
+        @AuraEnabled public Decimal pendingTons = 0;
+        @AuraEnabled public Decimal percentPending = 0;
         @AuraEnabled public String warning;
         @AuraEnabled public Boolean deliveryComplete;
         @AuraEnabled public List<MaterialRow> lines;
@@ -276,6 +306,7 @@ public with sharing class DealDeliveryPanelController {
         @AuraEnabled public Decimal orderedTons;
         @AuraEnabled public Decimal shippedTons;
         @AuraEnabled public Decimal deliveredTons;
+        @AuraEnabled public Decimal pendingTons;
         @AuraEnabled public String status;
         @AuraEnabled public Decimal percentShipped;
 
@@ -285,6 +316,7 @@ public with sharing class DealDeliveryPanelController {
             orderedTons = line.Ordered_Tons__c ?? 0;
             shippedTons = line.Shipped_Tons__c ?? 0;
             deliveredTons = line.Delivered_Tons__c ?? 0;
+            pendingTons = Math.max(0, orderedTons - shippedTons);
             status = line.Line_Status__c;
             percentShipped = percentOf(shippedTons, contractedTons);
         }
@@ -296,6 +328,7 @@ public with sharing class DealDeliveryPanelController {
     public class OrderRow {
         @AuraEnabled public Id id;
         @AuraEnabled public Boolean outsideContract = false;
+        @AuraEnabled public String outsideMaterials;
         @AuraEnabled public String orderNumber;
         @AuraEnabled public String status;
         @AuraEnabled public String statusLabel;

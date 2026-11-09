@@ -50,6 +50,10 @@ private class ContractDeliveryServiceTest {
         return [SELECT Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Line_Status__c FROM Contract_Line__c WHERE Contract__c = :contractId AND Product__r.ProductCode = :productCode];
     }
 
+    private static Id productFor(String productCode) {
+        return [SELECT Id FROM Product2 WHERE ProductCode = :productCode LIMIT 1].Id;
+    }
+
     private static Contract savedContract(Id contractId) {
         return [SELECT Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Remaining_Tons__c, Open_Orders__c, Delivery_Complete__c, Contract_Warning__c FROM Contract WHERE Id = :contractId];
     }
@@ -225,7 +229,7 @@ private class ContractDeliveryServiceTest {
         Test.startTest();
         Order placed = placeOrder(contractId, null, COMPOUND_A, 12000);
         Test.stopTest();
-        Assert.areEqual('Over the contract: Compound A by 2 t.', savedOrder(placed.Id).Contract_Warning__c, 'The order should say what goes over');
+        Assert.areEqual('Over the contract: Compound A by 2 t. ' + ContractDeliveryService.PRICE_NOTE, savedOrder(placed.Id).Contract_Warning__c, 'The order should say what goes over');
         Assert.isTrue(savedOrder(placed.Id).Needs_Contract_Review__c, 'The question should show');
         Assert.isTrue(String.isNotBlank(savedContract(contractId).Contract_Warning__c), 'The contract should warn too');
     }
@@ -239,31 +243,31 @@ private class ContractDeliveryServiceTest {
         Order goesOver = placeOrder(contractId, null, COMPOUND_A, 4000);
         Test.stopTest();
         Assert.isNull(savedOrder(fits.Id).Contract_Warning__c, 'The order that fits the contract gets no warning');
-        Assert.areEqual('Over the contract: Compound A by 2 t.', savedOrder(goesOver.Id).Contract_Warning__c, 'The order that crosses the line is warned for the extra tons only');
+        Assert.areEqual('Over the contract: Compound A by 2 t. ' + ContractDeliveryService.PRICE_NOTE, savedOrder(goesOver.Id).Contract_Warning__c, 'The order that crosses the line is warned for the extra tons only');
     }
 
     @isTest
-    static void shouldAddLineAndWarn_WhenMaterialNotInContract() {
+    static void shouldWarnWithoutLine_WhenMaterialNotInContract() {
         Opportunity deal = dealWith(10000, null);
         Id contractId = contractFor(deal);
         Test.startTest();
         Order placed = placeOrder(contractId, null, COMPOUND_B, 3000);
         Test.stopTest();
-        Contract_Line__c line = lineFor(contractId, COMPOUND_B);
-        Assert.areEqual(0, line.Contracted_Tons__c, 'The extra material gets a line with nothing contracted');
-        Assert.areEqual('Not in contract', line.Line_Status__c, 'The line should say so');
-        Assert.areEqual('Not in the contract: Compound B.', savedOrder(placed.Id).Contract_Warning__c, 'The order should say so');
+        Assert.areEqual(1, [SELECT COUNT() FROM Contract_Line__c WHERE Contract__c = :contractId], 'A material not in the contract gets no contract line');
+        Assert.areEqual(0, savedContract(contractId).Ordered_Tons__c, 'It counts in no contract figure');
+        Assert.areEqual('Not in the contract: Compound B. ' + ContractDeliveryService.PRICE_NOTE, savedOrder(placed.Id).Contract_Warning__c, 'The order should say so');
+        Assert.isTrue(savedOrder(placed.Id).Needs_Contract_Review__c, 'The question should show');
     }
 
     @isTest
-    static void shouldRemoveExtraLine_WhenItsOrderIsDeleted() {
+    static void shouldRemoveLine_WhenNothingIsContracted() {
         Opportunity deal = dealWith(10000, null);
         Id contractId = contractFor(deal);
-        Order placed = placeOrder(contractId, null, COMPOUND_B, 3000);
+        insert new Contract_Line__c(Contract__c = contractId, Product__c = productFor(COMPOUND_B), Contracted_Tons__c = 0);
         Test.startTest();
-        delete new Order(Id = placed.Id);
+        ContractDeliveryService.recalculate(new Set<Id>{ contractId });
         Test.stopTest();
-        Assert.areEqual(1, [SELECT COUNT() FROM Contract_Line__c WHERE Contract__c = :contractId], 'An extra line with nothing ordered should go');
+        Assert.areEqual(1, [SELECT COUNT() FROM Contract_Line__c WHERE Contract__c = :contractId], 'A line with nothing contracted means the material is not in the contract, so it goes');
     }
 
     @isTest

@@ -6,6 +6,7 @@
     --cabopol-track: light-dark(#eef0f3, #3a3a3a);
     --cabopol-delivered: light-dark(#2e844a, #45c65a);
     --cabopol-transit: light-dark(#7fb2e5, #4f7ec2);
+    --cabopol-pending: light-dark(#8a93a6, #8e95a3);
     --cabopol-line: light-dark(#22283d, #9db2e8);
     --cabopol-warning-bg: light-dark(#fef1e6, #4a3520);
     --cabopol-warning-border: light-dark(#f2b779, #a0662a);
@@ -115,13 +116,19 @@
     background: var(--cabopol-transit);
 }
 
+/* Pending tons: ordered in draft orders, not shipped yet. Striped, so they read as not real yet. */
+.fill_pending,
+.key_pending {
+    background: repeating-linear-gradient(135deg, var(--cabopol-pending) 0 2px, transparent 2px 5px);
+}
+
 .fill_line {
     background: var(--cabopol-line);
 }
 
 .figures {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0.5rem;
 }
 
@@ -160,6 +167,27 @@
 
 .key_transit {
     background: var(--cabopol-transit);
+}
+
+.key_pending {
+    border: 1px solid var(--cabopol-pending);
+}
+
+.line-pending {
+    margin-top: 0.125rem;
+    color: var(--cabopol-muted);
+    font-size: 0.6875rem;
+}
+
+.outside-items {
+    margin: 0 0 0.5rem;
+}
+
+.outside-item {
+    margin-bottom: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed var(--cabopol-border);
+    border-radius: 0.25rem;
 }
 
 .warning,

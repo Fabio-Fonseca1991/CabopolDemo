@@ -87,12 +87,22 @@ export default class CabopolDealDelivery extends NavigationMixin(LightningElemen
         }
         const inside = rows.filter((row) => !row.outsideContract);
         const outside = rows.filter((row) => row.outsideContract);
+        // Materials not in the contract that sit on a contract order also belong outside it, until the contract is updated.
+        const extras = inside
+            .filter((row) => row.outsideMaterials)
+            .map((row) => ({ key: `extra-${row.id}`, id: row.id, url: row.url, orderNumber: row.orderNumber, materials: row.outsideMaterials }));
         const groups = [];
         if (inside.length) {
             groups.push({ key: 'contract', title: `Contract orders (${inside.length})`, rows: inside });
         }
-        if (outside.length) {
-            groups.push({ key: 'outside', title: `Outside the contract (${outside.length})`, note: 'Not counted in the contract.', rows: outside });
+        if (outside.length || extras.length) {
+            groups.push({
+                key: 'outside',
+                title: `Outside the contract (${outside.length + extras.length})`,
+                note: 'Not counted in the contract. Priced outside the contract terms, so the price is still to agree.',
+                extras: extras.length ? extras : undefined,
+                rows: outside
+            });
         }
         return groups;
     }
@@ -115,6 +125,10 @@ export default class CabopolDealDelivery extends NavigationMixin(LightningElemen
 
     get inTransitStyle() {
         return percentWidth((this.panel?.percentShipped || 0) - (this.panel?.percentDelivered || 0));
+    }
+
+    get pendingStyle() {
+        return percentWidth(this.panel?.percentPending);
     }
 
     get contractUrl() {
@@ -141,6 +155,7 @@ export default class CabopolDealDelivery extends NavigationMixin(LightningElemen
             ...line,
             key: `${line.name}-${index}`,
             barStyle: percentWidth(line.percentShipped),
+            hasPending: line.pendingTons > 0,
             isExtra: line.contractedTons === 0
         }));
     }

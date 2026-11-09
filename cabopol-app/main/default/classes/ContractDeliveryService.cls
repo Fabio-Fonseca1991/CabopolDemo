@@ -11,6 +11,9 @@ public with sharing class ContractDeliveryService {
     public static final String DELIVERED = 'Delivered';
     private static final Set<String> SHIPPED_STATUSES = new Set<String>{ 'Shipped', 'in transportation', 'Delivered' };
     private static final Integer WARNING_MAX_LENGTH = 255;
+    // Real supply contracts price extra volume and unlisted materials separately, so the warning says so.
+    @TestVisible
+    private static final String PRICE_NOTE = 'Price to agree: outside the contract terms.';
 
     /**
      * Recalculates contracts and closes delivered deals after orders are created, changed or deleted.
@@ -76,7 +79,8 @@ public with sharing class ContractDeliveryService {
 
     /**
      * Refreshes the lines, open order count and order warnings of the given contracts.
-     * A material ordered but not on the contract gets a line with 0 contracted tons, so it shows as over.
+     * A material ordered but not in the contract gets no line: it counts in no contract figure and only
+     * warns on its order, until someone adds it to the contract.
      *
      * @param contractIds Contracts to recalculate.
      * @example
@@ -125,8 +129,9 @@ public with sharing class ContractDeliveryService {
         return totalsByKey;
     }
 
+    // A line with nothing contracted means the material is not in the contract, so it is removed. Such lines came from
+    // an earlier version that added them automatically.
     private static Map<String, Contract_Line__c> saveLines(Set<Id> contractIds, Map<String, Totals> totalsByKey) {
-        Map<String, Totals> unmatched = new Map<String, Totals>(totalsByKey);
         Map<String, Contract_Line__c> linesByKey = new Map<String, Contract_Line__c>();
         List<Contract_Line__c> linesToUpdate = new List<Contract_Line__c>();
         List<Contract_Line__c> linesToDelete = new List<Contract_Line__c>();
@@ -138,27 +143,19 @@ public with sharing class ContractDeliveryService {
             ORDER BY CreatedDate
         ]) {
             String key = keyOf(line.Contract__c, line.Product__c);
-            Totals totals = unmatched.remove(key) ?? new Totals(line.Contract__c, line.Product__c);
-            if (line.Contracted_Tons__c == 0 && totals.orderedTons == 0) {
+            if ((line.Contracted_Tons__c ?? 0) == 0) {
                 linesToDelete.add(line);
                 continue;
             }
+            Totals totals = totalsByKey.get(key) ?? new Totals(line.Contract__c, line.Product__c);
             if (totals.differsFrom(line)) {
                 totals.copyTo(line);
                 linesToUpdate.add(line);
             }
             linesByKey.put(key, line);
         }
-        List<Contract_Line__c> linesToInsert = new List<Contract_Line__c>();
-        for (String key : unmatched.keySet()) {
-            Contract_Line__c line = new Contract_Line__c(Contract__c = unmatched.get(key).contractId, Product__c = unmatched.get(key).productId, Contracted_Tons__c = 0);
-            unmatched.get(key).copyTo(line);
-            linesToInsert.add(line);
-            linesByKey.put(key, line);
-        }
         Database.delete(linesToDelete, AccessLevel.SYSTEM_MODE);
         Database.update(linesToUpdate, AccessLevel.SYSTEM_MODE);
-        Database.insert(linesToInsert, AccessLevel.SYSTEM_MODE);
         return linesByKey;
     }
 
@@ -219,18 +216,19 @@ public with sharing class ContractDeliveryService {
             Decimal after = before + tonsByProduct.get(productId);
             orderedSoFar.put(key, after);
             if (line == null) {
-                continue;
-            }
-            if (line.Contracted_Tons__c == 0) {
                 missingNames.add(namesByProduct.get(productId));
             } else if (after > line.Contracted_Tons__c) {
                 Decimal overBy = Math.min(tonsByProduct.get(productId), after - line.Contracted_Tons__c);
                 overParts.add(namesByProduct.get(productId) + ' by ' + overBy.stripTrailingZeros().toPlainString() + ' t');
             }
         }
+        if (overParts.isEmpty() && missingNames.isEmpty()) {
+            return null;
+        }
         String warning = (overParts.isEmpty() ? '' : 'Over the contract: ' + String.join(overParts, ', ') + '. ')
-            + (missingNames.isEmpty() ? '' : 'Not in the contract: ' + String.join(missingNames, ', ') + '.');
-        return String.isBlank(warning) ? null : warning.trim().abbreviate(WARNING_MAX_LENGTH);
+            + (missingNames.isEmpty() ? '' : 'Not in the contract: ' + String.join(missingNames, ', ') + '. ')
+            + PRICE_NOTE;
+        return warning.abbreviate(WARNING_MAX_LENGTH);
     }
 
     private class Totals {

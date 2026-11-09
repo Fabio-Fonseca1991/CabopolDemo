@@ -78,6 +78,45 @@ private class DealDeliveryPanelControllerTest {
     }
 
     @isTest
+    static void shouldShowPendingTons_WhenDraftOrdersWait() {
+        Opportunity deal = awaitingDeal(20000);
+        ContractSetupService.createFromDeal(deal.Id, Date.today().addDays(-10), 12);
+        Order shipped = placeOrder(deal.Id, 5000);
+        update new Order(Id = shipped.Id, Status = 'Shipped');
+        placeOrder(deal.Id, 3000);
+        Test.startTest();
+        DealDeliveryPanelController.Panel panel = DealDeliveryPanelController.getPanel(deal.Id);
+        Test.stopTest();
+        Assert.areEqual(3, panel.pendingTons, 'The draft order is pending');
+        Assert.areEqual(15, panel.percentPending, '3 of 20 t is 15%');
+        Assert.areEqual(3, panel.lines[0].pendingTons, 'The material shows its pending tons');
+    }
+
+    @isTest
+    static void shouldListMaterialOutside_WhenContractOrderHasIt() {
+        Opportunity deal = awaitingDeal(20000);
+        ContractSetupService.createFromDeal(deal.Id, Date.today().addDays(-10), 12);
+        Order placed = placeOrder(deal.Id, 5000);
+        insert CabopolTestDataFactory.buildOrderItem(placed.Id, entry(COMPOUND_B).Id, 2000);
+        Test.startTest();
+        DealDeliveryPanelController.Panel panel = DealDeliveryPanelController.getPanel(deal.Id);
+        Test.stopTest();
+        Assert.isFalse(panel.orders[0].outsideContract, 'The order itself is on the contract');
+        Assert.areEqual('Panel Compound B 2 t', panel.orders[0].outsideMaterials, 'The material not in the contract is listed outside it');
+        Assert.areEqual(1, panel.lines.size(), 'It gets no contract line');
+    }
+
+    @isTest
+    static void shouldMentionPrice_WhenShipmentGoesOverContract() {
+        Opportunity deal = awaitingDeal(2000);
+        ContractSetupService.createFromDeal(deal.Id, Date.today().addDays(-10), 12);
+        Test.startTest();
+        DealDeliveryPanelController.ActionResult result = DealDeliveryPanelController.createShipment(deal.Id, entry(COMPOUND_A).Product2Id, 3, Date.today());
+        Test.stopTest();
+        Assert.isTrue(result.message.contains('outside the contract terms'), 'Going over the contract should say the extra price is still to agree');
+    }
+
+    @isTest
     static void shouldNotMarkOrdersOutside_WhenDealHasNoContract() {
         Opportunity deal = awaitingDeal(10000);
         placeOrder(deal.Id, 4000);

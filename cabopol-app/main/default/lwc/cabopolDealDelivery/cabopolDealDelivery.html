@@ -38,6 +38,7 @@
                         <div class="track" role="img" aria-label={progressLabel}>
                             <div class="fill fill_delivered" style={deliveredStyle}></div>
                             <div class="fill fill_transit" style={inTransitStyle}></div>
+                            <div class="fill fill_pending" style={pendingStyle}></div>
                         </div>
                         <div class="figures">
                             <div>
@@ -52,10 +53,15 @@
                                 <div class="figure"><lightning-formatted-number value={panel.remainingTons} maximum-fraction-digits="1"></lightning-formatted-number> t</div>
                                 <div class="figure-label">to ship</div>
                             </div>
+                            <div>
+                                <div class="figure"><lightning-formatted-number value={panel.pendingTons} maximum-fraction-digits="1"></lightning-formatted-number> t</div>
+                                <div class="figure-label">pending, in draft orders</div>
+                            </div>
                         </div>
                         <div class="legend">
                             <span class="key key_delivered"></span>Delivered
                             <span class="key key_transit"></span>Shipped, on the way
+                            <span class="key key_pending"></span>Pending
                         </div>
                     </div>
                 </template>
@@ -90,6 +96,9 @@
                                 </template>
                                 <template lwc:else>
                                     <div class="track track_small"><div class="fill fill_line" style={line.barStyle}></div></div>
+                                    <template lwc:if={line.hasPending}>
+                                        <div class="line-pending"><lightning-formatted-number value={line.pendingTons} maximum-fraction-digits="1"></lightning-formatted-number> t pending, in draft orders</div>
+                                    </template>
                                 </template>
                             </li>
                         </template>
@@ -116,6 +125,16 @@
                         <h3 class="section-title">{group.title}</h3>
                         <template lwc:if={group.note}>
                             <p class="muted group-note">{group.note}</p>
+                        </template>
+                        <template lwc:if={group.extras}>
+                            <ul class="outside-items">
+                                <template for:each={group.extras} for:item="extra">
+                                    <li key={extra.key} class="outside-item">
+                                        <div class="order-materials">{extra.materials}</div>
+                                        <div class="muted">On contract order <a href={extra.url} data-id={extra.id} onclick={openRecord}>{extra.orderNumber}</a>. Not in the contract until the opportunity's products are updated.</div>
+                                    </li>
+                                </template>
+                            </ul>
                         </template>
                         <ul class="orders">
                             <template for:each={group.rows} for:item="row">

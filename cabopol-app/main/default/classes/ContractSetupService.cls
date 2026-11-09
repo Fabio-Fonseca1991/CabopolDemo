@@ -72,7 +72,13 @@ public with sharing class ContractSetupService {
      * @throws ContractSetupException When the order has no contract or deal, or a material isn't in the deal's price book.
      */
     public static String applyOrderDifference(Id orderId) {
-        Order placed = [SELECT Id, ContractId, OpportunityId, (SELECT Product2Id, Product2.Name, UnitPrice FROM OrderItems) FROM Order WHERE Id = :orderId WITH USER_MODE];
+        Order placed = [
+            SELECT Id, ContractId, OpportunityId,
+                (SELECT Product2Id, Product2.Name, UnitPrice FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :ContractDeliveryService.WEIGHT_UNIT AND Product2.ProductCode != :ContractDeliveryService.TRANSPORT_PRODUCT_CODE)
+            FROM Order
+            WHERE Id = :orderId
+            WITH USER_MODE
+        ];
         if (placed.ContractId == null) {
             throw new ContractSetupException('This order has no contract.');
         }
@@ -80,20 +86,51 @@ public with sharing class ContractSetupService {
         for (OrderItem item : placed.OrderItems) {
             orderItemsByProduct.put(item.Product2Id, item);
         }
+        Set<Id> missingProductIds = new Set<Id>(orderItemsByProduct.keySet());
         List<Contract_Line__c> overLines = new List<Contract_Line__c>();
-        for (Contract_Line__c line : [SELECT Id, Product__c, Contracted_Tons__c, Ordered_Tons__c FROM Contract_Line__c WHERE Contract__c = :placed.ContractId AND Product__c IN :orderItemsByProduct.keySet() WITH USER_MODE]) {
+        for (Contract_Line__c line : [SELECT Id, Product__c, Contracted_Tons__c, Ordered_Tons__c FROM Contract_Line__c WHERE Contract__c = :placed.ContractId AND Product__c IN :orderItemsByProduct.keySet() AND Contracted_Tons__c > 0 WITH USER_MODE]) {
+            missingProductIds.remove(line.Product__c);
             if (line.Ordered_Tons__c > line.Contracted_Tons__c) {
                 overLines.add(line);
             }
         }
-        if (overLines.isEmpty()) {
+        List<Contract_Line__c> newLines = getNewLines(placed.ContractId, missingProductIds);
+        if (overLines.isEmpty() && newLines.isEmpty()) {
             return 'Nothing to update: the contract already covers this order.';
         }
+        List<Contract_Line__c> changedLines = new List<Contract_Line__c>(overLines);
+        changedLines.addAll(newLines);
         Opportunity deal = findDeal(placed);
-        List<String> changes = new DealUpdate(deal, orderItemsByProduct).apply(overLines);
+        List<String> changes = new DealUpdate(deal, orderItemsByProduct).apply(changedLines);
         Database.update(overLines, AccessLevel.USER_MODE);
+        // Inserted with only the contracted tons; the ordered, shipped and delivered figures come from the recalculation.
+        List<Contract_Line__c> linesToInsert = new List<Contract_Line__c>();
+        for (Contract_Line__c line : newLines) {
+            linesToInsert.add(new Contract_Line__c(Contract__c = line.Contract__c, Product__c = line.Product__c, Contracted_Tons__c = line.Contracted_Tons__c));
+        }
+        Database.insert(linesToInsert, AccessLevel.USER_MODE);
         ContractDeliveryService.recalculate(new Set<Id>{ placed.ContractId });
         return 'Updated the opportunity and the contract: ' + String.join(changes, ', ') + '.';
+    }
+
+    // Materials on the order that are not in the contract: one unsaved line each, with nothing contracted yet and the
+    // tons ordered against the contract so far, so the answer can add them.
+    private static List<Contract_Line__c> getNewLines(Id contractId, Set<Id> productIds) {
+        List<Contract_Line__c> lines = new List<Contract_Line__c>();
+        if (productIds.isEmpty()) {
+            return lines;
+        }
+        for (AggregateResult row : [
+            SELECT Product2Id productId, SUM(Quantity) weightKg
+            FROM OrderItem
+            WHERE Order.ContractId = :contractId AND Product2Id IN :productIds
+            WITH USER_MODE
+            GROUP BY Product2Id
+        ]) {
+            lines.add(new Contract_Line__c(Contract__c = contractId, Product__c = (Id) row.get('productId'), Contracted_Tons__c = 0,
+                Ordered_Tons__c = ContractDeliveryService.toTons((Decimal) row.get('weightKg'))));
+        }
+        return lines;
     }
 
     /**
