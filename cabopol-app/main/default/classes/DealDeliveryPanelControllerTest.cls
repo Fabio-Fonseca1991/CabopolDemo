@@ -51,6 +51,43 @@ private class DealDeliveryPanelControllerTest {
     }
 
     @isTest
+    static void shouldSeparateOrder_WhenOutsideTheContract() {
+        Opportunity deal = awaitingDeal(20000);
+        ContractSetupService.createFromDeal(deal.Id, Date.today().addDays(-10), 12);
+        placeOrder(deal.Id, 5000);
+        Order outside = CabopolTestDataFactory.buildOrder(customerId(), null, null, Date.today());
+        outside.Pricebook2Id = Test.getStandardPricebookId();
+        outside.CurrencyIsoCode = 'EUR';
+        insert outside;
+        insert CabopolTestDataFactory.buildOrderItem(outside.Id, entry(COMPOUND_B).Id, 3000);
+        update new Order(Id = outside.Id, OpportunityId = deal.Id);
+        Test.startTest();
+        DealDeliveryPanelController.Panel panel = DealDeliveryPanelController.getPanel(deal.Id);
+        Test.stopTest();
+        Assert.areEqual(2, panel.orders.size(), 'Both orders should be listed');
+        Integer outsideCount = 0;
+        for (DealDeliveryPanelController.OrderRow row : panel.orders) {
+            if (row.outsideContract) {
+                outsideCount++;
+                Assert.areEqual(outside.Id, row.id, 'Only the order without the contract is outside it');
+            }
+        }
+        Assert.areEqual(1, outsideCount, 'One order is outside the contract');
+        Assert.areEqual(1, panel.lines.size(), 'The material outside the contract should not get a contract line');
+        Assert.isNull(panel.warning, 'An order outside the contract should not warn on the contract');
+    }
+
+    @isTest
+    static void shouldNotMarkOrdersOutside_WhenDealHasNoContract() {
+        Opportunity deal = awaitingDeal(10000);
+        placeOrder(deal.Id, 4000);
+        Test.startTest();
+        DealDeliveryPanelController.Panel panel = DealDeliveryPanelController.getPanel(deal.Id);
+        Test.stopTest();
+        Assert.isFalse(panel.orders[0].outsideContract, 'Without a contract there is nothing to be outside of');
+    }
+
+    @isTest
     static void shouldShowDealProgress_WhenDealHasNoContract() {
         Opportunity deal = awaitingDeal(10000);
         Order placed = placeOrder(deal.Id, 4000);

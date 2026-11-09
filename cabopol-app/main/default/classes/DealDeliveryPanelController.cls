@@ -166,7 +166,7 @@ public with sharing class DealDeliveryPanelController {
             labelsByStatus.put(entry.getValue(), entry.getLabel());
         }
         for (Order placed : [
-            SELECT Id, OrderNumber, Status, EffectiveDate, Shipped_Date__c, Delivered_Date__c, TotalAmount, Contract_Warning__c,
+            SELECT Id, OrderNumber, Status, EffectiveDate, Shipped_Date__c, Delivered_Date__c, TotalAmount, Contract_Warning__c, ContractId,
                 (SELECT Product2.Name, Quantity FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :ContractDeliveryService.WEIGHT_UNIT AND Product2.ProductCode != :ContractDeliveryService.TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
             FROM Order
             WHERE OpportunityId = :deal.Id OR (ContractId != null AND ContractId = :contractId)
@@ -174,7 +174,9 @@ public with sharing class DealDeliveryPanelController {
             ORDER BY EffectiveDate DESC, OrderNumber DESC
             LIMIT :MAX_ORDERS
         ]) {
-            rows.add(new OrderRow(placed, labelsByStatus.get(placed.Status) ?? placed.Status));
+            OrderRow row = new OrderRow(placed, labelsByStatus.get(placed.Status) ?? placed.Status);
+            row.outsideContract = contractId != null && placed.ContractId != contractId;
+            rows.add(row);
         }
         return rows;
     }
@@ -289,10 +291,11 @@ public with sharing class DealDeliveryPanelController {
     }
 
     /**
-     * One order.
+     * One order. On a contract deal, an order without that contract is outside it and doesn't count in its figures.
      */
     public class OrderRow {
         @AuraEnabled public Id id;
+        @AuraEnabled public Boolean outsideContract = false;
         @AuraEnabled public String orderNumber;
         @AuraEnabled public String status;
         @AuraEnabled public String statusLabel;

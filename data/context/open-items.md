@@ -8,10 +8,15 @@ As of 2026-11-09. Most urgent first within each group. The org's trial ends on *
 - **Should sync start by itself** when a quote is Accepted? It is a manual Start Sync today.
 - **"Schedule New Visit"** is still an option under Recommended Follow-up. It implies an earlier visit, so "Schedule Visit" may read better.
 - **Payment status ideas not chosen:** a grace period before a customer turns red, and a credit limit indicator.
+- **Refinements suggested by the research report** (`reports/Orders outside supply contracts.md`), none built:
+  - Mark the extra tons over a contract, and orders outside it, as priced outside the contract terms. Today New Shipment and the question use the deal's unit price.
+  - A material not in the contract that is still put on a contract order gets a 0 t contract line and a warning. It could go under Outside the contract until someone answers Yes instead.
+  - Show draft tons as pending, apart from shipped ones.
 - **The Awaiting Delivery guidance on the Path** still says to create orders from the contract's Orders list. It could mention New Shipment on the deal's panel instead. Not changed, because the guidance wasn't part of the request.
 
 ## To confirm with people who know Cabopol
 
+- How Cabopol handles orders above a contract and materials outside it: tolerance, price for the extra, and whether such orders are split. The demo follows general industry practice
 - Transportation rates, ideally replaced with real carrier prices. See [transportation-rates.md](transportation-rates.md)
 - Products, prices, customer types and the illustrative list values (D05)
 - Whether customers really test samples before buying, and from which plant each market is supplied

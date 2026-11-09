@@ -3,8 +3,8 @@
 Usage: python scripts/cabopol/build_contract_demo.py <org alias>
 
 Per currency, one finished 2025 contract (all delivered, deal already Won) and one live contract (partly shipped,
-deal at Awaiting Delivery). The MAD live contract has a draft order that goes over it and includes a material not in it,
-to show the warning and the question on the order. Contracts are created with ContractSetupService.createFromDeal,
+deal at Awaiting Delivery). The MAD live contract has a draft order that goes over it, to show the warning and the question
+on the order, and its deal has a draft order outside the contract, for a material the contract doesn't cover. Contracts are created with ContractSetupService.createFromDeal,
 the same code as the Create Contract button, so the triggers fill in the figures. A deal that already has a contract
 is skipped, so the script can be run again. New records are added to data/cabopol-demo/manifest.json.
 Turn off the AI account summary first (Cabopol_AI_Summary_Config__mdt, Enabled), or every change queues a summary.
@@ -21,6 +21,8 @@ API = "/services/data/v68.0"
 MANIFEST = os.path.join("data", "cabopol-demo", "manifest.json")
 TAG = "CABDEMO"
 
+# Marks an order on the deal that is outside the contract: a one-off order for a material the contract doesn't cover.
+OUTSIDE = "outside"
 # Live contracts: the deal's materials in kg, contract start and term, the deal's expected close, and the orders placed so far.
 LIVE = [
     {"deal": "A4-2", "kg": {"T2T3": 120000, "POWER": 80000}, "start": "2026-08-01", "term": 12, "close": "2027-07-31",
@@ -30,7 +32,7 @@ LIVE = [
      "orders": [("2026-09-15", "Delivered", {"FLEX": 20000}), ("2026-10-28", "Shipped", {"FLEX": 10000})]},
     {"deal": "A14-1", "kg": {"RPP": 48000}, "start": "2026-08-01", "term": 6, "close": "2027-01-31",
      "orders": [("2026-08-25", "Delivered", {"RPP": 24000}), ("2026-11-02", "in transportation", {"RPP": 20000}),
-                ("2026-11-20", "Draft", {"RPP": 12000, "PPTEC": 4000})]},
+                ("2026-11-20", "Draft", {"RPP": 12000}), ("2026-11-20", "Draft", {"PPTEC": 4000}, OUTSIDE)]},
 ]
 # Finished contracts: an existing 2025 won deal whose delivered order moves onto the contract.
 FINISHED = [{"deal": "W1-2025-4", "start": "2025-01-01", "term": 12}, {"deal": "W2-2025-3", "start": "2025-01-01", "term": 12},
@@ -138,9 +140,16 @@ for plan in LIVE:
     remember_contract(contract_id)
     entries = {r["Product2"]["External_ID__c"].replace(f"{TAG}-PROD-", ""): r for r in query(
         f"SELECT Id, UnitPrice, Product2.External_ID__c FROM PricebookEntry WHERE Pricebook2Id = '{deal['Pricebook2Id']}' AND CurrencyIsoCode = '{deal['CurrencyIsoCode']}'")}
-    for number, (start, status, kg_by_product) in enumerate(plan["orders"], 1):
-        order_id = insert("Order", [{"AccountId": deal["AccountId"], "ContractId": contract_id, "EffectiveDate": start, "Status": "Draft",
-                                     "Description": "Fictitious demo order, placed against the contract.", "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
+    for number, (start, status, kg_by_product, *kind) in enumerate(plan["orders"], 1):
+        if kind == [OUTSIDE]:
+            # Created without deal or contract, then linked to the deal: an order created on a contract deal takes the contract.
+            order_id = insert("Order", [{"AccountId": deal["AccountId"], "EffectiveDate": start, "Status": "Draft", "Pricebook2Id": deal["Pricebook2Id"],
+                                         "CurrencyIsoCode": deal["CurrencyIsoCode"], "Description": "Fictitious demo order, outside the contract.",
+                                         "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
+            update("Order", [{"id": order_id, "OpportunityId": deal["Id"]}])
+        else:
+            order_id = insert("Order", [{"AccountId": deal["AccountId"], "ContractId": contract_id, "EffectiveDate": start, "Status": "Draft",
+                                         "Description": "Fictitious demo order, placed against the contract.", "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
         remember("Order", [order_id])
         item_ids = insert("OrderItem", [{"OrderId": order_id, "PricebookEntryId": entries[p]["Id"], "Quantity": kg, "UnitPrice": entries[p]["UnitPrice"]}
                                         for p, kg in kg_by_product.items()])

@@ -70,8 +70,31 @@ export default class CabopolDealDelivery extends NavigationMixin(LightningElemen
         return this.panel?.orders?.length > 0;
     }
 
-    get orderCount() {
-        return this.panel?.orders?.length || 0;
+    get hasNoOrders() {
+        return Boolean(this.panel) && !this.hasOrders;
+    }
+
+    /**
+     * Orders in sections. On a contract deal, orders outside the contract get their own section, since they don't count in it.
+     */
+    get orderGroups() {
+        const rows = this.orders;
+        if (!rows.length) {
+            return [];
+        }
+        if (!this.panel.hasContract) {
+            return [{ key: 'all', title: `Orders (${rows.length})`, rows }];
+        }
+        const inside = rows.filter((row) => !row.outsideContract);
+        const outside = rows.filter((row) => row.outsideContract);
+        const groups = [];
+        if (inside.length) {
+            groups.push({ key: 'contract', title: `Contract orders (${inside.length})`, rows: inside });
+        }
+        if (outside.length) {
+            groups.push({ key: 'outside', title: `Outside the contract (${outside.length})`, note: 'Not counted in the contract.', rows: outside });
+        }
+        return groups;
     }
 
     get hasLines() {

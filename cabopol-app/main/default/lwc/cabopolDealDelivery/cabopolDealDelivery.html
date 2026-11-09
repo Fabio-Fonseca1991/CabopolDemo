@@ -111,47 +111,53 @@
                     </div>
                 </template>
 
-                <h3 class="section-title">Orders ({orderCount})</h3>
-                <template lwc:if={hasOrders}>
-                    <ul class="orders">
-                        <template for:each={orders} for:item="row">
-                            <li key={row.id} class={row.cardClass}>
-                                <div class="order-head">
-                                    <a href={row.url} data-id={row.id} onclick={openRecord} class="order-number">{row.orderNumber}</a>
-                                    <span class={row.badgeClass}>{row.statusLabel}</span>
-                                    <span class="order-amount">
-                                        <lightning-formatted-number value={row.amount} format-style="currency" currency-code={panel.currencyCode} currency-display-as="code"></lightning-formatted-number>
-                                    </span>
-                                </div>
-                                <div class="order-materials">{row.materials}</div>
-                                <div class="dates">
-                                    <span>Ordered <lightning-formatted-date-time value={row.orderDate} time-zone="UTC"></lightning-formatted-date-time></span>
-                                    <template lwc:if={row.shippedDate}>
-                                        <span>Shipped <lightning-formatted-date-time value={row.shippedDate} time-zone="UTC"></lightning-formatted-date-time></span>
-                                    </template>
-                                    <template lwc:if={row.deliveredDate}>
-                                        <span>Delivered <lightning-formatted-date-time value={row.deliveredDate} time-zone="UTC"></lightning-formatted-date-time></span>
-                                    </template>
-                                </div>
-                                <template lwc:if={row.warning}>
-                                    <div class="order-warning">
-                                        <lightning-icon icon-name="utility:warning" variant="warning" size="xx-small" alternative-text="Warning"></lightning-icon>
-                                        <span>{row.warning}</span>
-                                    </div>
-                                </template>
-                                <template lwc:if={row.canDeliver}>
-                                    <div class="order-action">
-                                        <template lwc:if={row.isBusy}>
-                                            <lightning-spinner alternative-text="Marking as Delivered" size="x-small"></lightning-spinner>
-                                        </template>
-                                        <lightning-button label="Mark as Delivered" icon-name="utility:check" variant="brand-outline" data-id={row.id} title={row.buttonTitle} onclick={handleDeliver} disabled={isDeliverDisabled}></lightning-button>
-                                    </div>
-                                </template>
-                            </li>
+                <template for:each={orderGroups} for:item="group">
+                    <section key={group.key} class="order-group">
+                        <h3 class="section-title">{group.title}</h3>
+                        <template lwc:if={group.note}>
+                            <p class="muted group-note">{group.note}</p>
                         </template>
-                    </ul>
+                        <ul class="orders">
+                            <template for:each={group.rows} for:item="row">
+                                <li key={row.id} class={row.cardClass}>
+                                    <div class="order-head">
+                                        <a href={row.url} data-id={row.id} onclick={openRecord} class="order-number">{row.orderNumber}</a>
+                                        <span class={row.badgeClass}>{row.statusLabel}</span>
+                                        <span class="order-amount">
+                                            <lightning-formatted-number value={row.amount} format-style="currency" currency-code={panel.currencyCode} currency-display-as="code"></lightning-formatted-number>
+                                        </span>
+                                    </div>
+                                    <div class="order-materials">{row.materials}</div>
+                                    <div class="dates">
+                                        <span>Ordered <lightning-formatted-date-time value={row.orderDate} time-zone="UTC"></lightning-formatted-date-time></span>
+                                        <template lwc:if={row.shippedDate}>
+                                            <span>Shipped <lightning-formatted-date-time value={row.shippedDate} time-zone="UTC"></lightning-formatted-date-time></span>
+                                        </template>
+                                        <template lwc:if={row.deliveredDate}>
+                                            <span>Delivered <lightning-formatted-date-time value={row.deliveredDate} time-zone="UTC"></lightning-formatted-date-time></span>
+                                        </template>
+                                    </div>
+                                    <template lwc:if={row.warning}>
+                                        <div class="order-warning">
+                                            <lightning-icon icon-name="utility:warning" variant="warning" size="xx-small" alternative-text="Warning"></lightning-icon>
+                                            <span>{row.warning}</span>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={row.canDeliver}>
+                                        <div class="order-action">
+                                            <template lwc:if={row.isBusy}>
+                                                <lightning-spinner alternative-text="Marking as Delivered" size="x-small"></lightning-spinner>
+                                            </template>
+                                            <lightning-button label="Mark as Delivered" icon-name="utility:check" variant="brand-outline" data-id={row.id} title={row.buttonTitle} onclick={handleDeliver} disabled={isDeliverDisabled}></lightning-button>
+                                        </div>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </section>
                 </template>
-                <template lwc:else>
+                <template lwc:if={hasNoOrders}>
+                    <h3 class="section-title">Orders (0)</h3>
                     <p class="muted">{emptyText}</p>
                 </template>
             </template>

@@ -86,6 +86,8 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | A New Shipment button on the panel, only while the deal is at Awaiting Delivery | The project owner asked for it. Earlier stages have no accepted quote to ship, and a closed deal has nothing left to ship |
 | New Shipment creates a Draft order for one material, at the deal's unit price | One order is one shipment. Draft keeps it out of Shipped until it really leaves, and the deal's price keeps the amount in step with what was sold |
 | Shipped and Delivered dates on the order, filled when the status changes | The project owner asked for shipping dates in the panel. Stamping them from the status needs no extra step in the demo, and a date that is already filled is kept so a real integration can send its own |
+| Orders outside the contract get their own section in the panel, and count in no contract figure | The project owner's choice. Real supply contracts exclude unlisted materials, which are sold separately at their own price, and order systems keep the contract link per line. See `reports/Orders outside supply contracts.md` |
+| The MAD demo order was split: R-Sofiprime 12 t stays on the contract (8 t over), Sofiprime TEC 4 t became its own order outside it | The project owner's choice. Mixing a material not in the contract into a contract order made the contract list it and report "over by 12 t" |
 | Contract warnings go only on the order that goes over, counting orders in date order | With every order of the material warned, delivered orders that fitted the contract showed a warning, which is wrong and confusing in the panel |
 
 ## Quote PDF

@@ -18,7 +18,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | --- | --- |
 | `cabopol-app/` | The metadata that gets deployed |
 | `scripts/cabopol/` | Demo data load and removal, the contract deals (`build_contract_demo.py`), verification, and an old metadata generator |
-| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,455 records) and a demo Excel quote |
+| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,456 records) and a demo Excel quote |
 | `data/context/` | These files |
 | `analysis/` | Read-only org inventory, dependencies and screenshots, from before the demo data |
 | `force-app/` | Local reference copy of the whole org. Not in Git, not in `packageDirectories`, **never deploy it** |
@@ -80,7 +80,8 @@ The LWC `cabopolDealDelivery` with its controller `DealDeliveryPanelController` 
 - **Delivery progress:** one bar with delivered and shipped-but-on-the-way segments, and the tons shipped, delivered and still to ship. It is hidden while there is nothing to measure.
 - **The contract warning**, when an order goes over.
 - **By material:** shipped against contracted tons per contract line. A material not in the contract shows the tons ordered and "Not in the contract".
-- **Orders:** one card per order, newest first, with its status, amount, materials, the Ordered, Shipped and Delivered dates, its warning, and a **Mark as Delivered** button while it is open. Delivering the last open order closes the deal as Won, and the panel says so.
+- **Orders:** one card per order, newest first, with its status, amount, materials, the Ordered, Shipped and Delivered dates, its warning, and a **Mark as Delivered** button while it is open. Delivering the last open contract order closes the deal as Won, and the panel says so.
+- **Contract orders and Outside the contract:** on a contract deal, orders are split into two sections. An order on the deal without that contract goes under **Outside the contract**, marked "Not counted in the contract": a one-off order for a material the contract doesn't cover. It counts in no contract figure, raises no contract warning and doesn't hold the deal open. An order created on a contract deal takes the contract automatically, so an order outside it is created without the deal and linked afterwards, or has its Contract cleared while it is Draft.
 - **New Shipment** (header button): only while the deal is open at Awaiting Delivery. It asks for a material from the deal's kg products, the tons and a shipping date, and creates a Draft order at the deal's unit price, against the contract when there is one. A shipping date before the contract starts is refused.
 
 The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py` through the same code as the button:
@@ -92,7 +93,7 @@ The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py`
 | Finished 2025, Contract Expired | Composants Rif Demo (MAD) | 34 t | 34 t | 34 t | Complete; deal Closed Won |
 | Live, Activated | Fios do Vouga Demo (EUR) | 200 t | 50 t | 35 t | 150 t to ship; one order in transportation, one draft |
 | Live, Activated | Obuća Zlatibor Demo (RSD) | 60 t | 30 t | 20 t | 30 t to ship; one order shipped |
-| Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 24 t | A draft order goes 8 t over on R-Sofiprime and adds Sofiprime TEC, which is not in the contract: only that order shows the warning and the question |
+| Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 44 t | A draft order goes 8 t over on R-Sofiprime: only that order shows the warning and the question. A separate draft order for Sofiprime TEC, which is not in the contract, sits on the deal outside the contract. The project owner marked the second order Delivered on 2026-11-09 |
 
 The live deals sit at Awaiting Delivery with their quotes Accepted and synced; their quantities were raised to contract volumes, so their amounts grew (EUR 424,000, RSD 14,470,800 and MAD 813,120). The finished contracts reuse a 2025 won deal and its single delivered order. Every other deal has its own order and no contract.
 
@@ -140,18 +141,18 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Customers | 15: 5 in EUR (4 Portugal, 1 Spain), 5 in RSD (Serbia), 5 in MAD (Morocco) |
 | Products | 20 compounds, plus Transportation |
 | Deals | 192 demo deals, plus 1 made by a teammate that is not in the manifest |
-| Orders | 132: 124 Delivered, 1 Shipped, 2 In Transportation and 5 Draft. 9 belong to the live contracts. Every shipped order has a Shipped Date and every delivered one a Delivered Date: on the demo data, shipped is the order date plus 1 day and delivered is shipped plus 2 |
+| Orders | 133: 125 Delivered, 1 Shipped, 1 In Transportation and 6 Draft. 9 belong to the live contracts, and 1 sits on the MAD contract deal outside its contract. Every shipped order has a Shipped Date and every delivered one a Delivered Date: on the demo data, shipped is the order date plus 1 day and delivered is shipped plus 2 |
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
 | Quotes | 20 |
 | Contracts | 6, with 9 contract lines |
 
 Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Awaiting Delivery 3, Closed Won 120, Closed Lost 42.
 
-Each customer also has 2 contacts, account statement entries, 1 case and tasks. The 9 orders on the live contracts have no invoices yet. A teammate's 5 tasks on demo customers are also not in the manifest.
+Each customer also has 2 contacts, account statement entries, 1 case and tasks. The 9 orders on the live contracts, and the order outside the MAD contract, have no invoices yet. A teammate's 5 tasks on demo customers are also not in the manifest.
 
 ## Tests
 
-The last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+The last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Two panel tests for orders outside the contract were added afterwards; the panel and contract classes then gave 53 of 53. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
 
 The panel was used on the real demo data in a headless browser: New Shipment created a 1 t draft order on the EUR contract, and Mark as Delivered on it moved the contract from 70 to 71 t ordered, 50 to 51 t shipped and 35 to 36 t delivered, and filled both dates. That order was then deleted, and the contract went back to 70, 50 and 35 t with the deal still at Awaiting Delivery.
 
