@@ -115,6 +115,7 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | Every order traces back to an accepted quote, but a supply contract's shipments are call-offs, not new quotes | The project owner wants every order to come through quotes. The research found no supplier or ERP that issues a quote per call-off, so a supply quote creates the contract and its call-offs carry that quote |
 | Accepting the synced quote creates the order or contract, and only the synced quote can be accepted | The deal mirrors the synced quote, so they can't disagree |
 | Orders are created as Draft, never Activated | Activation fires the SDO's RC_ asset and billing flows |
+| An order created on a contract takes the contract deal's synced quote by itself | The project owner asked for the standard New on a contract's Orders list to work: the contract already holds the agreed volumes and prices, so a call-off needs no new quote |
 | A validation rule requires a quote on new Cabopol orders, with an Integration exemption | The project owner's rule, while orders from the real order system still have a way in |
 | The deal moves to Awaiting Delivery when its quote is accepted | The Path already says to move on once the customer accepts |
 
@@ -146,7 +147,10 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | Formula fields on the deal for the answer and calculation | Truly read-only and always in step, with no copying code. An editable copy looked like it did something and didn't |
 | Rates in custom metadata | They can be changed in Setup without a deploy, and they deploy with the project |
 | Rates by city, falling back to a country average | The project owner asked for location, and most demo customers are in cities with a rate |
-| Only one demo quote uses it | The project owner asked for one, so the demo's totals barely move |
+| At first only one demo quote used it; since 2026-11-09 every deal with an order has an answer | The project owner first asked for one demo, then for every deal with an order to show the field |
+| Won deals got an accepted, synced quote with the answer No, rather than an answer field on the deal | The project owner's choice. The deal keeps mirroring its synced quote, every historic order now traces back to a quote, and No leaves past amounts, reports and invoices as they were |
+| The live contract deals got a real answer per customer, two Yes and one No | The project owner's choice. Fictitious: delivered to Águeda and Agadir, collected in Čačak |
+| A quote can't be accepted without a transportation answer | Keeps every future deal with an order answered |
 | Public benchmarks as rates | The project owner asked for the most realistic figures available. Sources and limits are in [transportation-rates.md](transportation-rates.md) |
 
 ## Other

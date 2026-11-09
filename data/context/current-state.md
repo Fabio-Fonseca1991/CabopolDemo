@@ -18,7 +18,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | --- | --- |
 | `cabopol-app/` | The metadata that gets deployed |
 | `scripts/cabopol/` | Demo data load and removal, the contract deals (`build_contract_demo.py`), verification, and an old metadata generator |
-| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,462 records) and a demo Excel quote |
+| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,738 records) and a demo Excel quote |
 | `data/context/` | These files |
 | `analysis/` | Read-only org inventory, dependencies and screenshots, from before the demo data |
 | `force-app/` | Local reference copy of the whole org. Not in Git, not in `packageDirectories`, **never deploy it** |
@@ -96,7 +96,7 @@ The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py`
 | Live, Activated | Obuća Zlatibor Demo (RSD) | 60 t | 30 t | 20 t | 30 t to ship; one order shipped |
 | Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 24 t | A draft order goes 8 t over on R-Sofiprime: only that order shows the warning and the question. A separate draft order for Sofiprime TEC, which is not in the contract, sits on the deal outside the contract. |
 
-The live deals sit at Awaiting Delivery with their quotes Accepted and synced; their quantities were raised to contract volumes, so their amounts grew (EUR 424,000, RSD 14,470,800 and MAD 813,120). The finished contracts reuse a 2025 won deal and its single delivered order. Every other deal has its own order and no contract.
+The live deals sit at Awaiting Delivery with their quotes Accepted and synced; their quantities were raised to contract volumes, so their amounts grew (EUR 424,000, RSD 14,470,800 and MAD 813,120); on 2026-11-09 the EUR and MAD ones gained their transportation line, to EUR 426,537.50 and MAD 830,048. The finished contracts reuse a 2025 won deal and its single delivered order. Every other deal has its own order and no contract.
 
 ## Transportation
 
@@ -111,7 +111,17 @@ Choosing No removes the line. Changing the weight or the quote's delivery addres
 
 The triggers are `CabopolQuoteTrigger` and `CabopolQuoteLineItemTrigger`. Rates are in [transportation-rates.md](transportation-rates.md).
 
-**Only one demo uses this:** `Quote R-Sofiprime - Demo`, synced to its deal for Componentes Rías Demo in Vigo. Both show EUR 24,549.14, of which EUR 549.14 is transportation. No other quote or deal has an answer. On any other deal the two formula fields are blank.
+**Every deal with an order has an answer** (since 2026-11-09, at the project owner's request). A quote can't be accepted without one (`Transportation_Before_Accepting`), so new deals with orders always get it.
+
+| Deals | Answer | Effect |
+| --- | --- | --- |
+| The 120 won deals with orders | No | Each got an accepted, synced quote with its products (`scripts/cabopol/add_quote_history.py`), so no past amount, report or invoice changed |
+| Live contract deal, Fios do Vouga Demo (Águeda) | Yes | EUR 2,537.50 for 200 t, 8 full trucks and a part load from Porto de Mós |
+| Live contract deal, Plastiques Souss Demo (Agadir) | Yes | MAD 16,928 for 48 t, 2 full trucks from Tangier |
+| Live contract deal, Obuća Zlatibor Demo (Čačak) | No | The customer collects |
+| `Quote R-Sofiprime - Demo`, Componentes Rías Demo in Vigo | Yes | EUR 549.14 of EUR 24,549.14. Its deal is at Proposal/Quote, with no order yet |
+
+Deals without an order and without an answered synced quote still show the two formula fields blank.
 
 ## Quotes: approval, and the orders they create
 
@@ -133,7 +143,7 @@ A Cabopol quote needs approval when its total in EUR is **500,000 or more**, or 
   - **One-off order** (`Order_Type__c`, the default): a Draft order with the quote's products at their net prices, linked to the quote (`Order.Quote__c`) and to the quote's or the deal's contract, starting on the Requested Delivery Date (today if blank). A date outside the contract is refused with a message.
   - **Supply contract:** a Draft contract from the quote's Contract Start Date and Term, through the same code as Create Contract. Its shipments are then call-offs created with New Shipment, which carry the synced quote.
   - The quote is ticked `Converted__c` and stays Accepted (`Keep_Accepted_Once_Converted`); the deal moves to Awaiting Delivery. Orders are never Activated.
-- **No order without a quote:** the validation rule `Order_From_Quote` refuses a new order on a Cabopol customer or deal without a quote, unless `Order_Source__c` is Integration, which stands for the order system. Order Source is Quote, Shipment or Integration. On the demo data the 9 call-offs on the live contracts are Shipment and carry their deal's synced quote; the other 124 orders are Integration.
+- **No order without a quote:** the validation rule `Order_From_Quote` refuses a new order on a Cabopol customer or deal without a quote, unless `Order_Source__c` is Integration, which stands for the order system. Order Source is Quote, Shipment or Integration. A call-off needs no quote of its own: an order created on a contract (New Shipment, or the standard New on the contract's Orders list) takes the contract deal's synced quote and Shipment by itself (`DealDeliveryService.fillOrdersFromDeals`). It is refused only if that deal has no synced quote. On the demo data every order on a deal carries that deal's synced quote: 12 call-offs on contracts are Shipment and 118 orders are Quote. The 3 orders with no deal are Integration.
 
 ## Demo users
 
@@ -170,7 +180,7 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Deals | 192 demo deals, plus 1 made by a teammate that is not in the manifest |
 | Orders | 133: 124 Delivered, 1 Shipped, 2 In Transportation and 6 Draft. 9 belong to the live contracts, and 1 sits on the MAD contract deal outside its contract. Every shipped order has a Shipped Date and every delivered one a Delivered Date: on the demo data, shipped is the order date plus 1 day and delivered is shipped plus 2 |
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
-| Quotes | 22: the 20 first ones, plus two 2027 volume quotes around the approval limit: MAD 5,446,560 (about EUR 514,400, Needs Review) and EUR 471,705 (no approval needed) |
+| Quotes | 142: the 20 first ones, 120 accepted quotes behind the won deals (one per deal, synced, Transportation Needed = No, marked Converted), plus two 2027 volume quotes around the approval limit: MAD 5,446,560 (about EUR 514,400, Needs Review) and EUR 471,705 (no approval needed) |
 | Contracts | 6, with 9 contract lines |
 
 Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Awaiting Delivery 3, Closed Won 120, Closed Lost 42.
@@ -179,7 +189,7 @@ Each customer also has 2 contacts, account statement entries, 1 case and tasks. 
 
 ## Tests
 
-On 2026-11-09 the full run of the nine Cabopol test classes (adding `QuoteOrderServiceTest` and `QuoteApprovalServiceTest` to the seven below) gave 157 of 157. Before that, after the quote approval and orders from quotes, the five affected classes (`QuoteOrderServiceTest`, `QuoteApprovalServiceTest`, `DealDeliveryPanelControllerTest`, `ContractDeliveryServiceTest`, `QuoteTransportationServiceTest`) gave 113 of 113, with 92-100% coverage on the new quote classes and trigger. The approval test submits as a rep and approves as the rep's manager through the real approval process. Earlier, the last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Tests for orders outside the contract, pending tons and the price note were added afterwards; the panel and contract classes then gave 56 of 56, with 95-99% coverage on the panel, contract and contract setup classes. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+On 2026-11-09 the full run of the nine Cabopol test classes (adding `QuoteOrderServiceTest` and `QuoteApprovalServiceTest` to the seven below) gave 157 of 157, 158 of 158 after the transportation acceptance rule, and 160 of 160 after orders on a contract took the contract quote by themselves. Before that, after the quote approval and orders from quotes, the five affected classes (`QuoteOrderServiceTest`, `QuoteApprovalServiceTest`, `DealDeliveryPanelControllerTest`, `ContractDeliveryServiceTest`, `QuoteTransportationServiceTest`) gave 113 of 113, with 92-100% coverage on the new quote classes and trigger. The approval test submits as a rep and approves as the rep's manager through the real approval process. Earlier, the last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Tests for orders outside the contract, pending tons and the price note were added afterwards; the panel and contract classes then gave 56 of 56, with 95-99% coverage on the panel, contract and contract setup classes. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
 
 The panel was used on the real demo data in a headless browser: New Shipment created a 1 t draft order on the EUR contract, and Mark as Delivered on it moved the contract from 70 to 71 t ordered, 50 to 51 t shipped and 35 to 36 t delivered, and filled both dates. That order was then deleted, and the contract went back to 70, 50 and 35 t with the deal still at Awaiting Delivery.
 

@@ -158,6 +158,32 @@ private class ContractDeliveryServiceTest {
     }
 
     @isTest
+    static void shouldLinkContractQuote_WhenOrderCreatedOnContract() {
+        Opportunity deal = dealWith(10000, null);
+        Quote synced = CabopolTestDataFactory.createSyncedQuote(deal);
+        Id contractId = contractFor(deal);
+        Order callOff = new Order(AccountId = customerId(), ContractId = contractId, EffectiveDate = Date.today(), Status = 'Draft');
+        Test.startTest();
+        insert callOff;
+        Test.stopTest();
+        Order saved = [SELECT Quote__c, Order_Source__c, OpportunityId FROM Order WHERE Id = :callOff.Id];
+        Assert.areEqual(synced.Id, saved.Quote__c, 'A call-off takes the quote behind the contract');
+        Assert.areEqual('Shipment', saved.Order_Source__c, 'It is marked as a shipment');
+        Assert.areEqual(deal.Id, saved.OpportunityId, 'It belongs to the contract deal');
+    }
+
+    @isTest
+    static void shouldRefuseOrderOnContract_WhenDealHasNoSyncedQuote() {
+        Opportunity deal = dealWith(10000, null);
+        Id contractId = contractFor(deal);
+        Order callOff = new Order(AccountId = customerId(), ContractId = contractId, EffectiveDate = Date.today(), Status = 'Draft');
+        Test.startTest();
+        Database.SaveResult result = Database.insert(callOff, false);
+        Test.stopTest();
+        Assert.isFalse(result.isSuccess(), 'Without an accepted quote behind the contract, the order needs one');
+    }
+
+    @isTest
     static void shouldFillContract_WhenOrderCreatedFromContractDeal() {
         Opportunity deal = dealWith(20000, null);
         Id contractId = contractFor(deal);

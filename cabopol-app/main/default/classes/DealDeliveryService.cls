@@ -15,12 +15,15 @@ public with sharing class DealDeliveryService {
     private static final String CONTRACT_DEAL_MESSAGE = 'This deal closes as Won by itself once every ton on its contract is delivered. To close it earlier, set the contract to Contract Expired, Contract Terminated or Canceled.';
     @TestVisible
     private static final String PLAIN_DEAL_MESSAGE = 'This deal closes as Won by itself once its orders have delivered everything on the deal.';
+    private static final String SOURCE_SHIPMENT = 'Shipment';
     private static final Set<String> ENDED_CONTRACT_STATUSES = new Set<String>{ 'Contract Expired', 'Contract Terminated', 'Canceled' };
 
     /**
      * Fills a new order's deal, contract, price book and currency from the deal it belongs to,
      * when it was created from a contract or from a deal. Values already set are kept,
-     * except the currency, which follows the price book it is given.
+     * except the currency, which follows the price book it is given. An order placed against a contract
+     * with no quote and no source is a call-off: it takes the deal's synced quote and the source Shipment,
+     * as New Shipment does, so the validation rule Order_From_Quote lets it through.
      *
      * @param orders New orders, before they are saved.
      */
@@ -38,7 +41,7 @@ public with sharing class DealDeliveryService {
         }
         Map<Id, Opportunity> dealsById = new Map<Id, Opportunity>();
         Map<Id, Opportunity> dealsByContract = new Map<Id, Opportunity>();
-        for (Opportunity deal : [SELECT Id, ContractId, Pricebook2Id, CurrencyIsoCode FROM Opportunity WHERE Id IN :dealIds OR ContractId IN :contractIds WITH SYSTEM_MODE ORDER BY CreatedDate]) {
+        for (Opportunity deal : [SELECT Id, ContractId, Pricebook2Id, CurrencyIsoCode, SyncedQuoteId FROM Opportunity WHERE Id IN :dealIds OR ContractId IN :contractIds WITH SYSTEM_MODE ORDER BY CreatedDate]) {
             dealsById.put(deal.Id, deal);
             if (deal.ContractId != null && !dealsByContract.containsKey(deal.ContractId)) {
                 dealsByContract.put(deal.ContractId, deal);
@@ -54,6 +57,10 @@ public with sharing class DealDeliveryService {
             if (placed.Pricebook2Id == null && deal.Pricebook2Id != null) {
                 placed.Pricebook2Id = deal.Pricebook2Id;
                 placed.CurrencyIsoCode = deal.CurrencyIsoCode;
+            }
+            if (placed.ContractId != null && placed.Quote__c == null && placed.Order_Source__c == null && deal.SyncedQuoteId != null) {
+                placed.Quote__c = deal.SyncedQuoteId;
+                placed.Order_Source__c = SOURCE_SHIPMENT;
             }
         }
     }

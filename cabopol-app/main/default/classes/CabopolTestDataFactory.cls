@@ -111,7 +111,7 @@ public class CabopolTestDataFactory {
      * @return An inserted quote with the same lines, synced to the deal, so the deal follows it as in the demo.
      */
     public static Quote createSyncedQuote(Opportunity deal) {
-        Quote quoted = new Quote(Name = 'Synced Test Quote', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId());
+        Quote quoted = new Quote(Name = 'Synced Test Quote', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId(), Transportation_Needed__c = 'No');
         insert quoted;
         List<QuoteLineItem> lines = new List<QuoteLineItem>();
         for (OpportunityLineItem dealLine : [SELECT PricebookEntryId, Quantity, UnitPrice FROM OpportunityLineItem WHERE OpportunityId = :deal.Id]) {

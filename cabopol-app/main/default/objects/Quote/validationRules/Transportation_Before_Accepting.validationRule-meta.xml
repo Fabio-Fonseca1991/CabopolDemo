@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transportation_Before_Accepting</fullName>
+    <active>true</active>
+    <description>A Cabopol quote needs a Transportation Needed? answer before it is accepted, so every deal with an order shows whether the customer needs transportation.</description>
+    <errorConditionFormula>AND(
+    Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;,
+    ISCHANGED(Status),
+    ISPICKVAL(Status, &quot;Accepted&quot;),
+    ISBLANK(TEXT(Transportation_Needed__c))
+)</errorConditionFormula>
+    <errorDisplayField>Transportation_Needed__c</errorDisplayField>
+    <errorMessage>Answer Transportation Needed? before you accept the quote.</errorMessage>
+</ValidationRule>

@@ -46,12 +46,24 @@ private class QuoteOrderServiceTest {
     @isTest
     static void shouldRefuseAccept_WhenQuoteNotSynced() {
         Opportunity deal = dealWith(10000);
-        Quote quoted = new Quote(Name = 'Not Synced', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId());
+        Quote quoted = new Quote(Name = 'Not Synced', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId(), Transportation_Needed__c = 'No');
         insert quoted;
         Test.startTest();
         String error = errorOf(new Quote(Id = quoted.Id, Status = QuoteOrderService.ACCEPTED));
         Test.stopTest();
         Assert.isTrue(error != null && error.contains('Start Sync'), 'Only the synced quote can be accepted');
+        Assert.areEqual(0, [SELECT COUNT() FROM Order WHERE OpportunityId = :deal.Id], 'No order is created');
+    }
+
+    @isTest
+    static void shouldRefuseAccept_WhenTransportationUnanswered() {
+        Opportunity deal = dealWith(10000);
+        Quote quoted = CabopolTestDataFactory.createSyncedQuote(deal);
+        update new Quote(Id = quoted.Id, Transportation_Needed__c = null);
+        Test.startTest();
+        String error = errorOf(new Quote(Id = quoted.Id, Status = QuoteOrderService.ACCEPTED));
+        Test.stopTest();
+        Assert.isTrue(error != null && error.contains('Transportation Needed'), 'The transportation answer is needed first');
         Assert.areEqual(0, [SELECT COUNT() FROM Order WHERE OpportunityId = :deal.Id], 'No order is created');
     }
 
