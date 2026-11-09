@@ -44,6 +44,7 @@ public with sharing class ContractDeliveryService {
         if (!ordersToClear.isEmpty()) {
             Database.update(ordersToClear, AccessLevel.SYSTEM_MODE);
         }
+        DealDeliveryService.saveOpenOrders(dealIds);
         DealDeliveryService.closeDeliveredDeals(dealIds, contractIds);
     }
 

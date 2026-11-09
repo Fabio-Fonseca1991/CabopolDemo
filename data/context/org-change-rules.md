@@ -30,6 +30,7 @@ Follow these before changing the org or this repository. The first section holds
 ## Data
 
 - **Don't set a demo Order to Activated.** That fires the active `RC_` flows, which create assets and billing records. Clearing an order's contract also starts `RC_Order_Contract_Creation_and_Association`, but it stops when the order has no subscription products, as all demo orders are; this was checked on 2026-11-07.
+- **A Cabopol deal can't be closed, Won or Lost, while it has an order that isn't Delivered** (validation rule `Close_Only_Without_Open_Orders`). Inserting a deal already closed is allowed, because Open Orders is 0 until orders are added.
 - **A Cabopol deal can't be closed as Won by hand until everything is delivered.** Scripts that load won deals insert them as Closed Won (the check only runs on an update), or deliver their orders first. Delivering the last order closes the deal by itself.
 - **A contract line with 0 contracted is deleted on the next recalculation**, because it means the material is not in the contract. Add a material to a contract with its tons, or through Yes on the order's question.
 - **Contract lines' Ordered, Shipped and Delivered are calculated.** Change orders, not those fields. Run `ContractDeliveryService.recalculate` for a contract if its figures ever look wrong.

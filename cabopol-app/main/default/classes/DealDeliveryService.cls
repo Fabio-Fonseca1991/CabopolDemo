@@ -2,7 +2,8 @@
  * Applies the rule that a Cabopol deal closes as Won only once what it sold has been delivered.
  * A deal with a contract is delivered when its contract's Delivery Complete is ticked. A deal without
  * a contract is delivered when its orders have delivered at least the kg on the deal and none is open.
- * Also fills new orders from their deal, so orders created from a contract or a deal are ready to use.
+ * Also fills new orders from their deal, so orders created from a contract or a deal are ready to use, and
+ * counts each deal's open orders for the validation rule that stops a deal closing while any is open.
  * Uses system mode so the rule gives the same answer for every user.
  */
 public with sharing class DealDeliveryService {
@@ -68,7 +69,8 @@ public with sharing class DealDeliveryService {
         Id cabopolType = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get(CABOPOL_DEAL_TYPE)?.getRecordTypeId();
         Map<Id, Id> contractIdByDealId = new Map<Id, Id>();
         for (Opportunity deal : deals) {
-            if (deal.RecordTypeId == cabopolType && deal.StageName == WON && oldDealsById.get(deal.Id).StageName != WON) {
+            // A deal with open orders is stopped by the validation rule Close_Only_Without_Open_Orders, with its own message.
+            if (deal.RecordTypeId == cabopolType && deal.StageName == WON && oldDealsById.get(deal.Id).StageName != WON && (deal.Open_Orders__c ?? 0) == 0) {
                 contractIdByDealId.put(deal.Id, deal.ContractId);
             }
         }
@@ -97,10 +99,11 @@ public with sharing class DealDeliveryService {
             return;
         }
         Map<Id, Id> contractIdByDealId = new Map<Id, Id>();
+        // A deal with any open order, even one outside its contract, waits until that order is delivered.
         for (Opportunity deal : [
             SELECT Id, ContractId
             FROM Opportunity
-            WHERE (Id IN :dealIds OR ContractId IN :contractIds) AND IsClosed = false AND RecordType.DeveloperName = :CABOPOL_DEAL_TYPE
+            WHERE (Id IN :dealIds OR ContractId IN :contractIds) AND IsClosed = false AND RecordType.DeveloperName = :CABOPOL_DEAL_TYPE AND Open_Orders__c = 0
             WITH SYSTEM_MODE
         ]) {
             contractIdByDealId.put(deal.Id, deal.ContractId);
@@ -110,6 +113,38 @@ public with sharing class DealDeliveryService {
             dealsToClose.add(new Opportunity(Id = dealId, StageName = WON, CloseDate = Date.today()));
         }
         Database.update(dealsToClose, false, AccessLevel.SYSTEM_MODE);
+    }
+
+    /**
+     * Stores on each Cabopol deal how many of its orders are not Delivered yet, for the validation rule
+     * Close_Only_Without_Open_Orders. Only deals whose count changed are saved.
+     *
+     * @param dealIds Deals whose orders changed.
+     * @example
+     * DealDeliveryService.saveOpenOrders(new Set<Id>{ dealId });
+     */
+    public static void saveOpenOrders(Set<Id> dealIds) {
+        if (dealIds == null || dealIds.isEmpty()) {
+            return;
+        }
+        Map<Id, Integer> openOrdersByDeal = new Map<Id, Integer>();
+        for (AggregateResult row : [
+            SELECT OpportunityId dealId, COUNT(Id) openOrders
+            FROM Order
+            WHERE OpportunityId IN :dealIds AND Status != :ContractDeliveryService.DELIVERED
+            WITH SYSTEM_MODE
+            GROUP BY OpportunityId
+        ]) {
+            openOrdersByDeal.put((Id) row.get('dealId'), (Integer) row.get('openOrders'));
+        }
+        List<Opportunity> dealsToUpdate = new List<Opportunity>();
+        for (Opportunity deal : [SELECT Id, Open_Orders__c FROM Opportunity WHERE Id IN :dealIds AND RecordType.DeveloperName = :CABOPOL_DEAL_TYPE WITH SYSTEM_MODE]) {
+            Integer openOrders = openOrdersByDeal.get(deal.Id) ?? 0;
+            if (deal.Open_Orders__c != openOrders) {
+                dealsToUpdate.add(new Opportunity(Id = deal.Id, Open_Orders__c = openOrders));
+            }
+        }
+        Database.update(dealsToUpdate, AccessLevel.SYSTEM_MODE);
     }
 
     /**

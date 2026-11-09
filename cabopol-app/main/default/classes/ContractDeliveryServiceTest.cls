@@ -4,6 +4,8 @@ private class ContractDeliveryServiceTest {
     private static final String COMPOUND_B = 'TEST-CB';
     private static final String EACH_PRODUCT = 'TEST-EACH';
     private static final Integer BULK_SIZE = 251;
+    // Part of the message of the validation rule Close_Only_Without_Open_Orders.
+    private static final String OPEN_ORDERS_MESSAGE = 'still has orders that aren';
 
     @TestSetup
     static void setupTestData() {
@@ -48,6 +50,10 @@ private class ContractDeliveryServiceTest {
 
     private static Contract_Line__c lineFor(Id contractId, String productCode) {
         return [SELECT Contracted_Tons__c, Ordered_Tons__c, Shipped_Tons__c, Delivered_Tons__c, Line_Status__c FROM Contract_Line__c WHERE Contract__c = :contractId AND Product__r.ProductCode = :productCode];
+    }
+
+    private static Decimal openOrders(Id dealId) {
+        return [SELECT Open_Orders__c FROM Opportunity WHERE Id = :dealId].Open_Orders__c;
     }
 
     private static Id productFor(String productCode) {
@@ -359,12 +365,77 @@ private class ContractDeliveryServiceTest {
     }
 
     @isTest
-    static void shouldAllowLoss_WhenNothingDelivered() {
+    static void shouldAllowLoss_WhenNoOrderIsOpen() {
         Opportunity deal = dealWith(10000, null);
         Test.startTest();
         update new Opportunity(Id = deal.Id, StageName = 'Closed Lost');
         Test.stopTest();
-        Assert.areEqual('Closed Lost', stage(deal.Id), 'Losing a deal is always allowed');
+        Assert.areEqual('Closed Lost', stage(deal.Id), 'A deal with no open order can be lost');
+    }
+
+    @isTest
+    static void shouldCountOpenOrders_WhenOrdersChange() {
+        Opportunity deal = dealWith(10000, null);
+        Order first = placeOrder(null, deal.Id, COMPOUND_A, 3000);
+        Order second = placeOrder(null, deal.Id, COMPOUND_A, 2000);
+        Assert.areEqual(2, openOrders(deal.Id), 'Both draft orders are open');
+        Test.startTest();
+        setStatus(first.Id, 'Delivered');
+        Assert.areEqual(1, openOrders(deal.Id), 'A delivered order is no longer open');
+        delete new Order(Id = second.Id);
+        Test.stopTest();
+        Assert.areEqual(0, openOrders(deal.Id), 'A deleted order is no longer counted');
+    }
+
+    @isTest
+    static void shouldBlockLoss_WhenOrdersAreOpen() {
+        Opportunity deal = dealWith(10000, null);
+        placeOrder(null, deal.Id, COMPOUND_A, 3000);
+        Test.startTest();
+        try {
+            update new Opportunity(Id = deal.Id, StageName = 'Closed Lost');
+            Assert.fail('Expected the loss to be blocked');
+        } catch (DmlException e) {
+            Assert.isTrue(e.getMessage().contains(OPEN_ORDERS_MESSAGE), 'The validation rule should explain why');
+        }
+        Test.stopTest();
+    }
+
+    @isTest
+    static void shouldBlockManualWin_WhenEndedContractHasOpenOrders() {
+        Opportunity deal = dealWith(10000, null);
+        Id contractId = contractFor(deal);
+        placeOrder(contractId, null, COMPOUND_A, 3000);
+        update new Contract(Id = contractId, Status = 'Contract Terminated');
+        Test.startTest();
+        try {
+            update new Opportunity(Id = deal.Id, StageName = DealDeliveryService.WON);
+            Assert.fail('Expected the win to be blocked');
+        } catch (DmlException e) {
+            Assert.isTrue(e.getMessage().contains(OPEN_ORDERS_MESSAGE), 'An ended contract does not excuse open orders');
+            Assert.isFalse(e.getMessage().contains(DealDeliveryService.CONTRACT_DEAL_MESSAGE), 'Only one message should show');
+        }
+        Test.stopTest();
+    }
+
+    @isTest
+    static void shouldWaitForOrderOutsideContract_BeforeClosing() {
+        Opportunity deal = dealWith(10000, null);
+        Id contractId = contractFor(deal);
+        Order full = placeOrder(contractId, null, COMPOUND_A, 10000);
+        Order outside = CabopolTestDataFactory.buildOrder(customerId(), null, null, Date.today());
+        outside.Pricebook2Id = Test.getStandardPricebookId();
+        outside.CurrencyIsoCode = 'EUR';
+        insert outside;
+        insert CabopolTestDataFactory.buildOrderItem(outside.Id, entryId(COMPOUND_B), 1000);
+        update new Order(Id = outside.Id, OpportunityId = deal.Id);
+        Test.startTest();
+        setStatus(full.Id, 'Delivered');
+        Assert.isTrue(savedContract(contractId).Delivery_Complete__c, 'The contract itself is delivered');
+        Assert.areNotEqual(DealDeliveryService.WON, stage(deal.Id), 'The open order outside the contract keeps the deal open');
+        setStatus(outside.Id, 'Delivered');
+        Test.stopTest();
+        Assert.areEqual(DealDeliveryService.WON, stage(deal.Id), 'Once it is delivered too, the deal closes by itself');
     }
 
     @isTest

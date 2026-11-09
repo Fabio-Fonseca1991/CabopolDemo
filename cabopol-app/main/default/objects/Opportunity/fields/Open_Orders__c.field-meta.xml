@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Orders__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Orders on this Cabopol opportunity that are not Delivered yet (Draft, Shipped or In Transportation). Filled by DealDeliveryService.saveOpenOrders from the order trigger. Read by the validation rule Close_Only_Without_Open_Orders.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Orders on this opportunity that are not Delivered yet. Calculated from the orders. The opportunity can't close while this is above 0.</inlineHelpText>
+    <label>Open Orders</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
