@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>allInternalUsers</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Total_EUR__c</field>
+        <field>Discount</field>
+        <field>GrandTotal</field>
+        <field>Order_Type__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>userHierarchyField</type>
+            </approver>
+        </assignedApprover>
+        <description>The submitter&apos;s manager approves. For the demo sales rep, that is the approving team member set as the rep&apos;s manager.</description>
+        <label>Sales Manager</label>
+        <name>Sales_Manager</name>
+    </approvalStep>
+    <description>Cabopol quotes of EUR 500,000 or more, or with a discount above 5% (limits in Cabopol Quote Approval), need the submitter&apos;s manager to approve them before they are presented or accepted. Runs before the SDO&apos;s Quote Discount Approval. Approval Granted plus the stored total and discount record what was approved; changing either afterwards needs a new approval.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;, Requires_Approval__c, NOT(Approval_Valid__c))</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Cabopol_Quote_Grant_Approval</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Cabopol_Quote_Set_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Cabopol_Quote_Store_Approved_Discount</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Cabopol_Quote_Store_Approved_Total</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Cabopol_Quote_Clear_Approval</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Cabopol_Quote_Set_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Cabopol_Quote_Set_In_Review</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Cabopol Quote Approval</label>
+    <nextAutomatedApprover>
+        <useApproverFieldOfRecordOwner>false</useApproverFieldOfRecordOwner>
+        <userHierarchyField>Manager</userHierarchyField>
+    </nextAutomatedApprover>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>Cabopol_Quote_Set_Needs_Review</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Clear_Approval</fullName>
+        <description>Clears Approval Granted on rejection.</description>
+        <field>Approval_Granted__c</field>
+        <formula>FALSE</formula>
+        <name>Cabopol Quote Clear Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Grant_Approval</fullName>
+        <description>Ticks Approval Granted on final approval.</description>
+        <field>Approval_Granted__c</field>
+        <formula>TRUE</formula>
+        <name>Cabopol Quote Grant Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Set_Approved</fullName>
+        <description>Sets the quote to Approved on final approval.</description>
+        <field>Status</field>
+        <literalValue>Approved</literalValue>
+        <name>Cabopol Quote Set Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Set_In_Review</fullName>
+        <description>Sets the quote to In Review when it is submitted for approval.</description>
+        <field>Status</field>
+        <literalValue>In Review</literalValue>
+        <name>Cabopol Quote Set In Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Set_Needs_Review</fullName>
+        <description>Puts the quote back to Needs Review when the approval request is recalled.</description>
+        <field>Status</field>
+        <literalValue>Needs Review</literalValue>
+        <name>Cabopol Quote Set Needs Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Set_Rejected</fullName>
+        <description>Sets the quote to Rejected on rejection.</description>
+        <field>Status</field>
+        <literalValue>Rejected</literalValue>
+        <name>Cabopol Quote Set Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Store_Approved_Discount</fullName>
+        <description>Stores the discount that was approved.</description>
+        <field>Approved_Discount__c</field>
+        <formula>Discount</formula>
+        <name>Cabopol Quote Store Approved Discount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cabopol_Quote_Store_Approved_Total</fullName>
+        <description>Stores the total in EUR that was approved.</description>
+        <field>Approved_Total_EUR__c</field>
+        <formula>Total_EUR__c</formula>
+        <name>Cabopol Quote Store Approved Total</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

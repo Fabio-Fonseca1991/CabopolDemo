@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Quote: created by accepting a quote. Shipment: a call-off created with New Shipment. Integration: sent by the order system. --></help>
+    <label><!-- Order Source --></label>
+    <name>Order_Source__c</name>
+    <picklistValues>
+        <masterLabel>Integration</masterLabel>
+        <translation><!-- Integration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote</masterLabel>
+        <translation><!-- Quote --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Shipment</masterLabel>
+        <translation><!-- Shipment --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

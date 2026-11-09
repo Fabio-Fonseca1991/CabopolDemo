@@ -429,6 +429,8 @@ order_ids = dict(zip(okeys, insert("Order", [
      # Delivered orders shipped a day after the order date and arrived two days later.
      "Shipped_Date__c": days_after(ORDERS[k][3], 1) if ORDERS[k][4] == "Delivered" else None,
      "Delivered_Date__c": days_after(ORDERS[k][3], 3) if ORDERS[k][4] == "Delivered" else None,
+     # Historical orders stand for orders sent by the order system, so they need no quote (validation rule Order_From_Quote).
+     "Order_Source__c": "Integration",
      "Description": "Fictitious demo order.", "External_ID__c": f"{TAG}-ORD-{k}"} for k in okeys])))
 order_lines, totals = [], {}
 for k in okeys:

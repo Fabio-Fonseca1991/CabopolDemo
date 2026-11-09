@@ -10,7 +10,7 @@
         <fieldNames>Contract_Delivery__c</fieldNames>
         <fieldNames>NextStep</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <info>&lt;p&gt;The customer accepted the quote. For a supply agreement, press Create Contract, then create one order per shipment from the contract&amp;#39;s Orders list: the contract shows how much is ordered, shipped and delivered. For a single delivery, create the order from Orders. The deal closes as Won by itself once everything is delivered.&lt;/p&gt;</info>
+        <info>&lt;p&gt;The customer accepted the synced quote. A one-off order quote created its order. A supply contract quote created the contract: create each shipment with New Shipment in the Contract and Orders panel, and the contract shows how much is ordered, shipped and delivered. Mark as Delivered stands in for the order system. The deal closes as Won by itself once every order is delivered.&lt;/p&gt;</info>
         <picklistValueName>Awaiting Delivery</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -30,7 +30,7 @@
         <fieldNames>Quote_Transportation_Needed__c</fieldNames>
         <fieldNames>Quote_Transportation_Calculation__c</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <info>&lt;p&gt;Build the proposal on a Quote, with New under Products &amp;amp; Quotes: products, quantities and whether the customer needs transportation. Negotiate price, payment terms and delivery on the quote, and press Start Sync so the deal takes its products and value. Move on once the customer accepts.&lt;/p&gt;</info>
+        <info>&lt;p&gt;Build the proposal on a Quote, with New under Products &amp;amp; Quotes: products, quantities and whether the customer needs transportation. Negotiate price, payment terms and delivery on the quote, and press Start Sync so the deal takes its products and value. A quote of EUR 500,000 or more, or with a discount above 5%, needs approval first. Setting the synced quote to Accepted creates the order or contract and moves the deal on.&lt;/p&gt;</info>
         <picklistValueName>Proposal/Quote</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- One-off order: accepting the quote creates the order. Supply contract: accepting it creates the contract, and each shipment is then a call-off order. --></help>
+    <label><!-- Order Type --></label>
+    <name>Order_Type__c</name>
+    <picklistValues>
+        <masterLabel>One-off order</masterLabel>
+        <translation><!-- One-off order --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Supply contract</masterLabel>
+        <translation><!-- Supply contract --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

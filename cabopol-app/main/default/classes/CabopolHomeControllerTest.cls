@@ -20,9 +20,9 @@ private class CabopolHomeControllerTest {
         PricebookEntry entry = new PricebookEntry(Pricebook2Id=bookId, Product2Id=product.Id, CurrencyIsoCode='EUR', UnitPrice=25, IsActive=true);
         insert entry;
         List<Order> orders = new List<Order>{
-            new Order(AccountId=customer.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR'),
-            new Order(AccountId=customer.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR'),
-            new Order(AccountId=other.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR')
+            new Order(AccountId=customer.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR', Order_Source__c='Integration'),
+            new Order(AccountId=customer.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR', Order_Source__c='Integration'),
+            new Order(AccountId=other.Id, EffectiveDate=today, Status='Draft', Pricebook2Id=bookId, CurrencyIsoCode='EUR', Order_Source__c='Integration')
         };
         insert orders;
         List<OrderItem> lines = new List<OrderItem>();

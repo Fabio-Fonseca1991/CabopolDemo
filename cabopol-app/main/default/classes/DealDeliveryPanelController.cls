@@ -6,6 +6,7 @@
 public with sharing class DealDeliveryPanelController {
     private static final String AWAITING_DELIVERY = 'Awaiting Delivery';
     private static final String DRAFT = 'Draft';
+    private static final String SOURCE_SHIPMENT = 'Shipment';
     private static final Integer MAX_ORDERS = 50;
 
     /**
@@ -83,8 +84,13 @@ public with sharing class DealDeliveryPanelController {
             if (contractStart != null && shipDate < contractStart) {
                 throw userError('The shipping date can\'t be before the contract starts.');
             }
+            if (deal.SyncedQuoteId == null) {
+                throw userError('This opportunity has no synced quote. Every order comes from an accepted quote, so sync it first.');
+            }
+            // A call-off carries the accepted quote it comes from (validation rule Order_From_Quote).
             Order placed = new Order(AccountId = deal.AccountId, OpportunityId = deal.Id, ContractId = deal.ContractId, EffectiveDate = shipDate, Status = DRAFT,
-                Pricebook2Id = deal.Pricebook2Id, CurrencyIsoCode = deal.CurrencyIsoCode, Description = 'Shipment created from the opportunity.');
+                Pricebook2Id = deal.Pricebook2Id, CurrencyIsoCode = deal.CurrencyIsoCode, Description = 'Shipment created from the opportunity.',
+                Quote__c = deal.SyncedQuoteId, Order_Source__c = SOURCE_SHIPMENT);
             Database.insert(placed, AccessLevel.USER_MODE);
             Database.insert(new OrderItem(OrderId = placed.Id, PricebookEntryId = getEntryId(deal, productId), Quantity = tons * ContractDeliveryService.KG_PER_TON, UnitPrice = getUnitPrice(deal, productId)), AccessLevel.USER_MODE);
             Order saved = [SELECT OrderNumber, Contract_Warning__c FROM Order WHERE Id = :placed.Id WITH USER_MODE];
@@ -113,7 +119,7 @@ public with sharing class DealDeliveryPanelController {
 
     private static Opportunity getDeal(Id dealId) {
         return [
-            SELECT Id, AccountId, StageName, IsClosed, ContractId, Pricebook2Id, CurrencyIsoCode,
+            SELECT Id, AccountId, StageName, IsClosed, ContractId, Pricebook2Id, CurrencyIsoCode, SyncedQuoteId,
                 (SELECT Product2Id, Product2.Name, Quantity, UnitPrice FROM OpportunityLineItems WHERE Product2.QuantityUnitOfMeasure = :ContractDeliveryService.WEIGHT_UNIT AND Product2.ProductCode != :ContractDeliveryService.TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
             FROM Opportunity
             WHERE Id = :dealId

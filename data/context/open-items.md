@@ -8,7 +8,6 @@ As of 2026-11-09. Most urgent first within each group. The org's trial ends on *
 - **Should sync start by itself** when a quote is Accepted? It is a manual Start Sync today.
 - **"Schedule New Visit"** is still an option under Recommended Follow-up. It implies an earlier visit, so "Schedule Visit" may read better.
 - **Payment status ideas not chosen:** a grace period before a customer turns red, and a credit limit indicator.
-- **The Awaiting Delivery guidance on the Path** still says to create orders from the contract's Orders list. It could mention New Shipment on the deal's panel instead. Not changed, because the guidance wasn't part of the request.
 
 ## To confirm with people who know Cabopol
 
@@ -36,10 +35,15 @@ As of 2026-11-09. Most urgent first within each group. The org's trial ends on *
 
 ## In progress by teammates
 
-- **AI account summary.** It is deployed and switched on, and the repository holds a snapshot. On 2026-11-07 no demo customer had a summary yet: 9 showed Error from runs on 2026-11-06 and 6 had never run. A refresh for Fios do Vouga Demo, requested on 2026-11-07 after the contract rebuild, also ended in Error, so the other 14 weren't requested. Its owner needs to look at why it fails. See [current-state.md](current-state.md)
+- **AI account summary.** Fixed on 2026-11-09 (application name); all 15 demo customers show a summary. Its owner should know about the one-line change in `CabopolAISummaryJob`. Both teammates should also know their test orders now carry Order Source = Integration (`CabopolAISummaryTest`, `CabopolHomeControllerTest`), because new Cabopol orders need a quote
 - **Home page and country reports.** Today's Tasks and Today's Events on the page show SDO sample records
 
 ## Not tested or not confirmed
+
+- **The approval in a real browser:** Bill South submits, the approving teammate approves from Approval History or Items to Approve. It was tested in Apex with the real approval process and on real data in a rolled-back transaction, not pressed on screen. Nobody has logged in as Bill yet
+- **Bill South's view of the demo:** his tasks, reports, home page and Draft with AI. Tasks are private and stay with their owners; Einstein email permissions weren't given
+- **Accepting a quote on screen**, for both a one-off order and a supply contract
+- **Supply contract quotes with a contract already on the deal** are refused (one contract per deal)
 
 - **Generate PDF pressed on screen.** The button shows and the PDF was generated through the same action by script; the window wasn't pressed in a real browser. The PDF shows the deal owner's login email as the sales contact, so check you're happy with which email appears
 - **The deal's Contract and Orders panel in a real browser.** New Shipment and Mark as Delivered worked on the real data in a headless browser, and the test order was removed afterwards. No one has pressed them in a real browser yet, and the panel hasn't been viewed in light mode or on a phone

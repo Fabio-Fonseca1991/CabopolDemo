@@ -95,6 +95,36 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | The MAD demo order was split: R-Sofiprime 12 t stays on the contract (8 t over), Sofiprime TEC 4 t became its own order outside it | The project owner's choice. Mixing a material not in the contract into a contract order made the contract list it and report "over by 12 t" |
 | Contract warnings go only on the order that goes over, counting orders in date order | With every order of the material warned, delivered orders that fitted the contract showed a warning, which is wrong and confusing in the panel |
 
+## Quote approval
+
+| Decision | Why |
+| --- | --- |
+| Approval at EUR 500,000 or more, or a discount above 5% | The project owner's rule |
+| The total is converted to EUR before comparing | Quotes are also in RSD and MAD; the limit is in EUR |
+| The submitter's manager approves, and the sales rep's manager is the approving teammate | The project owner named the approver and the rep. Naming the approver in the approval process would put a username in the repository, which the project rules forbid; the manager field keeps it in the org. No queue, as the project owner said |
+| Classic approval process, not Flow approvals | Suggested by the research and approved: it deploys as one file, can be tested in Apex, and matches the SDO's existing quote approval |
+| Validation rules and page visibility do the blocking, not the record lock | Administrators can edit locked records, and almost every demo user is one |
+| An approval counts only for the total and discount it approved | So a quote can't be approved small and then grown |
+| The new approval runs before the SDO's Quote Discount Approval | Only the first matching process runs. Moving the SDO process to second place was approved with the research recommendations |
+| A Path on quote Status, with guidance per status | The project owner asked for a stage bar on quotes, in the same style as the deal's Path |
+
+## Orders from quotes
+
+| Decision | Why |
+| --- | --- |
+| Every order traces back to an accepted quote, but a supply contract's shipments are call-offs, not new quotes | The project owner wants every order to come through quotes. The research found no supplier or ERP that issues a quote per call-off, so a supply quote creates the contract and its call-offs carry that quote |
+| Accepting the synced quote creates the order or contract, and only the synced quote can be accepted | The deal mirrors the synced quote, so they can't disagree |
+| Orders are created as Draft, never Activated | Activation fires the SDO's RC_ asset and billing flows |
+| A validation rule requires a quote on new Cabopol orders, with an Integration exemption | The project owner's rule, while orders from the real order system still have a way in |
+| The deal moves to Awaiting Delivery when its quote is accepted | The Path already says to move on once the customer accepts |
+
+## Demo users
+
+| Decision | Why |
+| --- | --- |
+| Bill South, an SDO-Sales user, is the demo sales rep | The project owner's choice |
+| A permission set, a public group and a criteria sharing rule give him the demo | Opportunities are Private in this org; the group keeps membership out of the metadata |
+
 ## Quote PDF
 
 | Decision | Why |

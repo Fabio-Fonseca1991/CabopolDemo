@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Only_By_Process</fullName>
+    <active>true</active>
+    <description>Approval Granted is set only by the approval process. Its field updates are not checked by validation rules, so this only stops a manual tick.</description>
+    <errorConditionFormula>AND(Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;, ISCHANGED(Approval_Granted__c), Approval_Granted__c)</errorConditionFormula>
+    <errorDisplayField>Approval_Granted__c</errorDisplayField>
+    <errorMessage>Approval is given through Submit for Approval, not by ticking Approval Granted.</errorMessage>
+</ValidationRule>

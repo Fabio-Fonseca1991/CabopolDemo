@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Non-admin demo users, such as the sales rep, who need to see and edit the Cabopol deals. Members are added in the org.</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>Cabopol Demo Team</name>
+</Group>

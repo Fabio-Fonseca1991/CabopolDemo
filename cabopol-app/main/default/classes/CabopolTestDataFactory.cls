@@ -99,10 +99,27 @@ public class CabopolTestDataFactory {
      * @param contractId Contract the order is placed against, or null.
      * @param dealId Deal the order belongs to, or null.
      * @param startDate Order start date.
-     * @return An unsaved Draft order with no price book, so it is filled from its deal on insert.
+     * @return An unsaved Draft order with no price book, so it is filled from its deal on insert. Marked as sent
+     * by the order system, so it needs no quote (validation rule Order_From_Quote).
      */
     public static Order buildOrder(Id customerId, Id contractId, Id dealId, Date startDate) {
-        return new Order(AccountId = customerId, ContractId = contractId, OpportunityId = dealId, EffectiveDate = startDate, Status = 'Draft');
+        return new Order(AccountId = customerId, ContractId = contractId, OpportunityId = dealId, EffectiveDate = startDate, Status = 'Draft', Order_Source__c = 'Integration');
+    }
+
+    /**
+     * @param deal A deal with products, on the standard price book.
+     * @return An inserted quote with the same lines, synced to the deal, so the deal follows it as in the demo.
+     */
+    public static Quote createSyncedQuote(Opportunity deal) {
+        Quote quoted = new Quote(Name = 'Synced Test Quote', OpportunityId = deal.Id, Pricebook2Id = Test.getStandardPricebookId());
+        insert quoted;
+        List<QuoteLineItem> lines = new List<QuoteLineItem>();
+        for (OpportunityLineItem dealLine : [SELECT PricebookEntryId, Quantity, UnitPrice FROM OpportunityLineItem WHERE OpportunityId = :deal.Id]) {
+            lines.add(new QuoteLineItem(QuoteId = quoted.Id, PricebookEntryId = dealLine.PricebookEntryId, Quantity = dealLine.Quantity, UnitPrice = dealLine.UnitPrice));
+        }
+        insert lines;
+        update new Opportunity(Id = deal.Id, SyncedQuoteId = quoted.Id);
+        return quoted;
     }
 
     /**

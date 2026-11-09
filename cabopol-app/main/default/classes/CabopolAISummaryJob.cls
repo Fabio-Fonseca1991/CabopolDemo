@@ -67,7 +67,8 @@ public without sharing class CabopolAISummaryJob implements Queueable, Database.
         ConnectApi.WrappedValue wrapped = new ConnectApi.WrappedValue(); wrapped.value=grounding;
         input.inputParams = new Map<String,ConnectApi.WrappedValue>{'Input:Context'=>wrapped};
         input.additionalConfig = new ConnectApi.EinsteinLlmAdditionalConfigInput();
-        input.additionalConfig.applicationName='CabopolAccountSummary';
+        // Must be an AI application Salesforce has registered; a custom name is rejected ("Application Name is a required field").
+        input.additionalConfig.applicationName='PromptTemplateGenerationsInvocable';
         ConnectApi.EinsteinPromptTemplateGenerationsRepresentation result = ConnectApi.EinsteinLLM.generateMessagesForPromptTemplate('Cabopol_Account_AI_Summary',input);
         if (result.generations == null || result.generations.isEmpty()) throw new SummaryException('No generation returned');
         return result.generations[0].text;

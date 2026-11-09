@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Set by the approval. It can&apos;t be ticked by hand. --></help>
+    <label><!-- Approval Granted --></label>
+    <name>Approval_Granted__c</name>
+</CustomFieldTranslation>

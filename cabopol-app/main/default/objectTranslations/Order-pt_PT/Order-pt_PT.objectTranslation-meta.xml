@@ -13,4 +13,8 @@
         <label><!-- Mark as Delivered --></label>
         <name>Cabopol_Mark_Delivered</name>
     </quickActions>
+    <validationRules>
+        <errorMessage><!-- Cabopol orders are created by accepting a quote, or with New Shipment on the opportunity. Orders from the order system are marked Order Source = Integration. --></errorMessage>
+        <name>Order_From_Quote</name>
+    </validationRules>
 </CustomObjectTranslation>

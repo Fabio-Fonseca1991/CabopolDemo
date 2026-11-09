@@ -13,4 +13,24 @@
         <label><!-- Generate PDF --></label>
         <name>Cabopol_Generate_PDF</name>
     </quickActions>
+    <validationRules>
+        <errorMessage><!-- Press Start Sync on this quote before you accept it. The opportunity and its order follow the synced quote. --></errorMessage>
+        <name>Accept_Only_Synced_Quote</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Approval is given through Submit for Approval, not by ticking Approval Granted. --></errorMessage>
+        <name>Approval_Only_By_Process</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This quote needs approval first, because it is EUR 500,000 or more or its discount is above 5%. Press Submit for Approval. --></errorMessage>
+        <name>Approve_Before_Presenting</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This quote already created its order or contract, so it stays Accepted. Make a new quote for any change. --></errorMessage>
+        <name>Keep_Accepted_Once_Converted</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- A supply contract quote needs a Contract Start Date and a Contract Term before it is accepted. --></errorMessage>
+        <name>Supply_Contract_Needs_Dates</name>
+    </validationRules>
 </CustomObjectTranslation>

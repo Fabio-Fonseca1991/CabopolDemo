@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approve_Before_Presenting</fullName>
+    <active>true</active>
+    <description>A Cabopol quote that needs approval (EUR 500,000 or more, or a discount above the maximum) can&apos;t be set to Approved, Presented or Accepted until the approval process approves it as it is now.</description>
+    <errorConditionFormula>AND(
+    Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;,
+    ISCHANGED(Status),
+    OR(ISPICKVAL(Status, &quot;Approved&quot;), ISPICKVAL(Status, &quot;Presented&quot;), ISPICKVAL(Status, &quot;Accepted&quot;)),
+    Requires_Approval__c,
+    NOT(Approval_Valid__c)
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>This quote needs approval first, because it is EUR 500,000 or more or its discount is above 5%. Press Submit for Approval.</errorMessage>
+</ValidationRule>

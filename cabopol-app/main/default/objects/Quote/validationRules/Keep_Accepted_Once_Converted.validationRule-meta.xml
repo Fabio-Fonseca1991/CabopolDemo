@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Keep_Accepted_Once_Converted</fullName>
+    <active>true</active>
+    <description>Once accepting the quote has created its order or contract, the quote stays Accepted, so a second order can&apos;t be created by accepting it again.</description>
+    <errorConditionFormula>AND(Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;, ISCHANGED(Status), TEXT(PRIORVALUE(Status)) = &quot;Accepted&quot;, Converted__c)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>This quote already created its order or contract, so it stays Accepted. Make a new quote for any change.</errorMessage>
+</ValidationRule>

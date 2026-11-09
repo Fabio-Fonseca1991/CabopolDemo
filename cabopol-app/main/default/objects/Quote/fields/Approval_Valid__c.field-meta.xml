@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Valid__c</fullName>
+    <description>Ticked while an approval covers the quote as it is now: approval granted, and the total in EUR and the discount unchanged since.</description>
+    <formula>AND(Approval_Granted__c, ROUND(BLANKVALUE(Approved_Total_EUR__c, -1), 2) = ROUND(Total_EUR__c, 2), ROUND(BLANKVALUE(Approved_Discount__c, 0), 4) = ROUND(BLANKVALUE(Discount, 0), 4))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Ticked while the approval still matches the quote&apos;s total and discount.</inlineHelpText>
+    <label>Approval Valid</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

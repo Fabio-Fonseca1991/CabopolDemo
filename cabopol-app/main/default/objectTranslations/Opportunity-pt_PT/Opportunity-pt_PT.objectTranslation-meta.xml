@@ -29,4 +29,8 @@
         <label><!-- Cabopol Deal --></label>
         <name>Negocio_Cabopol</name>
     </recordTypes>
+    <validationRules>
+        <errorMessage><!-- This opportunity still has orders that aren&apos;t Delivered. Deliver them, or delete the ones that won&apos;t ship, before you close it. --></errorMessage>
+        <name>Close_Only_Without_Open_Orders</name>
+    </validationRules>
 </CustomObjectTranslation>

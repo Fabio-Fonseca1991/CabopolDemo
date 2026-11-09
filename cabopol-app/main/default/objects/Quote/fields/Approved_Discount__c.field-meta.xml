@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Discount__c</fullName>
+    <description>The discount when the quote was approved, stored by the approval process. If the discount changes afterwards, the approval no longer counts.</description>
+    <inlineHelpText>The discount that was approved. A different discount needs approval again.</inlineHelpText>
+    <label>Approved Discount</label>
+    <precision>7</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

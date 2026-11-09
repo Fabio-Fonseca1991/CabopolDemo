@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Close_Only_Without_Open_Orders</fullName>
     <active>true</active>
-    <description>A Cabopol opportunity can't be closed, as Won or Lost, while any of its orders is not Delivered. Open Orders is kept current by the order trigger. Only checked when the stage changes, so closed deals can still be updated.</description>
+    <description>A Cabopol opportunity can&apos;t be closed, as Won or Lost, while any of its orders is not Delivered. Open Orders is kept current by the order trigger. Only checked when the stage changes, so closed deals can still be updated.</description>
     <errorConditionFormula>AND(
     RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;,
     IsClosed,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Granted__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked only by the approval process Cabopol_Quote_Approval on final approval, and cleared on rejection. A validation rule stops it being ticked by hand.</description>
+    <inlineHelpText>Set by the approval. It can&apos;t be ticked by hand.</inlineHelpText>
+    <label>Approval Granted</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

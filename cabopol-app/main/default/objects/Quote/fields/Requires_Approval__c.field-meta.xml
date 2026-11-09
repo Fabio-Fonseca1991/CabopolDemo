@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requires_Approval__c</fullName>
+    <description>Ticked when the quote needs approval: its total in EUR is 500,000 or more, or its discount is above 5%. Keep these limits equal to the Cabopol Quote Approval Default record, which the Apex reads. Read by the approval process Cabopol_Quote_Approval.</description>
+    <formula>OR(Total_EUR__c &gt;= 500000, BLANKVALUE(Discount, 0) &gt; 0.05)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Quotes of EUR 500,000 or more, or with a discount above 5%, need approval before they are presented or accepted.</inlineHelpText>
+    <label>Requires Approval</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

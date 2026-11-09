@@ -21,6 +21,7 @@ private class DealDeliveryPanelControllerTest {
 
     private static Opportunity awaitingDeal(Decimal kgOfA) {
         Opportunity deal = CabopolTestDataFactory.createCabopolDeal(customerId(), 'EUR', new Map<Id, Decimal>{ entry(COMPOUND_A).Id => kgOfA });
+        CabopolTestDataFactory.createSyncedQuote(deal);
         update new Opportunity(Id = deal.Id, StageName = 'Awaiting Delivery');
         return deal;
     }
@@ -180,15 +181,31 @@ private class DealDeliveryPanelControllerTest {
     }
 
     @isTest
+    static void shouldRefuseShipment_WhenNoQuoteIsSynced() {
+        Opportunity deal = CabopolTestDataFactory.createCabopolDeal(customerId(), 'EUR', new Map<Id, Decimal>{ entry(COMPOUND_A).Id => 5000 });
+        update new Opportunity(Id = deal.Id, StageName = 'Awaiting Delivery');
+        Test.startTest();
+        try {
+            DealDeliveryPanelController.createShipment(deal.Id, entry(COMPOUND_A).Product2Id, 1, Date.today());
+            Assert.fail('Expected the shipment to be refused');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('no synced quote'), 'The message should explain it');
+        }
+        Test.stopTest();
+    }
+
+    @isTest
     static void shouldCreateDraftOrder_WhenShipmentCreated() {
         Opportunity deal = awaitingDeal(20000);
         Id contractId = ContractSetupService.createFromDeal(deal.Id, Date.today().addDays(-10), 12);
         Test.startTest();
         DealDeliveryPanelController.ActionResult result = DealDeliveryPanelController.createShipment(deal.Id, entry(COMPOUND_A).Product2Id, 7.5, Date.today());
         Test.stopTest();
-        Order created = [SELECT Status, ContractId, EffectiveDate, (SELECT Quantity, UnitPrice FROM OrderItems) FROM Order WHERE OpportunityId = :deal.Id];
+        Order created = [SELECT Status, ContractId, EffectiveDate, Quote__c, Order_Source__c, Opportunity.SyncedQuoteId, (SELECT Quantity, UnitPrice FROM OrderItems) FROM Order WHERE OpportunityId = :deal.Id];
         Assert.areEqual('Draft', created.Status, 'A new shipment starts as Draft');
         Assert.areEqual(contractId, created.ContractId, 'It counts against the contract');
+        Assert.areEqual(created.Opportunity.SyncedQuoteId, created.Quote__c, 'A call-off carries the accepted quote');
+        Assert.areEqual('Shipment', created.Order_Source__c, 'It is marked as a shipment');
         Assert.areEqual(7500, created.OrderItems[0].Quantity, 'Tons become kg');
         Assert.areEqual(2, created.OrderItems[0].UnitPrice, 'The deal price is used');
         Assert.isTrue(result.message.contains('7.5 t'), 'The message should give the tons');

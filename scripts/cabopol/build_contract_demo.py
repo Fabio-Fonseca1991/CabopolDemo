@@ -145,10 +145,12 @@ for plan in LIVE:
             # Created without deal or contract, then linked to the deal: an order created on a contract deal takes the contract.
             order_id = insert("Order", [{"AccountId": deal["AccountId"], "EffectiveDate": start, "Status": "Draft", "Pricebook2Id": deal["Pricebook2Id"],
                                          "CurrencyIsoCode": deal["CurrencyIsoCode"], "Description": "Fictitious demo order, outside the contract.",
-                                         "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
+                                         "Order_Source__c": "Integration", "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
             update("Order", [{"id": order_id, "OpportunityId": deal["Id"]}])
         else:
+            # A call-off: it carries the accepted, synced quote, as New Shipment does (validation rule Order_From_Quote).
             order_id = insert("Order", [{"AccountId": deal["AccountId"], "ContractId": contract_id, "EffectiveDate": start, "Status": "Draft",
+                                         "Quote__c": quote["Id"], "Order_Source__c": "Shipment",
                                          "Description": "Fictitious demo order, placed against the contract.", "External_ID__c": f"{TAG}-ORD-{plan['deal']}-K{number}"}])[0]
         remember("Order", [order_id])
         item_ids = insert("OrderItem", [{"OrderId": order_id, "PricebookEntryId": entries[p]["Id"], "Quantity": kg, "UnitPrice": entries[p]["UnitPrice"]}

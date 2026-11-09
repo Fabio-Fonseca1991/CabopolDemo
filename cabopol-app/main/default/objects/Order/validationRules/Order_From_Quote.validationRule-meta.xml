@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_From_Quote</fullName>
+    <active>true</active>
+    <description>Every new Cabopol order comes from an accepted quote: a one-off order created by accepting the quote, or a call-off created with New Shipment, which carries the deal&apos;s synced quote. Orders sent by the order system are marked Order Source = Integration.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    OR(Account.RecordType.DeveloperName = &quot;Cliente_Cabopol&quot;, Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;),
+    ISBLANK(Quote__c),
+    NOT(ISPICKVAL(Order_Source__c, &quot;Integration&quot;))
+)</errorConditionFormula>
+    <errorMessage>Cabopol orders are created by accepting a quote, or with New Shipment on the opportunity. Orders from the order system are marked Order Source = Integration.</errorMessage>
+</ValidationRule>

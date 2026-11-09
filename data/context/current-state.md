@@ -8,7 +8,7 @@ A Salesforce sales demo for Cabopol, a B2B maker of polymer compounds with plant
 
 The org is an SDO: a large generic demo org, on Enterprise Edition, whose **trial ends on 2026-12-05**. Most of its 17,313 components have nothing to do with Cabopol, and they were all left in place. All new work is in `cabopol-app/`. New pages only appear in the Cabopol app.
 
-The demo runs in English, and only administrators use it. API names of the older objects and fields, and their picklist values, stay in Portuguese, such as `Fatura__c`, because reports, scripts and data depend on them. Newer fields have English API names.
+The demo runs in English. Everyone uses an administrator login except the demo sales rep (see Demo users). API names of the older objects and fields, and their picklist values, stay in Portuguese, such as `Fatura__c`, because reports, scripts and data depend on them. Newer fields have English API names.
 
 All customers, deals, orders, invoices and prices are fictitious. Product names come from Cabopol's public website, which publishes no prices, grades or data sheets.
 
@@ -18,7 +18,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | --- | --- |
 | `cabopol-app/` | The metadata that gets deployed |
 | `scripts/cabopol/` | Demo data load and removal, the contract deals (`build_contract_demo.py`), verification, and an old metadata generator |
-| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,456 records) and a demo Excel quote |
+| `data/cabopol-demo/` | The list of loaded demo records (`manifest.json`, 1,462 records) and a demo Excel quote |
 | `data/context/` | These files |
 | `analysis/` | Read-only org inventory, dependencies and screenshots, from before the demo data |
 | `force-app/` | Local reference copy of the whole org. Not in Git, not in `packageDirectories`, **never deploy it** |
@@ -113,6 +113,32 @@ The triggers are `CabopolQuoteTrigger` and `CabopolQuoteLineItemTrigger`. Rates 
 
 **Only one demo uses this:** `Quote R-Sofiprime - Demo`, synced to its deal for Componentes Rías Demo in Vigo. Both show EUR 24,549.14, of which EUR 549.14 is transportation. No other quote or deal has an answer. On any other deal the two formula fields are blank.
 
+## Quotes: approval, and the orders they create
+
+Research behind these choices: `reports/Quote to order and contract.md`.
+
+### Approval
+
+A Cabopol quote needs approval when its total in EUR is **500,000 or more**, or its **discount is above 5%**.
+
+- **The figures:** `Total_EUR__c` converts the total at the org's currency rates, so RSD and MAD quotes meet the same limit (about RSD 58.8 million or MAD 5.3 million). `Requires_Approval__c` holds the rule, and `Approval_Status__c` shows Not needed, Required or Approved. The limits are in the `Default` record of `Cabopol_Quote_Approval__mdt`, which the Apex reads; the formula has the same two numbers written in (see [org-change-rules.md](org-change-rules.md)).
+- **Needs Review by itself:** `QuoteApprovalService` moves a Draft, Approved or Presented quote to **Needs Review** when it crosses a limit without a valid approval, and back to Draft when it no longer needs one.
+- **The approval:** the classic approval process `Cabopol_Quote_Approval` (Submit for Approval on the quote) sends the request to the **submitter's manager**. The demo sales rep's manager is the approving teammate, set on the user in the org, so no username sits in the metadata. Submitting sets In Review; approving sets Approved, ticks `Approval_Granted__c` and stores the approved total and discount; rejecting sets Rejected. An approval only counts while the total and discount stay as approved (`Approval_Valid__c`); any change needs a new one. It runs before the SDO's `Quote Discount Approval`, which was moved to second place.
+- **What waits for approval:** validation rules stop a quote that needs approval from being set to Approved, Presented or Accepted, and stop Approval Granted being ticked by hand. On the page, Generate PDF and Start Sync only show once approval is not needed or granted. Every demo user is an administrator except the sales rep, so the rules, not the record lock, do the blocking; the process doesn't lock the record after approval.
+- **The stage bar:** a Path on quote Status (`Cabopol_Quote`), with key fields and guidance for each status, and Approval History on the right of the page.
+
+### Orders come from quotes
+
+- **Accepting the synced quote** creates what it sold (`QuoteOrderService`, from `CabopolQuoteTrigger`). Only the synced quote can be accepted (`Accept_Only_Synced_Quote`).
+  - **One-off order** (`Order_Type__c`, the default): a Draft order with the quote's products at their net prices, linked to the quote (`Order.Quote__c`) and to the quote's or the deal's contract, starting on the Requested Delivery Date (today if blank). A date outside the contract is refused with a message.
+  - **Supply contract:** a Draft contract from the quote's Contract Start Date and Term, through the same code as Create Contract. Its shipments are then call-offs created with New Shipment, which carry the synced quote.
+  - The quote is ticked `Converted__c` and stays Accepted (`Keep_Accepted_Once_Converted`); the deal moves to Awaiting Delivery. Orders are never Activated.
+- **No order without a quote:** the validation rule `Order_From_Quote` refuses a new order on a Cabopol customer or deal without a quote, unless `Order_Source__c` is Integration, which stands for the order system. Order Source is Quote, Shipment or Integration. On the demo data the 9 call-offs on the live contracts are Shipment and carry their deal's synced quote; the other 124 orders are Integration.
+
+## Demo users
+
+Every login is a System Administrator except **Bill South**, an SDO user on the SDO-Sales profile who plays the sales rep. He has the `Cabopol Demo` permission set (objects, fields, Run Flows and the Cabopol classes), is in the public group **Cabopol Demo Team**, which the sharing rule `Cabopol_Deals_To_Demo_Team` gives edit access to every Cabopol deal (opportunities are Private here; quotes follow their deal), and his manager is the approving teammate. His display currency is EUR.
+
 ## Payment status
 
 The Customer 360 highlight panel shows **Payment Status** (a coloured dot and a label) and **Open Amount**, read from the account statement. `Conta_CorrenteTrigger` and `AccountPaymentStatusService` keep the underlying fields current.
@@ -129,9 +155,9 @@ There are also the list views **Customers by Payment Status** and **Overdue Cust
 
 The `Days_Overdue__c` field still exists and feeds those list views and that report, but the team took it off the panel on purpose.
 
-## AI account summary: in progress, by a teammate
+## AI account summary: built by a teammate
 
-A teammate is building this. It was deployed to the org on 2026-11-06 and is **switched on** (it was off for about an hour on 2026-11-07 while the contract data was rebuilt), through the `Default` record of `Cabopol_AI_Summary_Config__mdt`.
+A teammate built this. It was deployed to the org on 2026-11-06 and is **switched on**, through the `Default` record of `Cabopol_AI_Summary_Config__mdt`. Until 2026-11-09 every run ended in Error, because the job called the prompt template with an application name Salesforce doesn't register. That one line now uses `PromptTemplateGenerationsInvocable`, at the project owner's request, and all 15 demo customers have a summary (status Updated) on the Summary tab.
 
 It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the related objects, 4 `AI_*` fields on Account, a prompt template `Cabopol_Account_AI_Summary`, and an AI Summary section on Customer 360. When a related record changes, it queues a new summary for that customer. The repository holds a snapshot of this work. Leave it to its owner, and see the data-change warning in [org-change-rules.md](org-change-rules.md).
 
@@ -144,7 +170,7 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Deals | 192 demo deals, plus 1 made by a teammate that is not in the manifest |
 | Orders | 133: 124 Delivered, 1 Shipped, 2 In Transportation and 6 Draft. 9 belong to the live contracts, and 1 sits on the MAD contract deal outside its contract. Every shipped order has a Shipped Date and every delivered one a Delivered Date: on the demo data, shipped is the order date plus 1 day and delivered is shipped plus 2 |
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
-| Quotes | 20 |
+| Quotes | 22: the 20 first ones, plus two 2027 volume quotes around the approval limit: MAD 5,446,560 (about EUR 514,400, Needs Review) and EUR 471,705 (no approval needed) |
 | Contracts | 6, with 9 contract lines |
 
 Cabopol deals by stage: Qualification 8, Samples & Approval 3, Proposal/Quote 17, Awaiting Delivery 3, Closed Won 120, Closed Lost 42.
@@ -153,7 +179,7 @@ Each customer also has 2 contacts, account statement entries, 1 case and tasks. 
 
 ## Tests
 
-The last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Tests for orders outside the contract, pending tons and the price note were added afterwards; the panel and contract classes then gave 56 of 56, with 95-99% coverage on the panel, contract and contract setup classes. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+On 2026-11-09 the full run of the nine Cabopol test classes (adding `QuoteOrderServiceTest` and `QuoteApprovalServiceTest` to the seven below) gave 157 of 157. Before that, after the quote approval and orders from quotes, the five affected classes (`QuoteOrderServiceTest`, `QuoteApprovalServiceTest`, `DealDeliveryPanelControllerTest`, `ContractDeliveryServiceTest`, `QuoteTransportationServiceTest`) gave 113 of 113, with 92-100% coverage on the new quote classes and trigger. The approval test submits as a rep and approves as the rep's manager through the real approval process. Earlier, the last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Tests for orders outside the contract, pending tons and the price note were added afterwards; the panel and contract classes then gave 56 of 56, with 95-99% coverage on the panel, contract and contract setup classes. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
 
 The panel was used on the real demo data in a headless browser: New Shipment created a 1 t draft order on the EUR contract, and Mark as Delivered on it moved the contract from 70 to 71 t ordered, 50 to 51 t shipped and 35 to 36 t delivered, and filled both dates. That order was then deleted, and the contract went back to 70, 50 and 35 t with the deal still at Awaiting Delivery.
 

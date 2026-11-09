@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Supply_Contract_Needs_Dates</fullName>
+    <active>true</active>
+    <description>A supply contract quote needs the contract start date and term before it is accepted, because accepting it creates the contract.</description>
+    <errorConditionFormula>AND(
+    Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;,
+    ISCHANGED(Status),
+    ISPICKVAL(Status, &quot;Accepted&quot;),
+    ISPICKVAL(Order_Type__c, &quot;Supply contract&quot;),
+    OR(ISBLANK(Contract_Start_Date__c), ISBLANK(Contract_Term_Months__c))
+)</errorConditionFormula>
+    <errorDisplayField>Contract_Start_Date__c</errorDisplayField>
+    <errorMessage>A supply contract quote needs a Contract Start Date and a Contract Term before it is accepted.</errorMessage>
+</ValidationRule>

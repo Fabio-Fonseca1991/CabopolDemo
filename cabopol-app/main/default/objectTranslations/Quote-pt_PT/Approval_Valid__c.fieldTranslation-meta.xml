@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ticked while the approval still matches the quote&apos;s total and discount. --></help>
+    <label><!-- Approval Valid --></label>
+    <name>Approval_Valid__c</name>
+</CustomFieldTranslation>

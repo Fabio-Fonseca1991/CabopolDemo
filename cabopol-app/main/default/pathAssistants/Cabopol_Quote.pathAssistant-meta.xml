@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Quote</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Cabopol Quote</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Order_Type__c</fieldNames>
+        <fieldNames>Converted__c</fieldNames>
+        <fieldNames>ContractId</fieldNames>
+        <info>&lt;p&gt;Accepted on the synced quote. A one-off order quote creates its order, and a supply contract quote creates the contract, whose shipments are then created with New Shipment on the opportunity. The opportunity moves to Awaiting Delivery.&lt;/p&gt;</info>
+        <picklistValueName>Accepted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Approval_Status__c</fieldNames>
+        <fieldNames>ExpirationDate</fieldNames>
+        <info>&lt;p&gt;Approved for its current total and discount. Generate the PDF and send it to the customer, then move to Presented. Changing the total or the discount needs a new approval.&lt;/p&gt;</info>
+        <picklistValueName>Approved</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;The customer turned the quote down. Note why in Description: price, material or delivery. It helps the next proposal.&lt;/p&gt;</info>
+        <picklistValueName>Denied</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Order_Type__c</fieldNames>
+        <fieldNames>Requested_Delivery_Date__c</fieldNames>
+        <fieldNames>Transportation_Needed__c</fieldNames>
+        <fieldNames>ExpirationDate</fieldNames>
+        <info>&lt;p&gt;Add the products with their quantities in kg and prices, and say whether the customer needs transportation. Choose the Order Type: a one-off order, or a supply contract with its start date and term. A quote of EUR 500,000 or more, or with a discount above 5%, moves to Needs Review by itself.&lt;/p&gt;</info>
+        <picklistValueName>Draft</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Total_EUR__c</fieldNames>
+        <fieldNames>Discount</fieldNames>
+        <fieldNames>Approval_Status__c</fieldNames>
+        <info>&lt;p&gt;Waiting for your manager to approve or reject the quote. The approver answers from the Approval History on this page or from Items to Approve.&lt;/p&gt;</info>
+        <picklistValueName>In Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Total_EUR__c</fieldNames>
+        <fieldNames>Discount</fieldNames>
+        <fieldNames>Approval_Status__c</fieldNames>
+        <info>&lt;p&gt;This quote needs approval because it is EUR 500,000 or more, or its discount is above 5%. Press Submit for Approval. The request goes to your manager.&lt;/p&gt;</info>
+        <picklistValueName>Needs Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ExpirationDate</fieldNames>
+        <fieldNames>IsSyncing</fieldNames>
+        <info>&lt;p&gt;The customer has the quote. Negotiate on the quote itself, and press Start Sync so the opportunity follows it. Move to Accepted once the customer agrees.&lt;/p&gt;</info>
+        <picklistValueName>Presented</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Approval_Status__c</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;The approver rejected the quote. Read the comment in Approval History, adjust prices or discount, and submit it again.&lt;/p&gt;</info>
+        <picklistValueName>Rejected</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

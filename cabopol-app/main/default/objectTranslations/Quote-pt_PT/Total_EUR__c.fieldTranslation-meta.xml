@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The total converted to EUR, so quotes in RSD and MAD are measured against the same approval limit. --></help>
+    <label><!-- Total (EUR) --></label>
+    <name>Total_EUR__c</name>
+</CustomFieldTranslation>

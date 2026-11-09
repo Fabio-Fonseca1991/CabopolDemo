@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Delivery_Date__c</fullName>
+    <description>For a one-off order quote: the order&apos;s start date when the quote is accepted. Today if blank. Must fall within the contract&apos;s dates when the order is placed against a contract.</description>
+    <inlineHelpText>One-off order only: when the customer wants the delivery. It becomes the order&apos;s start date.</inlineHelpText>
+    <label>Requested Delivery Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

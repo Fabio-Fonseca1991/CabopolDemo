@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Cabopol_Deals_To_Demo_Team</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Opportunities are Private in this org. This shares every Cabopol deal, and through it its quotes, with the Cabopol Demo Team so a non-admin sales rep can work the demo.</description>
+        <label>Cabopol deals to the demo team</label>
+        <sharedTo>
+            <group>Cabopol_Demo_Team</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Cabopol Deal</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

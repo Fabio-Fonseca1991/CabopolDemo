@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accept_Only_Synced_Quote</fullName>
+    <active>true</active>
+    <description>Only the quote the deal follows can be accepted, because accepting creates the order or contract from it and the deal mirrors the synced quote.</description>
+    <errorConditionFormula>AND(Opportunity.RecordType.DeveloperName = &quot;Negocio_Cabopol&quot;, ISCHANGED(Status), ISPICKVAL(Status, &quot;Accepted&quot;), NOT(IsSyncing))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Press Start Sync on this quote before you accept it. The opportunity and its order follow the synced quote.</errorMessage>
+</ValidationRule>

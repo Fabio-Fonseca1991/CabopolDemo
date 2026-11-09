@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Converted__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked by QuoteOrderService when accepting the quote has created its order or contract. Stops a second order, and a validation rule then stops the quote leaving Accepted.</description>
+    <inlineHelpText>Ticked once accepting the quote has created its order or contract.</inlineHelpText>
+    <label>Converted</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

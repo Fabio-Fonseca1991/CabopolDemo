@@ -105,7 +105,7 @@ private class CabopolAISummaryTest {
         Opportunity deal=new Opportunity(Name='AI line test deal',AccountId=a.Id,StageName='Qualification',CloseDate=Date.today(),Pricebook2Id=book,CurrencyIsoCode='EUR');insert deal;
         OpportunityLineItem opportunityLine=new OpportunityLineItem(OpportunityId=deal.Id,PricebookEntryId=price.Id,Quantity=10,UnitPrice=10);insert opportunityLine;
         Contract agreement=new Contract(AccountId=a.Id,Status='Draft',StartDate=Date.today(),ContractTerm=12);insert agreement;
-        Order purchase=new Order(AccountId=a.Id,ContractId=agreement.Id,Status='Draft',EffectiveDate=Date.today(),Pricebook2Id=book,CurrencyIsoCode='EUR');insert purchase;
+        Order purchase=new Order(AccountId=a.Id,ContractId=agreement.Id,Status='Draft',EffectiveDate=Date.today(),Pricebook2Id=book,CurrencyIsoCode='EUR',Order_Source__c='Integration');insert purchase;
         OrderItem line=new OrderItem(OrderId=purchase.Id,PricebookEntryId=price.Id,Quantity=5,UnitPrice=10);insert line;
         Fatura__c invoice=new Fatura__c(Cliente__c=a.Id,Encomenda__c=purchase.Id,Valor__c=50,Data_Emissao__c=Date.today(),Data_Vencimento__c=Date.today().addDays(10),CurrencyIsoCode='EUR');insert invoice;
         Conta_Corrente__c entry=new Conta_Corrente__c(Cliente__c=a.Id,Fatura__c=invoice.Id,Tipo_Movimento__c='Debito',Estado__c='Em Aberto',Valor__c=50,Data_Documento__c=Date.today(),Data_Vencimento__c=Date.today().addDays(10),CurrencyIsoCode='EUR');insert entry;

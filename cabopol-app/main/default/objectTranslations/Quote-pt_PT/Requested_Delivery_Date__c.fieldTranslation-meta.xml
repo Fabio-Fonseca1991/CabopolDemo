@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- One-off order only: when the customer wants the delivery. It becomes the order&apos;s start date. --></help>
+    <label><!-- Requested Delivery Date --></label>
+    <name>Requested_Delivery_Date__c</name>
+</CustomFieldTranslation>
