@@ -426,6 +426,9 @@ okeys = list(ORDERS)
 order_ids = dict(zip(okeys, insert("Order", [
     {"AccountId": account_ids[ORDERS[k][0]], "OpportunityId": deal_ids[ORDERS[k][2]] if ORDERS[k][2] else None,
      "EffectiveDate": ORDERS[k][3], "Status": ORDERS[k][4], "Pricebook2Id": book, "CurrencyIsoCode": CONTRACTS[ORDERS[k][1]][1],
+     # Delivered orders shipped a day after the order date and arrived two days later.
+     "Shipped_Date__c": days_after(ORDERS[k][3], 1) if ORDERS[k][4] == "Delivered" else None,
+     "Delivered_Date__c": days_after(ORDERS[k][3], 3) if ORDERS[k][4] == "Delivered" else None,
      "Description": "Fictitious demo order.", "External_ID__c": f"{TAG}-ORD-{k}"} for k in okeys])))
 order_lines, totals = [], {}
 for k in okeys:

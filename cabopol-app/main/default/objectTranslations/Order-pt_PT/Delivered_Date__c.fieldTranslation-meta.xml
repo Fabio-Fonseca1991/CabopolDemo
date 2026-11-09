@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When the order reached the customer. Filled in automatically when the order is Delivered. --></help>
+    <label><!-- Delivered Date --></label>
+    <name>Delivered_Date__c</name>
+</CustomFieldTranslation>

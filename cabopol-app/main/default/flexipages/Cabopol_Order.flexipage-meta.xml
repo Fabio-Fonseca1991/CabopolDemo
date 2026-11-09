@@ -213,6 +213,26 @@
                 <identifier>RecordPricebook2Id_16</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Shipped_Date__c</fieldItem>
+                <identifier>RecordShippedDate_d1</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Delivered_Date__c</fieldItem>
+                <identifier>RecordDeliveredDate_d2</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-col_12</name>
         <type>Facet</type>
     </flexiPageRegions>

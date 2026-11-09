@@ -80,6 +80,13 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | Shipped demo orders on won deals were set to Delivered | A won deal must now be fully delivered. Moving those deals back to Awaiting Delivery would have changed won counts in the home page reports |
 | Tons shown with 1 decimal | 3 decimals read like thousands in the Portuguese number format ("200,000") |
 | A Mark as Delivered button on orders | Orders really come from Cabopol's order system through an integration; the button simulates that system closing an order in the demo |
+| A Contract and Orders panel (LWC) in the deal's right column, in place of Files | The project owner's request, so the demo runs from the deal without opening each order |
+| Files moved to the Products & Quotes tab, and the deal's Orders related list removed | The project owner's choice. The panel lists the same orders with more detail, so the list was a duplicate |
+| Mark as Delivered is the only button on an order card | The project owner chose it over a button that moves the order to its next status. It matches what the integration does: report a delivery |
+| A New Shipment button on the panel, only while the deal is at Awaiting Delivery | The project owner asked for it. Earlier stages have no accepted quote to ship, and a closed deal has nothing left to ship |
+| New Shipment creates a Draft order for one material, at the deal's unit price | One order is one shipment. Draft keeps it out of Shipped until it really leaves, and the deal's price keeps the amount in step with what was sold |
+| Shipped and Delivered dates on the order, filled when the status changes | The project owner asked for shipping dates in the panel. Stamping them from the status needs no extra step in the demo, and a date that is already filled is kept so a real integration can send its own |
+| Contract warnings go only on the order that goes over, counting orders in date order | With every order of the material warned, delivered orders that fitted the contract showed a warning, which is wrong and confusing in the panel |
 
 ## Quote PDF
 

@@ -1,6 +1,6 @@
 # Project context
 
-Everything someone new needs to work on this project safely, whether a person or an AI agent. Facts are as of **2026-11-06**.
+Everything someone new needs to work on this project safely, whether a person or an AI agent. Facts are as of **2026-11-09**.
 
 Nothing in `data/` is deployed. The Salesforce CLI only deploys from `cabopol-app`, the one entry in `packageDirectories` in `sfdx-project.json`.
 

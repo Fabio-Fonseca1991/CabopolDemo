@@ -1,6 +1,6 @@
 # What is still open
 
-As of 2026-11-07. Most urgent first within each group. The org's trial ends on **2026-12-05**.
+As of 2026-11-09. Most urgent first within each group. The org's trial ends on **2026-12-05**.
 
 ## Decisions waiting on the project owner
 
@@ -8,6 +8,7 @@ As of 2026-11-07. Most urgent first within each group. The org's trial ends on *
 - **Should sync start by itself** when a quote is Accepted? It is a manual Start Sync today.
 - **"Schedule New Visit"** is still an option under Recommended Follow-up. It implies an earlier visit, so "Schedule Visit" may read better.
 - **Payment status ideas not chosen:** a grace period before a customer turns red, and a credit limit indicator.
+- **The Awaiting Delivery guidance on the Path** still says to create orders from the contract's Orders list. It could mention New Shipment on the deal's panel instead. Not changed, because the guidance wasn't part of the request.
 
 ## To confirm with people who know Cabopol
 
@@ -40,6 +41,8 @@ As of 2026-11-07. Most urgent first within each group. The org's trial ends on *
 ## Not tested or not confirmed
 
 - **Generate PDF pressed on screen.** The button shows and the PDF was generated through the same action by script; the window wasn't pressed in a real browser. The PDF shows the deal owner's login email as the sales contact, so check you're happy with which email appears
+- **The deal's Contract and Orders panel in a real browser.** New Shipment and Mark as Delivered worked on the real data in a headless browser, and the test order was removed afterwards. No one has pressed them in a real browser yet, and the panel hasn't been viewed in light mode or on a phone
+- **New Shipment for more than one material.** It creates one material per order. An order with two materials, like the MAD draft, is still made from Orders
 - **Create Contract and the contract question in a real browser.** Both were checked on the real data by script in rolled-back transactions, and the pages render, but no one has pressed them on screen. Mark as Delivered opened and answered correctly under automation
 - **The question card after answering.** It hides once the page is reloaded; whether Lightning hides it straight away wasn't checked
 - **Contracts with a different start than their orders.** Salesforce may refuse an order that starts before its contract; Create Contract only moves deal orders that start on or after the contract

@@ -9,6 +9,7 @@ the same code as the Create Contract button, so the triggers fill in the figures
 is skipped, so the script can be run again. New records are added to data/cabopol-demo/manifest.json.
 Turn off the AI account summary first (Cabopol_AI_Summary_Config__mdt, Enabled), or every change queues a summary.
 """
+import datetime
 import json
 import os
 import subprocess
@@ -145,7 +146,11 @@ for plan in LIVE:
                                         for p, kg in kg_by_product.items()])
         remember("OrderItem", item_ids)
         if status != "Draft":
-            update("Order", [{"id": order_id, "Status": status}])
+            # Shipped a day after the order date, delivered two days later, as in load_demo_data.py.
+            dates = {"Shipped_Date__c": str(datetime.date.fromisoformat(start) + datetime.timedelta(days=1))}
+            if status == "Delivered":
+                dates["Delivered_Date__c"] = str(datetime.date.fromisoformat(start) + datetime.timedelta(days=3))
+            update("Order", [{"id": order_id, "Status": status, **dates}])
     print("live contract:", deal["Name"])
 
 print("\nContracts:")

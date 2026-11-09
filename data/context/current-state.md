@@ -1,6 +1,6 @@
 # Current state
 
-As of 2026-11-07.
+As of 2026-11-09.
 
 ## The project
 
@@ -30,6 +30,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | App | Cabopol Lightning app with 18 tabs |
 | Pages | Customer 360, Deal, Contact, Quote, Order, Case, Contract, Invoice, Account Statement and Home |
 | Customer page | Tabs Details, Summary, Sales, Finance, Customer Service, Reports, Activity and Chatter, plus a highlight panel and side lists |
+| Deal page | Tabs Summary, Products & Quotes (which also holds Files), Activity, Chatter and Details. The right column has the **Contract and Orders** panel, then Stage History |
 | Custom objects | `Fatura__c` (Invoice), `Conta_Corrente__c` (Account Statement) and `Contract_Line__c` (Contract Line) |
 | Indicators | `cabopolAccountInsights` LWC: won deals and sales by product for the open customer, never adding currencies together |
 | Customer reports | 4 report charts on the Reports tab, filtered by the open customer |
@@ -66,9 +67,21 @@ Some deals become a supply contract and others don't. A contract says how many t
 - **Deal to contract:** the standard Contract field on the deal. The **Create Contract** button on the deal (flow `Cabopol_Create_Contract`, class `CreateContractFromDealAction`) creates a Draft contract with one **Contract Line** per material sold in kg, at the deal's tons, links it to the deal, and moves the deal's earlier orders onto it. Activate the contract once signed.
 - **Order to contract:** the standard Contract field on the order. An order created from the contract's Orders list, or from a contract deal, gets its deal, contract, price book and currency filled in (`DealDeliveryService.fillOrdersFromDeals`). One order is one shipment.
 - **The figures:** `ContractDeliveryService` recalculates a contract whenever one of its orders, or an order product, changes. Per line it stores Ordered (all orders, drafts included), Shipped (Shipped, In Transportation or Delivered) and Delivered (Delivered). Formulas give Remaining to Ship, Over Contract, Not Yet Delivered, % Shipped and a Status. The contract adds the lines up with roll-up summaries and counts its Open Orders (not Delivered). Tons are shown with 1 decimal; orders are in kg. Transportation and products not sold in kg don't count.
-- **Over the contract:** a material ordered beyond its contracted tons, or not in the contract at all (it gets a line with 0 contracted), sets a warning on the contract and on each order involved (`Order.Contract_Warning__c`). The order page then shows a card with the question **"Do you want to update the products on this Opportunity?"** (flow `Cabopol_Order_Contract_Review`, class `ReviewOrderContractAction`). Yes raises the deal's products and the contract lines by the extra tons, and the deal's synced quote follows. No keeps them, and the warning stays. Either answer hides the card, after a page reload, until a new difference appears.
+- **Over the contract:** a material ordered beyond its contracted tons, or not in the contract at all (it gets a line with 0 contracted), sets a warning on the contract and on the order that goes over (`Order.Contract_Warning__c`). Orders are counted in date order, so only the order whose running total passes the contracted tons gets the warning, and earlier orders that fit stay clean. The order page then shows a card with the question **"Do you want to update the products on this Opportunity?"** (flow `Cabopol_Order_Contract_Review`, class `ReviewOrderContractAction`). Yes raises the deal's products and the contract lines by the extra tons, and the deal's synced quote follows. No keeps them, and the warning stays. Either answer hides the card, after a page reload, until a new difference appears.
 - **Closing the deal:** a Cabopol deal closes as Won by itself, dated that day, once its delivery is complete. With a contract, that means every contracted ton delivered and no open order (`Contract.Delivery_Complete__c`). Without one, its orders must have delivered at least the kg on the deal, with none open. Closing as Won by hand before that is blocked with a message (`CabopolOpportunityTrigger`); for a contract deal, setting the contract to Contract Expired, Contract Terminated or Canceled allows it. Closing as Lost is always allowed.
-- **Mark as Delivered:** a button on the order (flow `Cabopol_Mark_Order_Delivered`) that sets it to Delivered. In real use the order system sends deliveries through an integration; the button simulates that in the demo.
+- **Mark as Delivered:** a button on the order (flow `Cabopol_Mark_Order_Delivered`), and on each open order in the deal's panel, that sets it to Delivered. In real use the order system sends deliveries through an integration; the buttons simulate that in the demo.
+- **Shipped and Delivered dates:** `Order.Shipped_Date__c` and `Order.Delivered_Date__c`, filled with today's date by `OrderDatesService` when the status moves to Shipped, In Transportation or Delivered (Shipped Date) or to Delivered (Delivered Date). A date already filled in is kept, so an integration can send its own. Moving the status back clears them. They show on the order page, the contract's Orders list and the deal's panel.
+
+### Contract and Orders panel on the deal
+
+The LWC `cabopolDealDelivery` with its controller `DealDeliveryPanelController` sits in the deal's right column, where Files used to be. Files moved to the end of the Products & Quotes tab, and the deal's Orders related list was removed because the panel replaces it. The panel shows:
+
+- **The contract:** number (opens it), status and dates. A deal without a contract says so, and its orders count against the deal.
+- **Delivery progress:** one bar with delivered and shipped-but-on-the-way segments, and the tons shipped, delivered and still to ship. It is hidden while there is nothing to measure.
+- **The contract warning**, when an order goes over.
+- **By material:** shipped against contracted tons per contract line. A material not in the contract shows the tons ordered and "Not in the contract".
+- **Orders:** one card per order, newest first, with its status, amount, materials, the Ordered, Shipped and Delivered dates, its warning, and a **Mark as Delivered** button while it is open. Delivering the last open order closes the deal as Won, and the panel says so.
+- **New Shipment** (header button): only while the deal is open at Awaiting Delivery. It asks for a material from the deal's kg products, the tons and a shipping date, and creates a Draft order at the deal's unit price, against the contract when there is one. A shipping date before the contract starts is refused.
 
 The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py` through the same code as the button:
 
@@ -79,7 +92,7 @@ The demo has 6 contract deals, built by `scripts/cabopol/build_contract_demo.py`
 | Finished 2025, Contract Expired | Composants Rif Demo (MAD) | 34 t | 34 t | 34 t | Complete; deal Closed Won |
 | Live, Activated | Fios do Vouga Demo (EUR) | 200 t | 50 t | 35 t | 150 t to ship; one order in transportation, one draft |
 | Live, Activated | Obuća Zlatibor Demo (RSD) | 60 t | 30 t | 20 t | 30 t to ship; one order shipped |
-| Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 24 t | A draft order goes 8 t over on R-Sofiprime and adds Sofiprime TEC, which is not in the contract: shows the warning and the question |
+| Live, Activated | Plastiques Souss Demo (MAD) | 48 t | 44 t | 24 t | A draft order goes 8 t over on R-Sofiprime and adds Sofiprime TEC, which is not in the contract: only that order shows the warning and the question |
 
 The live deals sit at Awaiting Delivery with their quotes Accepted and synced; their quantities were raised to contract volumes, so their amounts grew (EUR 424,000, RSD 14,470,800 and MAD 813,120). The finished contracts reuse a 2025 won deal and its single delivered order. Every other deal has its own order and no contract.
 
@@ -127,7 +140,7 @@ It consists of the `CabopolAISummary*` classes, 13 `CabopolAI_*` triggers on the
 | Customers | 15: 5 in EUR (4 Portugal, 1 Spain), 5 in RSD (Serbia), 5 in MAD (Morocco) |
 | Products | 20 compounds, plus Transportation |
 | Deals | 192 demo deals, plus 1 made by a teammate that is not in the manifest |
-| Orders | 132: 124 Delivered, 1 Shipped, 2 In Transportation and 5 Draft. 9 belong to the live contracts |
+| Orders | 132: 124 Delivered, 1 Shipped, 2 In Transportation and 5 Draft. 9 belong to the live contracts. Every shipped order has a Shipped Date and every delivered one a Delivered Date: on the demo data, shipped is the order date plus 1 day and delivered is shipped plus 2 |
 | Invoices | 120: 60 in 2025 and 60 in 2026 through October |
 | Quotes | 20 |
 | Contracts | 6, with 9 contract lines |
@@ -138,6 +151,8 @@ Each customer also has 2 contacts, account statement entries, 1 case and tasks. 
 
 ## Tests
 
-The last run of the five Cabopol test classes (`ContractDeliveryServiceTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`) gave 106 of 106 passing. Coverage is 98-100% on the contract, transportation and payment classes and their triggers. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+The last run of the seven Cabopol test classes (`ContractDeliveryServiceTest`, `DealDeliveryPanelControllerTest`, `CabopolQuotePdfTest`, `QuoteTransportationServiceTest`, `AccountPaymentStatusServiceTest`, `CabopolHomeControllerTest` and `CabopolAISummaryTest`), on 2026-11-09, gave 129 of 129 passing. Coverage is 98-100% on the contract, delivery, order date, transportation and PDF classes and the order trigger, and 94% on `DealDeliveryPanelController`. The earlier 10 acceptance criteria (A01 to A10) passed on the rebuilt data.
+
+The panel was used on the real demo data in a headless browser: New Shipment created a 1 t draft order on the EUR contract, and Mark as Delivered on it moved the contract from 70 to 71 t ordered, 50 to 51 t shipped and 35 to 36 t delivered, and filled both dates. That order was then deleted, and the contract went back to 70, 50 and 35 t with the deal still at Awaiting Delivery.
 
 Contract behaviour was also checked on the real demo data in rolled-back transactions: answering Yes on the MAD order raised the deal, its synced quote and the contract and cleared the warning; a manual win was blocked; delivering the last 30 t on the RSD contract closed its deal as Won; deleting a contract works. The start of the sync was confirmed by the project owner in a real browser. Recalculation on a synced quote was checked in a rolled-back transaction: changing the weight updates both sides, and No removes the line from both.

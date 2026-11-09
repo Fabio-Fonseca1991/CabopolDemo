@@ -177,15 +177,21 @@ public with sharing class ContractDeliveryService {
         Database.update(contractsToUpdate, AccessLevel.SYSTEM_MODE);
     }
 
+    /**
+     * Orders are taken in date order, so a warning goes only to the order that takes a material past its
+     * contracted tons, for the tons it adds beyond them, and not to the earlier orders that fit.
+     */
     private static void saveOrderWarnings(Set<Id> contractIds, Map<String, Contract_Line__c> linesByKey) {
         List<Order> ordersToUpdate = new List<Order>();
+        Map<String, Decimal> orderedSoFar = new Map<String, Decimal>();
         for (Order placed : [
-            SELECT Id, ContractId, Contract_Warning__c, (SELECT Product2Id, Product2.Name FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :WEIGHT_UNIT AND Product2.ProductCode != :TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
+            SELECT Id, ContractId, Contract_Warning__c, (SELECT Product2Id, Product2.Name, Quantity FROM OrderItems WHERE Product2.QuantityUnitOfMeasure = :WEIGHT_UNIT AND Product2.ProductCode != :TRANSPORT_PRODUCT_CODE ORDER BY Product2.Name)
             FROM Order
             WHERE ContractId IN :contractIds
             WITH SYSTEM_MODE
+            ORDER BY EffectiveDate, OrderNumber
         ]) {
-            String warning = describeDifference(placed, linesByKey);
+            String warning = describeDifference(placed, linesByKey, orderedSoFar);
             if (warning != placed.Contract_Warning__c) {
                 Order changed = new Order(Id = placed.Id, Contract_Warning__c = warning);
                 if (warning != null) {
@@ -197,19 +203,29 @@ public with sharing class ContractDeliveryService {
         Database.update(ordersToUpdate, AccessLevel.SYSTEM_MODE);
     }
 
-    private static String describeDifference(Order placed, Map<String, Contract_Line__c> linesByKey) {
+    private static String describeDifference(Order placed, Map<String, Contract_Line__c> linesByKey, Map<String, Decimal> orderedSoFar) {
+        Map<Id, Decimal> tonsByProduct = new Map<Id, Decimal>();
+        Map<Id, String> namesByProduct = new Map<Id, String>();
+        for (OrderItem item : placed.OrderItems) {
+            tonsByProduct.put(item.Product2Id, (tonsByProduct.get(item.Product2Id) ?? 0) + toTons(item.Quantity));
+            namesByProduct.put(item.Product2Id, item.Product2.Name);
+        }
         List<String> overParts = new List<String>();
         List<String> missingNames = new List<String>();
-        Set<Id> seenProducts = new Set<Id>();
-        for (OrderItem item : placed.OrderItems) {
-            Contract_Line__c line = linesByKey.get(keyOf(placed.ContractId, item.Product2Id));
-            if (line == null || !seenProducts.add(item.Product2Id)) {
+        for (Id productId : tonsByProduct.keySet()) {
+            String key = keyOf(placed.ContractId, productId);
+            Contract_Line__c line = linesByKey.get(key);
+            Decimal before = orderedSoFar.get(key) ?? 0;
+            Decimal after = before + tonsByProduct.get(productId);
+            orderedSoFar.put(key, after);
+            if (line == null) {
                 continue;
             }
             if (line.Contracted_Tons__c == 0) {
-                missingNames.add(item.Product2.Name);
-            } else if (line.Ordered_Tons__c > line.Contracted_Tons__c) {
-                overParts.add(item.Product2.Name + ' by ' + (line.Ordered_Tons__c - line.Contracted_Tons__c).stripTrailingZeros().toPlainString() + ' t');
+                missingNames.add(namesByProduct.get(productId));
+            } else if (after > line.Contracted_Tons__c) {
+                Decimal overBy = Math.min(tonsByProduct.get(productId), after - line.Contracted_Tons__c);
+                overParts.add(namesByProduct.get(productId) + ' by ' + overBy.stripTrailingZeros().toPlainString() + ' t');
             }
         }
         String warning = (overParts.isEmpty() ? '' : 'Over the contract: ' + String.join(overParts, ', ') + '. ')

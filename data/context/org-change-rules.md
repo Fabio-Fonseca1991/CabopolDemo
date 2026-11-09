@@ -25,12 +25,14 @@ Follow these before changing the org or this repository. The first section holds
 - **Use the CLI from PowerShell, or `sf.cmd` from Python.** The `sf` in Git Bash doesn't work on this machine. PowerShell 5.1's `Set-Content -Encoding utf8` adds a byte-order mark that breaks anonymous Apex files, so write them another way.
 - **Apex ignores case.** A constant `DELIVERED` and a field `delivered` are the same name, and a method called `order` clashes with the Order type. Pick names that differ by more than case.
 - **A permission set needs read access to an object's parents** before it can grant access to the object: Contract Line needed Contract, which needed Account, which needed Contact.
+- **`new AuraHandledException(message)` hides its message** from tests and logs, which see only "Script-thrown exception". Call `setMessage(message)` as well; `DealDeliveryPanelController.userError` does this.
 
 ## Data
 
 - **Don't set a demo Order to Activated.** That fires the active `RC_` flows, which create assets and billing records. Clearing an order's contract also starts `RC_Order_Contract_Creation_and_Association`, but it stops when the order has no subscription products, as all demo orders are; this was checked on 2026-11-07.
 - **A Cabopol deal can't be closed as Won by hand until everything is delivered.** Scripts that load won deals insert them as Closed Won (the check only runs on an update), or deliver their orders first. Delivering the last order closes the deal by itself.
 - **Contract lines' Ordered, Shipped and Delivered are calculated.** Change orders, not those fields. Run `ContractDeliveryService.recalculate` for a contract if its figures ever look wrong.
+- **Order dates take today's date when left blank.** A script that sets an old order to Shipped or Delivered must send `Shipped_Date__c` and `Delivered_Date__c` in the same update, or the order looks shipped today. `load_demo_data.py` and `build_contract_demo.py` already do.
 - **Change demo records in place. Don't delete and reload**, unless that is the task. Records made by teammates sit on demo customers and are not in the manifest. To reload, use `load_demo_data.py` and `cleanup_demo_data.py`.
 - **Only one demo quote uses transportation, as the project owner asked.** Don't fill in others without asking.
 - **The AI summary is on, so changing related records queues AI work.** Before any bulk change or data reload, check with its owner whether to set `Enabled__c` to false on `Cabopol_AI_Summary_Config__mdt`, so it doesn't queue a summary for every affected customer.

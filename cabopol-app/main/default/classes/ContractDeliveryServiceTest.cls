@@ -231,6 +231,18 @@ private class ContractDeliveryServiceTest {
     }
 
     @isTest
+    static void shouldWarnOnlyLaterOrder_WhenEarlierOrderFits() {
+        Opportunity deal = dealWith(10000, null);
+        Id contractId = contractFor(deal);
+        Order fits = placeOrder(contractId, null, COMPOUND_A, 8000);
+        Test.startTest();
+        Order goesOver = placeOrder(contractId, null, COMPOUND_A, 4000);
+        Test.stopTest();
+        Assert.isNull(savedOrder(fits.Id).Contract_Warning__c, 'The order that fits the contract gets no warning');
+        Assert.areEqual('Over the contract: Compound A by 2 t.', savedOrder(goesOver.Id).Contract_Warning__c, 'The order that crosses the line is warned for the extra tons only');
+    }
+
+    @isTest
     static void shouldAddLineAndWarn_WhenMaterialNotInContract() {
         Opportunity deal = dealWith(10000, null);
         Id contractId = contractFor(deal);

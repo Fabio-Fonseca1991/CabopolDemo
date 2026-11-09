@@ -1,6 +1,9 @@
-trigger CabopolOrderTrigger on Order (before insert, after insert, after update, after delete) {
+trigger CabopolOrderTrigger on Order (before insert, before update, after insert, after update, after delete) {
     if (Trigger.isBefore) {
-        DealDeliveryService.fillOrdersFromDeals(Trigger.new);
+        if (Trigger.isInsert) {
+            DealDeliveryService.fillOrdersFromDeals(Trigger.new);
+        }
+        OrderDatesService.stampDates(Trigger.new, Trigger.oldMap);
     } else {
         ContractDeliveryService.handleOrderChanges(Trigger.new, Trigger.oldMap);
     }

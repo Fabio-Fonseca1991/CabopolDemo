@@ -733,6 +733,12 @@
                         <valueListItems>
                             <value>ORDERS.TOTAL_AMOUNT</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Shipped_Date__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Delivered_Date__c</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
