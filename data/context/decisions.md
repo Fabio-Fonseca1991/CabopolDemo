@@ -95,6 +95,24 @@ As of 2026-11-07. Unless a line says otherwise, the project owner made or approv
 | The MAD demo order was split: R-Sofiprime 12 t stays on the contract (8 t over), Sofiprime TEC 4 t became its own order outside it | The project owner's choice. Mixing a material not in the contract into a contract order made the contract list it and report "over by 12 t" |
 | Contract warnings go only on the order that goes over, counting orders in date order | With every order of the material warned, delivered orders that fitted the contract showed a warning, which is wrong and confusing in the panel |
 
+## Cabopol Insights
+
+| Decision | Why |
+| --- | --- |
+| CRM Analytics, not Tableau Cloud or Tableau Next | The SDO's Tableau page had no site or connection behind it, and Tableau Next needs Data Cloud, which is off and can't be switched off again. The project owner chose CRM Analytics |
+| Datasets built by Apex and uploaded with the External Data API | Legacy dataflows are off, recipes need object sync set up in the browser, and Apex converts to EUR at the org's rates. The research found its limits far from binding |
+| Refresh every 3 hours | Each run uses one of 50 External Data jobs per dataset per day on a shared org |
+| Customer and Country selectors through selection bindings | They filter every dataset reliably; whether SAQL steps take filters from connected datasets was unconfirmed |
+| No row-level security on the datasets | The demo rep already has edit access to every Cabopol deal, so restricting the analytics would show less than the CRM |
+| One fixed light theme | CRM Analytics has no official dark mode; the dashboard is light inside a dark Lightning screen |
+| App page with the dashboard component by developer name | No record id in the repository, and it survives a deploy to another org |
+
+## AI sales email
+
+| Decision | Why |
+| --- | --- |
+| Two templates, English and Portuguese, chosen by the rep | The project owner's choice, over automatic language by country or both languages in one email |
+
 ## Quote approval
 
 | Decision | Why |

@@ -3,7 +3,7 @@
     <activeVersionIdentifier>Sa131n3rIgJpVMZY5AEtqLxdXWPEb6gRIFSyKcGgwCg=_3</activeVersionIdentifier>
     <description>Drafts an English sales email to a Cabopol customer contact, using the contact, client and optional deal data. Drafts only; a person reviews and sends.</description>
     <developerName>Cabopol_Sales_Email</developerName>
-    <masterLabel>Cabopol Sales Email</masterLabel>
+    <masterLabel>Cabopol Sales Email (English)</masterLabel>
     <overridable>false</overridable>
     <relatedEntity>Contact</relatedEntity>
     <templateVersions>

@@ -20,6 +20,8 @@ Follow these before changing the org or this repository. The first section holds
 - **Don't put Days Overdue back on the Customer 360 panel.** It was removed on purpose.
 - **This org requires tests when Apex deploys.** Use `--test-level RunSpecifiedTests`. A deployment's `numberTestsCompleted` shows 0 even when the tests ran, so run them separately with `sf apex run test` for real numbers. A synchronous run can only take one class.
 - **For deletions, validate first** with `sf project deploy validate` and a destructive manifest. Remove the local files afterwards.
+- **Retrieved CRM Analytics app files list who it is shared with by username.** Strip the `<shares>` block from `wave/Cabopol.wapp-meta.xml` before committing; the sharing stays in the org. Data, schedules and sharing don't deploy: after a deploy to another org, run `CabopolAnalyticsDatasets.refresh()`, `CabopolAnalyticsRefreshJob.scheduleHourly()` and share the app again.
+- **A new tab deployed by metadata is hidden** until a permission set gives it visibility, as `Cabopol_Demo` does for Insights.
 - **Deploying a changed prompt template does not change its published version**, even when the deploy reports success. Remove both version IDs from the source, deploy, read the new ID back, and set it as active.
 - **`scripts/cabopol/generate_cabopol.py` is out of date.** It doesn't know about the Home page or about edits made in the org, and running it overwrites files. Don't use it without checking `git diff`.
 - **Use the CLI from PowerShell, or `sf.cmd` from Python.** The `sf` in Git Bash doesn't work on this machine. PowerShell 5.1's `Set-Content -Encoding utf8` adds a byte-order mark that breaks anonymous Apex files, so write them another way.

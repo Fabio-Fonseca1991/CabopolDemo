@@ -40,6 +40,10 @@ As of 2026-11-09. Most urgent first within each group. The org's trial ends on *
 
 ## Not tested or not confirmed
 
+- **Insights as Bill South or a teammate:** shared and licensed, but only seen as the project owner. The Quotes page of the dashboard wasn't screenshotted; the other three were
+- **Insights on a phone:** no mobile layout was built; the dashboard is meant for desktop
+- **Draft with AI in the browser with the two templates:** both were tested through the API on a demo contact, not picked in the Draft with AI window
+
 - **The approval in a real browser:** Bill South submits, the approving teammate approves from Approval History or Items to Approve. It was tested in Apex with the real approval process and on real data in a rolled-back transaction, not pressed on screen. Nobody has logged in as Bill yet
 - **Bill South's view of the demo:** his tasks, reports, home page and Draft with AI. Tasks are private and stay with their owners; Einstein email permissions weren't given
 - **Accepting a quote on screen**, for both a one-off order and a supply contract

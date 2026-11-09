@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WaveDashboard xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <content xsi:nil="true"/>
+    <application>Cabopol</application>
+    <dateVersion>1</dateVersion>
+    <description>Sales and pipeline, contracts and delivery, finance and quotes for the Cabopol demo. Fictitious data; amounts in EUR.</description>
+    <masterLabel>Cabopol Insights</masterLabel>
+</WaveDashboard>

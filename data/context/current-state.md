@@ -38,7 +38,7 @@ All customers, deals, orders, invoices and prices are fictitious. Product names 
 | Currencies | EUR is the corporate currency; RSD and MAD active; USD remains. Demo rates: 1 EUR = 1.17647 USD = 117.647 RSD = 10.588 MAD |
 | Leads | 10 demo leads linked to 5 demo campaigns. None converted, so conversion can be shown live |
 | Quote PDF | **Generate PDF** on the quote (flow `Cabopol_Generate_Quote_PDF`, class `GenerateQuotePdfAction`) renders the Visualforce page `CabopolQuotePdf` and saves it under the quote's Quote PDFs, where Email Quote can attach it. A4, with the Cabopol logo (static resource `Cabopol_Logo`, the light-mode header logo), customer and tax ID, the sales rep from the deal owner, lines in kg with prices, totals, payment terms, transportation and validity. The footer says the prices are illustrative. The Vigo and 200 t quotes have one PDF each |
-| AI email | Default agent `Copilot_for_Salesforce` with the standard draft email action, and prompt template `Cabopol_Sales_Email` |
+| AI email | Default agent `Copilot_for_Salesforce` with the standard draft email action, and two prompt templates: `Cabopol_Sales_Email` (English) and `Cabopol_Sales_Email_PT` (Portuguese) |
 | Login page | The right-hand panel shows an image from a small public GitHub Pages repository, `cabopol-login` |
 
 ## Deal stages
@@ -148,6 +148,19 @@ A Cabopol quote needs approval when its total in EUR is **500,000 or more**, or 
 ## Demo users
 
 Every login is a System Administrator except **Bill South**, an SDO user on the SDO-Sales profile who plays the sales rep. He has the `Cabopol Demo` permission set (objects, fields, Run Flows and the Cabopol classes), is in the public group **Cabopol Demo Team**, which the sharing rule `Cabopol_Deals_To_Demo_Team` gives edit access to every Cabopol deal (opportunities are Private here; quotes follow their deal), and his manager is the approving teammate. His display currency is EUR.
+
+## Cabopol Insights (CRM Analytics)
+
+The **Insights** tab in the Cabopol app (app page `Cabopol_Insights`) shows the CRM Analytics dashboard **Cabopol_Insights** full width, in the same one-region layout as the SDO's Tableau Insights page. That SDO page was never connected to a Tableau site, and Tableau Next would need Data Cloud, which is off, so CRM Analytics was used. Research behind it: `reports/CRM Analytics dashboard practices.md`.
+
+- **Pages:** Sales and pipeline, Contracts and delivery, Finance, Quotes. Each has page links, a title, Customer and Country selectors that filter every widget on every page, 4 KPIs (EUR shown as €, tons as t, win rate as %) and 4 charts. Fictitious data, amounts converted to EUR.
+- **Data:** `CabopolAnalyticsDatasets` builds 7 datasets from the Cabopol records (deals, won sales lines, orders, contract lines, invoices, account statement, quotes), converts amounts to EUR at the org's rates, and uploads them with the External Data API into the CRM Analytics app **Cabopol**. `CabopolAnalyticsRefreshJob` refreshes them every 3 hours (scheduled job "Cabopol Insights refresh"); run `CabopolAnalyticsDatasets.refresh()` for an immediate refresh.
+- **Who sees it:** the app is shared as Viewer with all internal users. CRM Analytics Plus: Admin for the project owner, User for Bill South and the two teammates. The datasets have no row-level security: every viewer sees all Cabopol rows, which matches the rep's edit access to every Cabopol deal.
+- **In the repository:** `cabopol-app/main/default/wave/` holds the app, the dashboard and the 7 dataset definitions (data never deploys). The dashboard was built through the Analytics REST API and retrieved; Salesforce says hand-editing `.wdash` files is unsupported.
+
+## AI sales email
+
+Draft with AI offers two prompt templates: **Cabopol Sales Email (English)** (`Cabopol_Sales_Email`) and **Cabopol Sales Email (Português)** (`Cabopol_Sales_Email_PT`), with the same rules written natively in each language. The rep picks one per email. Both were tested on a demo contact: the Portuguese one opens "Bom dia," with the first name and keeps gender-neutral wording.
 
 ## Payment status
 

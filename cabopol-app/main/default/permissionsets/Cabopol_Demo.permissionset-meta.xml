@@ -584,6 +584,10 @@
         <visible>true</visible>
     </recordTypeVisibilities>
     <tabSettings>
+        <tab>Cabopol_Insights</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
         <tab>Conta_Corrente__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>

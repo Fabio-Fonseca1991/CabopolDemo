@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WaveApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Cabopol Insights: datasets built by CabopolAnalyticsDatasets and the Cabopol Insights dashboard. Fictitious demo data.</description>
+    <folder>Cabopol</folder>
+    <masterLabel>Cabopol</masterLabel>
+</WaveApplication>
